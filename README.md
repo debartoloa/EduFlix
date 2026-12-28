@@ -2,14 +2,14 @@
 
 **EduFlix** is a zero-build-step Progressive Web App (Vanilla HTML, CSS, ES6+ JavaScript, Three.js) designed as a modern streaming catalog and fullscreen 3D educational lesson player. It is fully compatible with GitHub Pages and offline standalone installation.
 
-> **Version:** `v0.6.0` (pre-release)
+> **Version:** `v0.7.0` (pre-release)
 
 ---
 
 ## Features
 
 - **Netflix-inspired Dark UI:** Deep black (`#000000` / `#0E0E10`), matte anthracite (`#1A1A1D`), crimson red (`#E50914` / `#B20710`), pure white (`#FFFFFF`), `Montserrat` 700/800 headings, responsive desktop/tablet/mobile layout, iOS Standalone safe-area handling.
-- **Dynamic Catalog (`catalog.json`):** Fixed header with logo, search bar, quick filters for Subject and Age Group, featured Hero Banner with animated backdrop, horizontal scrollable rows, and Netflix-style hover cards with live micro-previews.
+- **Dynamic Catalog & Content Sync (`catalog.json`):** Fixed header with logo, search bar, **Lezioni** update checker/downloader button with badge, quick filters for Subject and Age Group, featured Hero Banner with animated backdrop, horizontal scrollable rows, and Netflix-style hover cards with live micro-previews. New or updated lessons are detected automatically (on boot, tab focus, reconnect, and periodically) and downloaded into a dedicated `eduflix-content-v1` offline cache **without incrementing `APP_VERSION`**.
 - **Fullscreen 3D Player (Three.js + OrbitControls):** Opens immediately with smooth automated cinematography (`cameraKeyframes`), pause/play, free mouse/touch orbit & zoom, and a one-click **"Riprendi Regia"** button.
 - **3-Row Studio HUD:**
   - Row 1: Play/Pause, Restart, **SFX ON/OFF** (Web Audio API, default ON), **Voice ON/OFF** (modern neural MP3 voiceovers `Isabella` / `Diego` IT & `Andrew` EN with smart TTS fallback, default ON), **Subtitles CC ON/OFF** (default ON), `IT / EN` language switch, voice selector, speed (`0.8×–1.5×`), export quality preset, and **Esporta Video**.
@@ -50,13 +50,15 @@ AGY-EDUFLIX/
 │   ├── exporter.js     # MediaRecorder WebM capture + subtitle compositing
 │   ├── github-api.js   # GitHub Releases API + XHR progress upload
 │   ├── catalog.js      # Catalog loader, Hero canvas, carousels, hover previews
+│   ├── content-sync.js # Automatic lesson update checker & offline downloader
 │   ├── player.js       # Three.js player, OrbitControls, auto-cam, Studio HUD
 │   ├── pwa.js          # Service Worker updates, install flow, Wake Lock
 │   └── app.js          # App orchestrator & modals
 ├── lessons/
-│   ├── struttura-atomo.js  # Pilot 3D lesson: Carbon-12 Atom (11–13 anni)
-│   ├── eruzione-pompei.js  # High-school 3D documentary: Vesuvius & Pompeii 79 AD (14–18 anni)
-│   └── partita-doppia.js   # High-school 3D lesson: Double-Entry Bookkeeping (Economia Aziendale, 14–18 anni)
+│   ├── struttura-atomo.js            # Pilot 3D lesson: Carbon-12 Atom (11–13 anni)
+│   ├── eruzione-pompei.js            # High-school 3D documentary: Vesuvius & Pompeii 79 AD (14–18 anni)
+│   ├── partita-doppia.js             # High-school 3D lesson: Double-Entry Bookkeeping (Economia Aziendale, 14–18 anni)
+│   └── discorso-diretto-indiretto.js # Primary-school 3D lesson: Direct & Indirect Speech (Italiano, 6–10 anni)
 ├── tools/
 │   ├── generate_voiceover.py # Neural MP3 voiceover generator (edge-tts)
 │   ├── sync_timings.py       # Exact ffprobe audio-timeline sync (zero overflow)

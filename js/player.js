@@ -1,9 +1,9 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { APP_VERSION, EXPORT_PRESETS } from './config.js?v=0.6.0';
-import { PLAYER_STATES, PLAYER_TRANSITIONS, StateMachine } from './fsm.js?v=0.6.0';
-import { AudioEngine } from './audio-engine.js?v=0.6.0';
-import { VideoExporter } from './exporter.js?v=0.6.0';
+import { APP_VERSION, EXPORT_PRESETS, getLessonRevision } from './config.js?v=0.7.0';
+import { PLAYER_STATES, PLAYER_TRANSITIONS, StateMachine } from './fsm.js?v=0.7.0';
+import { AudioEngine } from './audio-engine.js?v=0.7.0';
+import { VideoExporter } from './exporter.js?v=0.7.0';
 
 function easeInOutCubic(t) {
   return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
@@ -358,7 +358,7 @@ export class LessonPlayer {
     }
   }
 
-  async open(lessonMeta) {
+  async open(lessonMeta, catalogMeta = null) {
     this._disposeScene();
     this.lessonMeta = lessonMeta;
     this._isOpen = true;
@@ -380,9 +380,11 @@ export class LessonPlayer {
     this.audio.resetCueState();
     this.onWakeLockRequest?.();
 
+    const rev = getLessonRevision(lessonMeta, catalogMeta);
+
     try {
       if (this.els.loadingMsg) this.els.loadingMsg.textContent = `Caricamento modulo ${lessonMeta.title}...`;
-      const moduleUrl = new URL(`${lessonMeta.module}?v=${APP_VERSION}`, document.baseURI).href;
+      const moduleUrl = new URL(`${lessonMeta.module}?rev=${rev}`, document.baseURI).href;
       const mod = await import(moduleUrl);
       if (!mod || !mod.manifest || typeof mod.createLesson !== 'function') {
         throw new Error('Modulo lezione non conforme a LESSON_SPEC.md (manca manifest o createLesson).');
@@ -394,7 +396,7 @@ export class LessonPlayer {
       // Auto-load exact audio-synced timing map (prevents scenes changing before voice ends)
       if (Array.isArray(this.lessonManifest.audioTracks) && this.lessonManifest.audioTracks.length) {
         try {
-          const timingUrl = new URL(`./lessons/audio/${this.lessonManifest.id}/timing.json?v=${APP_VERSION}`, document.baseURI).href;
+          const timingUrl = new URL(`./lessons/audio/${this.lessonManifest.id}/timing.json?rev=${rev}`, document.baseURI).href;
           const timingRes = await fetch(timingUrl, { cache: 'no-store' });
           if (timingRes.ok) {
             const timing = await timingRes.json();

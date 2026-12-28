@@ -1,0 +1,439 @@
+{
+  "lessonId": "discorso-diretto-indiretto",
+  "baseDurationSec": 114.0,
+  "durationSec": 124.3,
+  "timeAnchors": [
+    [
+      0.0,
+      0.0
+    ],
+    [
+      20.71,
+      17.0
+    ],
+    [
+      40.78,
+      35.0
+    ],
+    [
+      59.77,
+      54.0
+    ],
+    [
+      79.38,
+      73.0
+    ],
+    [
+      100.21,
+      94.0
+    ],
+    [
+      124.3,
+      114.0
+    ]
+  ],
+  "chapters": [
+    {
+      "id": "parco",
+      "startSec": 0.0,
+      "title": "Il Parco dei Fumetti",
+      "titleEn": "Comic Park"
+    },
+    {
+      "id": "diretto",
+      "startSec": 20.71,
+      "title": "Discorso Diretto",
+      "titleEn": "Direct Speech"
+    },
+    {
+      "id": "ponte",
+      "startSec": 40.78,
+      "title": "Il Ponte \"che\"",
+      "titleEn": "The Magic Bridge"
+    },
+    {
+      "id": "pronomi",
+      "startSec": 59.77,
+      "title": "Attenti ai Pronomi",
+      "titleEn": "Watch the Pronouns"
+    },
+    {
+      "id": "domande",
+      "startSec": 79.38,
+      "title": "Domande e Comandi",
+      "titleEn": "Questions & Orders"
+    },
+    {
+      "id": "sfida",
+      "startSec": 100.21,
+      "title": "Sfida Finale!",
+      "titleEn": "Final Challenge!"
+    }
+  ],
+  "subtitles": [
+    {
+      "startSec": 0.4,
+      "endSec": 12.09,
+      "it": "Ciao! Benvenuti al Parco dei Fumetti! Oggi scopriamo due modi diversi per raccontare cosa dicono i personaggi: il discorso diretto e il discorso indiretto.",
+      "en": "Hi! Welcome to Comic Park! Today we discover two fun ways to share what characters say: direct speech and indirect speech.",
+      "audioDurationSec": 11.54
+    },
+    {
+      "startSec": 12.64,
+      "endSec": 20.06,
+      "it": "Guardate Leo e Mia: quando parlano faccia a faccia usano le loro parole esatte, proprio come dentro un fumetto!",
+      "en": "Look at Leo and Mia: when they talk face to face, they use their exact words, just like inside a comic speech bubble!",
+      "audioDurationSec": 7.27
+    },
+    {
+      "startSec": 21.06,
+      "endSec": 30.38,
+      "it": "Il discorso diretto scrive le parole precise di chi parla. Per riconoscerlo ci sono due segnali magici: i due punti e le virgolette!",
+      "en": "Direct speech writes the exact words of the speaker. To spot it, look for two magic clues: the colon and the quotation marks!",
+      "audioDurationSec": 9.17
+    },
+    {
+      "startSec": 30.93,
+      "endSec": 40.13,
+      "it": "Ricorda bene questa regola: dopo i due punti si aprono le virgolette, si inizia con la lettera maiuscola e alla fine si chiudono le virgolette.",
+      "en": "Remember this simple rule: after the colon we open quotation marks, start with a capital letter, and close them at the end.",
+      "audioDurationSec": 9.05
+    },
+    {
+      "startSec": 41.13,
+      "endSec": 50.62,
+      "it": "E se invece il pappagallo Pippo racconta la frase a Mia? Ecco il discorso indiretto! Qui spariscono i due punti e le virgolette.",
+      "en": "And what if Pippo the parrot tells the sentence to Mia? That is indirect speech! Here the colon and quotation marks disappear.",
+      "audioDurationSec": 9.34
+    },
+    {
+      "startSec": 51.17,
+      "endSec": 59.12,
+      "it": "Al loro posto costruiamo un ponte con la parolina che: Leo dice che vuole un gelato! Hai visto com’è semplice?",
+      "en": "In their place we build a rainbow bridge with the word that: Leo says that he wants an ice cream! See how easy that is?",
+      "audioDurationSec": 7.8
+    },
+    {
+      "startSec": 60.12,
+      "endSec": 67.97,
+      "it": "Primo trucco pratico per il tuo quaderno: quando passi al discorso indiretto, fai attenzione alle paroline come io e mio!",
+      "en": "First handy trick for your notebook: when switching to indirect speech, watch out for little words like I and my!",
+      "audioDurationSec": 7.7
+    },
+    {
+      "startSec": 68.52,
+      "endSec": 78.73,
+      "it": "Mia dice: il mio zaino è rosso. Nel discorso indiretto diventa: Mia dice che il suo zaino è rosso! Mio si trasforma in suo.",
+      "en": "Mia says: my backpack is red. In indirect speech it becomes: Mia says that her backpack is red! My turns into her.",
+      "audioDurationSec": 10.06
+    },
+    {
+      "startSec": 79.73,
+      "endSec": 90.46,
+      "it": "Secondo trucco pratico: cosa succede con una domanda? Il punto interrogativo sparisce e il ponte diventa la parolina se: Leo chiede se viene al parco.",
+      "en": "Second handy trick: what happens with a question? The question mark vanishes and the bridge becomes if: Leo asks if she is coming to the park.",
+      "audioDurationSec": 10.58
+    },
+    {
+      "startSec": 91.01,
+      "endSec": 99.56,
+      "it": "E per un comando o un invito, come metti la giacca? Usiamo la parolina di: la mamma dice a Leo di mettere la giacca!",
+      "en": "And for a command or reminder, like put on your jacket? We use to: Mom tells Leo to put on his jacket!",
+      "audioDurationSec": 8.4
+    },
+    {
+      "startSec": 100.56,
+      "endSec": 111.87,
+      "it": "Ora tocca a te con una sfida lampo! Mia esclama: il mio cane corre veloce! Come diventa nel discorso indiretto? Pensaci un attimo...",
+      "en": "Now it is your turn for a quick challenge! Mia exclaims: my dog runs fast! How does it become indirect speech? Think for a moment...",
+      "audioDurationSec": 11.16
+    },
+    {
+      "startSec": 112.42,
+      "endSec": 123.06,
+      "it": "Bravissimo! Mia esclama che il suo cane corre veloce! Metti in pausa ed esplora il parco in 3D: ora sei un vero campione di grammatica!",
+      "en": "Awesome job! Mia exclaims that her dog runs fast! Pause and explore the park in 3D: you are now a true grammar champion!",
+      "audioDurationSec": 10.49
+    }
+  ],
+  "sfxCues": [
+    {
+      "atSec": 0.37,
+      "type": "chime",
+      "gain": 0.44
+    },
+    {
+      "atSec": 12.79,
+      "type": "pulse",
+      "gain": 0.38
+    },
+    {
+      "atSec": 20.71,
+      "type": "transition",
+      "gain": 0.45
+    },
+    {
+      "atSec": 25.73,
+      "type": "photon_emit",
+      "gain": 0.42
+    },
+    {
+      "atSec": 40.78,
+      "type": "transition",
+      "gain": 0.46
+    },
+    {
+      "atSec": 44.98,
+      "type": "whoosh",
+      "duration": 0.9,
+      "gain": 0.45
+    },
+    {
+      "atSec": 51.77,
+      "type": "chime",
+      "gain": 0.44
+    },
+    {
+      "atSec": 59.77,
+      "type": "transition",
+      "gain": 0.45
+    },
+    {
+      "atSec": 72.98,
+      "type": "photon_emit",
+      "gain": 0.48
+    },
+    {
+      "atSec": 79.38,
+      "type": "transition",
+      "gain": 0.45
+    },
+    {
+      "atSec": 84.54,
+      "type": "pulse",
+      "gain": 0.44
+    },
+    {
+      "atSec": 92.47,
+      "type": "photon_emit",
+      "gain": 0.45
+    },
+    {
+      "atSec": 100.21,
+      "type": "transition",
+      "gain": 0.48
+    },
+    {
+      "atSec": 112.25,
+      "type": "nuclear_lock",
+      "gain": 0.5
+    },
+    {
+      "atSec": 112.74,
+      "type": "chime",
+      "gain": 0.52
+    },
+    {
+      "atSec": 121.89,
+      "type": "chime",
+      "gain": 0.38
+    }
+  ],
+  "cameraKeyframes": [
+    {
+      "atSec": 0.0,
+      "position": [
+        5.5,
+        6.2,
+        22.8
+      ],
+      "target": [
+        0,
+        3.6,
+        2
+      ]
+    },
+    {
+      "atSec": 10.96,
+      "position": [
+        -3.8,
+        5.4,
+        21.2
+      ],
+      "target": [
+        -1,
+        3.4,
+        2.2
+      ]
+    },
+    {
+      "atSec": 20.1,
+      "position": [
+        0,
+        5.6,
+        22.8
+      ],
+      "target": [
+        0,
+        3.8,
+        2
+      ]
+    },
+    {
+      "atSec": 22.38,
+      "position": [
+        0,
+        5.6,
+        22.4
+      ],
+      "target": [
+        0,
+        4,
+        2
+      ]
+    },
+    {
+      "atSec": 31.86,
+      "position": [
+        -2.4,
+        5.8,
+        22.6
+      ],
+      "target": [
+        0,
+        4.1,
+        2
+      ]
+    },
+    {
+      "atSec": 40.22,
+      "position": [
+        2.2,
+        5.8,
+        23
+      ],
+      "target": [
+        0,
+        4,
+        2
+      ]
+    },
+    {
+      "atSec": 42.78,
+      "position": [
+        0,
+        5.7,
+        23.2
+      ],
+      "target": [
+        0,
+        3.9,
+        2
+      ]
+    },
+    {
+      "atSec": 51.77,
+      "position": [
+        3.2,
+        5.6,
+        22.8
+      ],
+      "target": [
+        0.4,
+        3.9,
+        2
+      ]
+    },
+    {
+      "atSec": 61.83,
+      "position": [
+        3.4,
+        5.5,
+        22.2
+      ],
+      "target": [
+        0.8,
+        3.9,
+        2
+      ]
+    },
+    {
+      "atSec": 72.16,
+      "position": [
+        -1.8,
+        5.6,
+        22.6
+      ],
+      "target": [
+        0,
+        4,
+        2
+      ]
+    },
+    {
+      "atSec": 81.36,
+      "position": [
+        -2.8,
+        5.7,
+        22.6
+      ],
+      "target": [
+        0,
+        4,
+        2
+      ]
+    },
+    {
+      "atSec": 91.28,
+      "position": [
+        2.8,
+        5.7,
+        22.6
+      ],
+      "target": [
+        0,
+        4,
+        2
+      ]
+    },
+    {
+      "atSec": 102.62,
+      "position": [
+        0,
+        5.6,
+        22.6
+      ],
+      "target": [
+        0,
+        3.9,
+        2
+      ]
+    },
+    {
+      "atSec": 113.46,
+      "position": [
+        -3.4,
+        6,
+        23.4
+      ],
+      "target": [
+        0,
+        3.8,
+        2
+      ]
+    },
+    {
+      "atSec": 124.3,
+      "position": [
+        5,
+        6.6,
+        23.8
+      ],
+      "target": [
+        0,
+        3.8,
+        2
+      ]
+    }
+  ]
+}

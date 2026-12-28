@@ -30,7 +30,7 @@ def extract_subtitles_from_js(js_path: Path):
     return json.loads(out)
 
 
-async def synth_one(text: str, voice: str, out_path: Path, rate: str = "+0%", retries: int = 4):
+async def synth_one(text: str, voice: str, out_path: Path, rate: str = "+0%", retries: int = 5):
     out_path.parent.mkdir(parents=True, exist_ok=True)
     if out_path.exists() and out_path.stat().st_size > 1000:
         return
@@ -38,11 +38,15 @@ async def synth_one(text: str, voice: str, out_path: Path, rate: str = "+0%", re
     for attempt in range(1, retries + 1):
         try:
             communicate = edge_tts.Communicate(text=text, voice=voice, rate=rate)
-            await communicate.save(str(out_path))
-            return
+            await asyncio.wait_for(communicate.save(str(out_path)), timeout=25)
+            if out_path.exists() and out_path.stat().st_size > 1000:
+                return
+            raise RuntimeError(f"Empty audio generated for {out_path.name}")
         except Exception as err:
             last_err = err
-            await asyncio.sleep(1.5 * attempt)
+            if out_path.exists() and out_path.stat().st_size <= 1000:
+                out_path.unlink(missing_ok=True)
+            await asyncio.sleep(1.2 * attempt)
     raise last_err
 
 

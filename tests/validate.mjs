@@ -60,6 +60,7 @@ console.log('1) File structure');
   'assets/icons/icon-maskable-512.png',
   'assets/icons/apple-touch-icon.png',
   'assets/screenshots/screenshot-wide.png',
+  'js/content-sync.js',
   'assets/screenshots/screenshot-narrow.png',
   'lessons/struttura-atomo.js',
 ].forEach(assertExists);
@@ -160,18 +161,52 @@ for (const rel of jsFiles) {
 }
 
 // 6. Version consistency
-console.log('\n6) Version consistency (0.6.0)');
+console.log('\n6) Version consistency (0.7.0)');
 const versionChecks = [
-  ['js/config.js', /APP_VERSION\s*=\s*'0\.6\.0'/],
-  ['sw.js', /APP_VERSION\s*=\s*'0\.6\.0'/],
-  ['index.html', /v0\.6\.0/],
-  ['CHANGELOG.md', /\[0\.6\.0\]/],
-  ['README.md', /v0\.6\.0/],
+  ['js/config.js', /APP_VERSION\s*=\s*'0\.7\.0'/],
+  ['sw.js', /APP_VERSION\s*=\s*'0\.7\.0'/],
+  ['index.html', /v0\.7\.0/],
+  ['CHANGELOG.md', /\[0\.7\.0\]/],
+  ['README.md', /v0\.7\.0/],
 ];
 for (const [rel, re] of versionChecks) {
-  if (re.test(readText(rel))) ok(`Version 0.6.0 found in ${rel}`);
-  else fail(`Version 0.6.0 missing or mismatched in ${rel}`);
+  if (re.test(readText(rel))) ok(`Version 0.7.0 found in ${rel}`);
+  else fail(`Version 0.7.0 missing or mismatched in ${rel}`);
 }
+
+// 6b. Content sync & app/content separation checks
+console.log('\n6b) Content sync & app/content separation');
+const swText = readText('sw.js');
+if (swText.includes('CONTENT_CACHE_NAME')) ok('sw.js defines CONTENT_CACHE_NAME');
+else fail('sw.js missing CONTENT_CACHE_NAME');
+
+const precacheMatch = swText.match(/const\s+PRECACHE_URLS\s*=\s*\[([\s\S]*?)\];/);
+if (precacheMatch && !/\.\/lessons\//.test(precacheMatch[1]) && !/\.\/assets\/thumbnails\//.test(precacheMatch[1])) {
+  ok('sw.js PRECACHE_URLS does not hardcode lessons or thumbnails');
+} else {
+  fail('sw.js PRECACHE_URLS must not hardcode ./lessons/ or ./assets/thumbnails/');
+}
+
+for (const id of ['lessons-sync-btn', 'lessons-sync-modal', 'lessons-update-banner']) {
+  if (html.includes(`id="${id}"`)) ok(`index.html includes #${id}`);
+  else fail(`index.html missing #${id}`);
+}
+
+const configMod = await import(`file://${path.join(ROOT, 'js/config.js').replace(/\\/g, '/')}`);
+const syncMod = await import(`file://${path.join(ROOT, 'js/content-sync.js').replace(/\\/g, '/')}`);
+const sampleA = { id: 'demo', module: './lessons/demo.js', durationSec: 60, chapterCount: 5, title: 'Demo' };
+const sampleB = { ...sampleA, contentVersion: '2' };
+const revA = configMod.getLessonRevision(sampleA, { updatedAt: '2026-12-28' });
+const revB = configMod.getLessonRevision(sampleB, { updatedAt: '2026-12-28' });
+if (revA && revB && revA !== revB && !revA.includes(configMod.APP_VERSION)) {
+  ok('getLessonRevision is content-sensitive and independent of APP_VERSION');
+} else {
+  fail(`getLessonRevision check failed (revA=${revA}, revB=${revB})`);
+}
+const fpA = syncMod.computeLessonFingerprint(sampleA);
+const fpB = syncMod.computeLessonFingerprint(sampleB);
+if (fpA && fpB && fpA !== fpB) ok('computeLessonFingerprint detects contentVersion changes');
+else fail('computeLessonFingerprint failed to distinguish updated lesson');
 
 // 7. Lesson module contracts & audio timing verification
 console.log('\n7) Lesson module contracts & audio timing sync');

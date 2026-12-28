@@ -1,5 +1,10 @@
-import { APP_VERSION, EXPORT_PRESETS } from './config.js?v=0.6.0';
-import { APP_STATES, APP_TRANSITIONS, StateMachine } from './fsm.js?v=0.6.0';
+import { APP_VERSION, EXPORT_PRESETS, getLessonRevision } from './config.js?v=0.7.0';
+import {
+  APP_STATES,
+  APP_TRANSITIONS,
+  CONTENT_SYNC_STATES,
+  StateMachine,
+} from './fsm.js?v=0.7.0';
 import {
   deleteExport,
   formatBytes,
@@ -10,16 +15,18 @@ import {
   saveGitHubConfig,
   savePrefs,
   updateExport,
-} from './storage.js?v=0.6.0';
-import { testConnection, uploadAssetToRelease } from './github-api.js?v=0.6.0';
-import { CatalogManager } from './catalog.js?v=0.6.0';
-import { LessonPlayer } from './player.js?v=0.6.0';
-import { PwaManager } from './pwa.js?v=0.6.0';
+} from './storage.js?v=0.7.0';
+import { testConnection, uploadAssetToRelease } from './github-api.js?v=0.7.0';
+import { CatalogManager } from './catalog.js?v=0.7.0';
+import { ContentSyncManager } from './content-sync.js?v=0.7.0';
+import { LessonPlayer } from './player.js?v=0.7.0';
+import { PwaManager } from './pwa.js?v=0.7.0';
 
 const appFsm = new StateMachine('APP', APP_STATES.BOOTING, APP_TRANSITIONS);
 let prefs = getPrefs();
 let activeDetailLesson = null;
 let previewObjectUrls = [];
+let catalogRef = null;
 
 function showToast(message, type = 'info') {
   const container = document.getElementById('toast-container');
@@ -251,7 +258,8 @@ async function openLessonDetail(lesson) {
   if (chEl) {
     chEl.innerHTML = '<div class="status-banner loading"><div class="spinner inline"></div><span>Caricamento capitoli...</span></div>';
     try {
-      const moduleUrl = new URL(`${lesson.module}?v=${APP_VERSION}`, document.baseURI).href;
+      const rev = getLessonRevision(lesson, catalogRef?.catalog || null);
+      const moduleUrl = new URL(`${lesson.module}?rev=${rev}`, document.baseURI).href;
       const mod = await import(moduleUrl);
       const chapters = mod.manifest?.chapters || [];
       chEl.innerHTML = chapters
@@ -287,6 +295,183 @@ function hydrateSettingsModal() {
   if (tagEl) tagEl.value = cfg.releaseTag;
   if (wakeToggle) wakeToggle.setAttribute('aria-checked', String(prefs.wakeLockEnabled !== false));
   if (presetSel && EXPORT_PRESETS[prefs.exportPreset]) presetSel.value = prefs.exportPreset;
+}
+
+function formatCheckedTime(iso) {
+  if (!iso) return '';
+  try {
+    return new Date(iso).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' });
+  } catch {
+    return '';
+  }
+}
+
+function renderSyncUI(snapshot) {
+  const headerBtn = document.getElementById('lessons-sync-btn');
+  const badge = document.getElementById('lessons-sync-badge');
+  const statusBanner = document.getElementById('sync-status-banner');
+  const progressWrap = document.getElementById('sync-progress-wrap');
+  const progressFill = document.getElementById('sync-progress-fill');
+  const progressPhase = document.getElementById('sync-progress-phase');
+  const progressPct = document.getElementById('sync-progress-pct');
+  const downloadBtn = document.getElementById('sync-download-btn');
+  const checkBtn = document.getElementById('sync-check-btn');
+  const offlineAllBtn = document.getElementById('sync-offline-all-btn');
+  const retryBtn = document.getElementById('sync-retry-btn');
+  const listEl = document.getElementById('sync-lessons-list');
+
+  const newCount = snapshot.newLessons.length;
+  const updatedCount = snapshot.updatedLessons.length;
+  const pendingUpdates = newCount + updatedCount;
+  const pendingOffline = snapshot.pendingOfflineLessons.length;
+  const isBusy =
+    snapshot.state === CONTENT_SYNC_STATES.CHECKING ||
+    snapshot.state === CONTENT_SYNC_STATES.DOWNLOADING;
+
+  // Header indicator & badge
+  if (headerBtn) {
+    headerBtn.classList.toggle('has-updates', pendingUpdates > 0 && !isBusy);
+    headerBtn.classList.toggle('is-spinning', isBusy);
+  }
+  if (badge) {
+    badge.textContent = String(pendingUpdates);
+    badge.classList.toggle('hidden', pendingUpdates === 0);
+  }
+
+  // Buttons enabled/disabled during async work
+  if (downloadBtn) downloadBtn.disabled = isBusy;
+  if (checkBtn) checkBtn.disabled = isBusy;
+  if (offlineAllBtn) offlineAllBtn.disabled = isBusy;
+  if (retryBtn) retryBtn.disabled = isBusy;
+
+  // Progress bar
+  if (progressWrap) {
+    progressWrap.classList.toggle('hidden', snapshot.state !== CONTENT_SYNC_STATES.DOWNLOADING);
+  }
+  if (snapshot.state === CONTENT_SYNC_STATES.DOWNLOADING && snapshot.progress) {
+    if (progressFill) progressFill.style.width = `${snapshot.progress.percent}%`;
+    if (progressPct) progressPct.textContent = `${snapshot.progress.percent}%`;
+    if (progressPhase) {
+      const sizeTxt =
+        snapshot.progress.bytesDownloaded > 0
+          ? ` • ${formatBytes(snapshot.progress.bytesDownloaded)}`
+          : '';
+      progressPhase.textContent = `${snapshot.progress.phase}${sizeTxt}`;
+    }
+  }
+
+  // Single dominant CTA & explicit state banner
+  const setCheckStyle = (primary) => {
+    if (!checkBtn) return;
+    checkBtn.classList.toggle('btn-primary', primary);
+    checkBtn.classList.toggle('btn-secondary', !primary);
+  };
+
+  const checkedSuffix = snapshot.lastCheckedAt
+    ? ` (ultimo controllo: ${formatCheckedTime(snapshot.lastCheckedAt)})`
+    : '';
+
+  if (statusBanner) {
+    if (snapshot.state === CONTENT_SYNC_STATES.CHECKING) {
+      statusBanner.className = 'status-banner loading';
+      statusBanner.innerHTML =
+        '<div class="spinner inline"></div><span>Verifica nuove lezioni nel catalogo in corso...</span>';
+    } else if (snapshot.state === CONTENT_SYNC_STATES.DOWNLOADING) {
+      statusBanner.className = 'status-banner loading';
+      statusBanner.innerHTML =
+        '<div class="spinner inline"></div><span>Download delle lezioni selezionate in cache offline...</span>';
+    } else if (snapshot.state === CONTENT_SYNC_STATES.UPDATES_AVAILABLE) {
+      statusBanner.className = 'status-banner warning';
+      const parts = [];
+      if (newCount > 0) parts.push(`${newCount} ${newCount === 1 ? 'nuova lezione' : 'nuove lezioni'}`);
+      if (updatedCount > 0) parts.push(`${updatedCount} ${updatedCount === 1 ? 'aggiornata' : 'aggiornate'}`);
+      statusBanner.textContent = `Trovate modifiche nel catalogo: ${parts.join(' e ')}. Premi "Scarica nuove lezioni" per aggiungerle subito senza aggiornare l'app.`;
+    } else if (snapshot.state === CONTENT_SYNC_STATES.UP_TO_DATE) {
+      statusBanner.className = 'status-banner success';
+      statusBanner.textContent = `Catalogo aggiornato: nessuna nuova lezione disponibile${checkedSuffix}.`;
+    } else if (snapshot.state === CONTENT_SYNC_STATES.ERROR) {
+      statusBanner.className = 'status-banner error';
+      statusBanner.textContent = snapshot.lastError || 'Errore durante la sincronizzazione delle lezioni.';
+    } else {
+      statusBanner.className = 'status-banner';
+      statusBanner.textContent = 'Premi "Verifica nuove lezioni" per controllare il catalogo aggiornato.';
+    }
+  }
+
+  if (snapshot.state === CONTENT_SYNC_STATES.ERROR) {
+    retryBtn?.classList.remove('hidden');
+    downloadBtn?.classList.add('hidden');
+    offlineAllBtn?.classList.add('hidden');
+    setCheckStyle(false);
+  } else if (pendingUpdates > 0) {
+    retryBtn?.classList.add('hidden');
+    downloadBtn?.classList.remove('hidden');
+    if (downloadBtn) {
+      const span = downloadBtn.querySelector('span');
+      if (span) {
+        span.textContent =
+          pendingUpdates === 1
+            ? 'Scarica 1 lezione'
+            : `Scarica ${pendingUpdates} lezioni`;
+      }
+    }
+    offlineAllBtn?.classList.add('hidden');
+    setCheckStyle(false);
+  } else {
+    retryBtn?.classList.add('hidden');
+    downloadBtn?.classList.add('hidden');
+    offlineAllBtn?.classList.toggle('hidden', pendingOffline === 0);
+    setCheckStyle(true);
+  }
+
+  // Per-lesson sync list
+  if (listEl) {
+    const catalog = snapshot.remoteCatalog || snapshot.currentCatalog;
+    const lessons = Array.isArray(catalog?.lessons) ? catalog.lessons : [];
+    const newIds = new Set(snapshot.newLessons.map((l) => l.id));
+    const updIds = new Set(snapshot.updatedLessons.map((l) => l.id));
+
+    if (!lessons.length) {
+      listEl.innerHTML = '';
+      return;
+    }
+
+    listEl.innerHTML = '';
+    lessons.forEach((lesson) => {
+      const stored = snapshot.storedLessons?.[lesson.id];
+      const item = document.createElement('div');
+      item.className = 'sync-lesson-item';
+
+      const info = document.createElement('div');
+      info.className = 'sync-lesson-info';
+      const title = document.createElement('div');
+      title.className = 'sync-lesson-title';
+      title.textContent = lesson.title;
+      const meta = document.createElement('div');
+      meta.className = 'sync-lesson-meta';
+      const sizeInfo = stored?.bytesDownloaded ? ` • ${formatBytes(stored.bytesDownloaded)}` : '';
+      meta.textContent = `${lesson.subjectLabel} • ${lesson.ageLabel} • ${lesson.durationLabel}${sizeInfo}`;
+      info.append(title, meta);
+
+      const pill = document.createElement('span');
+      if (newIds.has(lesson.id)) {
+        pill.className = 'badge green';
+        pill.textContent = 'Nuova';
+      } else if (updIds.has(lesson.id)) {
+        pill.className = 'badge amber';
+        pill.textContent = 'Aggiornata';
+      } else if (stored?.offlineReady) {
+        pill.className = 'badge blue';
+        pill.textContent = 'Offline ✓';
+      } else {
+        pill.className = 'badge';
+        pill.textContent = 'Online';
+      }
+
+      item.append(info, pill);
+      listEl.appendChild(item);
+    });
+  }
 }
 
 function bootstrap() {
@@ -346,11 +531,45 @@ function bootstrap() {
   const catalog = new CatalogManager({
     onPlayLesson: (lesson) => {
       appFsm.transitionTo(APP_STATES.PLAYER_LOADING, { lessonId: lesson.id });
-      player.open(lesson).then(() => {
+      player.open(lesson, catalog.catalog).then(() => {
         appFsm.transitionTo(APP_STATES.PLAYER_ACTIVE, { lessonId: lesson.id });
       });
     },
     onOpenDetail: (lesson) => openLessonDetail(lesson),
+  });
+  catalogRef = catalog;
+
+  const contentSync = new ContentSyncManager({
+    onStateChange: (snapshot) => {
+      renderSyncUI(snapshot);
+    },
+    onUpdatesDetected: (snapshot) => {
+      const banner = document.getElementById('lessons-update-banner');
+      const msg = document.getElementById('lessons-update-msg');
+      const combined = [...snapshot.newLessons, ...snapshot.updatedLessons];
+      if (msg && combined.length) {
+        const titles = combined
+          .slice(0, 2)
+          .map((l) => l.title)
+          .join(', ');
+        const extra = combined.length > 2 ? ` e altre ${combined.length - 2}` : '';
+        msg.textContent = `${combined.length} ${combined.length === 1 ? 'lezione pronta' : 'lezioni pronte'} (${titles}${extra}). Nessun aggiornamento dell'app richiesto.`;
+      }
+      banner?.classList.remove('hidden');
+      catalog.setLessonStatuses(contentSync.getLessonStatusSets());
+    },
+    onCatalogUpdated: (remoteCatalog, downloadedLessons) => {
+      catalog.applyCatalog(remoteCatalog, contentSync.getLessonStatusSets());
+      document.getElementById('lessons-update-banner')?.classList.add('hidden');
+      if (downloadedLessons.length > 0) {
+        showToast(
+          downloadedLessons.length === 1
+            ? `Lezione "${downloadedLessons[0].title}" scaricata!`
+            : `${downloadedLessons.length} lezioni scaricate e pronte!`,
+          'success'
+        );
+      }
+    },
   });
 
   player = new LessonPlayer({
@@ -383,7 +602,45 @@ function bootstrap() {
   // Detail modal watch CTA
   document.getElementById('detail-watch-btn')?.addEventListener('click', () => {
     closeModal('detail-modal');
-    if (activeDetailLesson) player.open(activeDetailLesson);
+    if (activeDetailLesson) player.open(activeDetailLesson, catalog.catalog);
+  });
+
+  // Lessons sync modal & update banner triggers
+  const openLessonsSync = () => {
+    openModal('lessons-sync-modal');
+    contentSync.checkForUpdates({ silent: false, force: true });
+  };
+  document.getElementById('lessons-sync-btn')?.addEventListener('click', openLessonsSync);
+  document.getElementById('footer-sync-btn')?.addEventListener('click', openLessonsSync);
+  document.getElementById('sync-check-btn')?.addEventListener('click', () => {
+    contentSync.checkForUpdates({ silent: false, force: true });
+  });
+  document.getElementById('sync-download-btn')?.addEventListener('click', () => {
+    contentSync.downloadLessons('updates');
+  });
+  document.getElementById('sync-offline-all-btn')?.addEventListener('click', () => {
+    contentSync.downloadLessons('all');
+  });
+  document.getElementById('sync-retry-btn')?.addEventListener('click', () => {
+    const snap = contentSync.getSnapshot();
+    if (
+      snap.lastErrorPhase === 'download' &&
+      snap.newLessons.length + snap.updatedLessons.length > 0
+    ) {
+      contentSync.downloadLessons('updates');
+    } else {
+      contentSync.checkForUpdates({ silent: false, force: true });
+    }
+  });
+
+  const dismissLessonsBanner = () =>
+    document.getElementById('lessons-update-banner')?.classList.add('hidden');
+  document.getElementById('lessons-update-dismiss-btn')?.addEventListener('click', dismissLessonsBanner);
+  document.getElementById('lessons-update-later-btn')?.addEventListener('click', dismissLessonsBanner);
+  document.getElementById('lessons-update-now-btn')?.addEventListener('click', () => {
+    dismissLessonsBanner();
+    openModal('lessons-sync-modal');
+    contentSync.downloadLessons('updates');
   });
 
   // History modal triggers
@@ -512,8 +769,11 @@ function bootstrap() {
   appFsm.transitionTo(APP_STATES.CATALOG_LOADING);
   catalog
     .load()
-    .then(() => {
+    .then((data) => {
       appFsm.transitionTo(APP_STATES.CATALOG_READY);
+      contentSync.initWithCatalog(data);
+      catalog.setLessonStatuses(contentSync.getLessonStatusSets());
+      contentSync.startAutoCheck();
     })
     .catch((err) => {
       console.error('[App] Errore caricamento catalogo:', err);

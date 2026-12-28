@@ -1,11 +1,11 @@
-const APP_VERSION = '0.6.0';
-const CACHE_NAME = `eduflix-v${APP_VERSION}`;
+const APP_VERSION = '0.7.0';
+const APP_CACHE_NAME = `eduflix-app-v${APP_VERSION}`;
+const CONTENT_CACHE_NAME = 'eduflix-content-v1';
 
 const PRECACHE_URLS = [
   './',
   './index.html',
   './manifest.json',
-  './catalog.json',
   `./css/style.css?v=${APP_VERSION}`,
   `./js/app.js?v=${APP_VERSION}`,
   './js/config.js',
@@ -15,15 +15,10 @@ const PRECACHE_URLS = [
   './js/exporter.js',
   './js/github-api.js',
   './js/catalog.js',
+  './js/content-sync.js',
   './js/player.js',
   './js/pwa.js',
-  './lessons/struttura-atomo.js',
-  './lessons/eruzione-pompei.js',
-  './lessons/partita-doppia.js',
   './assets/img/logo.png',
-  './assets/thumbnails/eruzione-pompei.png',
-  './assets/thumbnails/struttura-atomo.png',
-  './assets/thumbnails/partita-doppia.png',
   './assets/icons/icon-192.png',
   './assets/icons/icon-512.png',
   './assets/icons/icon-maskable-192.png',
@@ -31,9 +26,17 @@ const PRECACHE_URLS = [
   './assets/icons/apple-touch-icon.png',
 ];
 
+function isContentRequest(url) {
+  return (
+    url.pathname.endsWith('/catalog.json') ||
+    url.pathname.includes('/lessons/') ||
+    url.pathname.includes('/assets/thumbnails/')
+  );
+}
+
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) =>
+    caches.open(APP_CACHE_NAME).then((cache) =>
       Promise.allSettled(
         PRECACHE_URLS.map((url) =>
           cache.add(url).catch((err) => {
@@ -52,7 +55,12 @@ self.addEventListener('activate', (event) => {
       .then((keys) =>
         Promise.all(
           keys
-            .filter((key) => key.startsWith('eduflix-') && key !== CACHE_NAME)
+            .filter(
+              (key) =>
+                key.startsWith('eduflix-') &&
+                key !== APP_CACHE_NAME &&
+                key !== CONTENT_CACHE_NAME
+            )
             .map((key) => caches.delete(key))
         )
       )
@@ -95,14 +103,46 @@ self.addEventListener('fetch', (event) => {
 
   if (!isSameOrigin && !isCdnAsset) return;
 
-  // Network-First with Cache Fallback
+  // Content requests (catalog, lesson modules, audio, thumbnails): separate persistent cache
+  if (isSameOrigin && isContentRequest(url)) {
+    const canonicalUrl = `${url.origin}${url.pathname}`;
+    const canonicalReq = new Request(canonicalUrl);
+    event.respondWith(
+      fetch(event.request)
+        .then((response) => {
+          if (response && response.ok) {
+            const clone = response.clone();
+            caches
+              .open(CONTENT_CACHE_NAME)
+              .then((cache) => cache.put(canonicalReq, clone))
+              .catch(() => {});
+          }
+          return response;
+        })
+        .catch(async () => {
+          const contentCache = await caches.open(CONTENT_CACHE_NAME);
+          const cachedCanonical = await contentCache.match(canonicalUrl, { ignoreSearch: true });
+          if (cachedCanonical) return cachedCanonical;
+          const cachedAny = await caches.match(event.request, { ignoreSearch: true });
+          if (cachedAny) return cachedAny;
+          return new Response('Offline — risorsa lezione non disponibile in cache.', {
+            status: 503,
+            statusText: 'Service Unavailable',
+            headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+          });
+        })
+    );
+    return;
+  }
+
+  // App Shell & CDN: Network-First with Cache Fallback
   event.respondWith(
     fetch(event.request)
       .then((response) => {
         if (response && response.ok) {
           const clone = response.clone();
           caches
-            .open(CACHE_NAME)
+            .open(APP_CACHE_NAME)
             .then((cache) => cache.put(event.request, clone))
             .catch(() => {});
         }

@@ -5,6 +5,19 @@ All notable changes to **EduFlix** will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.7.0] - 2026-12-28
+
+### Added
+- **Lesson Update Checker & On-Demand Downloader (`js/content-sync.js`):**
+  - Header **Lezioni** button (with live pending-updates badge & spinning indicator), footer trigger, and dedicated **Aggiornamento Lezioni** modal showing per-lesson status (`Nuova`, `Aggiornata`, `Offline ✓`, `Online`), progress bar, and explicit error diagnostics with **Riprova**.
+  - Automatic silent check for new/updated lessons on startup, tab focus (`visibilitychange`), reconnect (`online`), and periodic interval (`10m`), surfacing a non-intrusive floating banner stacked cleanly above PWA app updates.
+  - Explicit `CONTENT_SYNC` finite state machine in `js/fsm.js` and persistent sync metadata in `localStorage` (`js/storage.js`).
+- **Content Updates Decoupled from `APP_VERSION`:**
+  - Two-tier Service Worker caching in `sw.js`: `eduflix-app-v0.7.0` for App Shell and persistent `eduflix-content-v1` for `catalog.json`, `lessons/*`, and `assets/thumbnails/*` (downloaded lessons survive app shell updates).
+  - Removed hardcoded lesson modules and thumbnails from `sw.js` `PRECACHE_URLS`.
+  - Added deterministic `getLessonRevision(lesson, catalog)` cache-busting (`?rev=`) strictly driven by content metadata (`contentVersion`, `updatedAt`, `durationSec`, `chapterCount`), never `APP_VERSION`.
+  - Documented the rule in `LESSON_SPEC.md` and `AGENTS.md`: adding or modifying lessons never bumps `APP_VERSION`.
+
 ## [0.6.0] - 2026-12-28
 
 ### Added

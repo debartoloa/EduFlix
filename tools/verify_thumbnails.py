@@ -254,10 +254,115 @@ def draw_accounting_poster() -> Image.Image:
     return img.resize((W, H), Image.Resampling.LANCZOS)
 
 
+def draw_dialogue_poster() -> Image.Image:
+    # Render at 2x resolution and LANCZOS-downsample for razor-sharp storybook look
+    sw, sh = W * 2, H * 2
+    img = Image.new("RGB", (sw, sh), (86, 190, 255))
+    draw = ImageDraw.Draw(img)
+
+    # Sunny storybook sky gradient
+    for y in range(sh):
+        t = y / sh
+        if t < 0.72:
+            u = t / 0.72
+            r = int(52 + u * 88)
+            g = int(172 + u * 54)
+            b = int(252 - u * 6)
+        else:
+            r, g, b = 52, 211, 120
+        draw.line([(0, y), (sw, y)], fill=(r, g, b))
+
+    # Warm sun glow in upper right
+    glow = Image.new("RGBA", (sw, sh), (0, 0, 0, 0))
+    gd = ImageDraw.Draw(glow)
+    gd.ellipse([sw - 290, -70, sw + 50, 270], fill=(254, 240, 138, 195))
+    glow = glow.filter(ImageFilter.GaussianBlur(42))
+    img = Image.alpha_composite(img.convert("RGBA"), glow).convert("RGB")
+    draw = ImageDraw.Draw(img)
+    draw.ellipse([sw - 200, 20, sw - 40, 180], fill=(253, 224, 71), outline=(254, 249, 195), width=6)
+
+    # Fluffy white clouds
+    for (cx_c, cy_c, s) in ((190, 118, 1.0), (630, 86, 0.85), (950, 138, 0.75)):
+        r = int(42 * s)
+        draw.ellipse([cx_c - r * 2, cy_c - r, cx_c, cy_c + r], fill=(255, 255, 255))
+        draw.ellipse([cx_c - r, cy_c - int(r * 1.4), cx_c + r, cy_c + r], fill=(255, 255, 255))
+        draw.ellipse([cx_c, cy_c - r, cx_c + r * 2, cy_c + r], fill=(255, 255, 255))
+
+    # Rolling emerald meadow hills
+    draw.ellipse([-140, sh - 280, 760, sh + 220], fill=(34, 197, 94))
+    draw.ellipse([480, sh - 260, sw + 180, sh + 240], fill=(22, 163, 74))
+    draw.ellipse([180, sh - 210, sw - 180, sh + 180], fill=(74, 222, 128))
+
+    # Rainbow Bridge arch across center!
+    cx = sw // 2
+    cy_arc = sh - 135
+    rainbow = [(239, 68, 68), (249, 115, 22), (250, 204, 21), (34, 197, 94), (56, 189, 248)]
+    for i, col in enumerate(rainbow):
+        rad = 320 - i * 20
+        draw.arc([cx - rad, cy_arc - rad, cx + rad, cy_arc + rad], start=180, end=360, fill=col, width=18)
+
+    # Left Direct Speech Bubble (white + sky-blue border + pink : « » badges!)
+    draw.rounded_rectangle([84, 184, 520, 424], radius=48, fill=(255, 253, 247), outline=(14, 165, 233), width=10)
+    draw.polygon([(200, 422), (170, 488), (264, 422)], fill=(255, 253, 247), outline=(14, 165, 233))
+    draw.rectangle([196, 412, 266, 428], fill=(255, 253, 247))
+    # Big stylized colon & guillemets pills inside left bubble
+    draw.ellipse([142, 260, 174, 292], fill=(236, 72, 153))
+    draw.ellipse([142, 316, 174, 348], fill=(236, 72, 153))
+    draw.rounded_rectangle([204, 252, 466, 356], radius=24, fill=(224, 242, 254), outline=(236, 72, 153), width=6)
+    draw.line([(248, 282), (226, 304), (248, 326)], fill=(190, 24, 93), width=9)
+    draw.line([(270, 282), (248, 304), (270, 326)], fill=(190, 24, 93), width=9)
+    draw.rounded_rectangle([292, 288, 378, 320], radius=12, fill=(14, 165, 233))
+    draw.line([(402, 282), (424, 304), (402, 326)], fill=(190, 24, 93), width=9)
+    draw.line([(424, 282), (446, 304), (424, 326)], fill=(190, 24, 93), width=9)
+
+    # Right Indirect Speech Bubble (soft mint + emerald border + golden bridge pill!)
+    draw.rounded_rectangle([sw - 520, 184, sw - 84, 424], radius=48, fill=(236, 253, 245), outline=(16, 185, 129), width=10)
+    draw.polygon([(sw - 264, 422), (sw - 170, 488), (sw - 200, 422)], fill=(236, 253, 245), outline=(16, 185, 129))
+    draw.rectangle([sw - 266, 412, sw - 196, 428], fill=(236, 253, 245))
+    draw.rounded_rectangle([sw - 472, 254, sw - 332, 354], radius=24, fill=(254, 243, 199), outline=(245, 158, 11), width=7)
+    draw.rounded_rectangle([sw - 310, 270, sw - 134, 302], radius=12, fill=(16, 185, 129))
+    draw.rounded_rectangle([sw - 310, 316, sw - 180, 344], radius=12, fill=(52, 211, 153))
+
+    # Central Golden Bridge Circle ("→")
+    draw.ellipse([cx - 64, 240, cx + 64, 368], fill=(254, 243, 199), outline=(245, 158, 11), width=10)
+    draw.line([(cx - 28, 304), (cx + 26, 304)], fill=(180, 83, 9), width=12)
+    draw.line([(cx + 6, 280), (cx + 30, 304), (cx + 6, 328)], fill=(180, 83, 9), width=12)
+
+    # Cute stylized Leo (left, red cap + blue shirt) & Mia (right, golden hair + yellow shirt)
+    # Leo
+    lx, ly = 215, sh - 102
+    draw.rounded_rectangle([lx - 44, ly - 58, lx + 44, ly + 42], radius=22, fill=(14, 165, 233))
+    draw.ellipse([lx - 42, ly - 134, lx + 42, ly - 50], fill=(250, 210, 180))
+    draw.pieslice([lx - 46, ly - 144, lx + 46, ly - 64], start=180, end=360, fill=(239, 68, 68))
+    draw.rounded_rectangle([lx - 10, ly - 114, lx + 64, ly - 98], radius=8, fill=(220, 38, 38))
+    draw.ellipse([lx - 18, ly - 98, lx - 6, ly - 86], fill=(17, 24, 39))
+    draw.ellipse([lx + 8, ly - 98, lx + 20, ly - 86], fill=(17, 24, 39))
+
+    # Mia
+    mx, my = sw - 215, sh - 102
+    draw.rounded_rectangle([mx - 44, my - 58, mx + 44, my + 42], radius=22, fill=(250, 204, 21))
+    draw.ellipse([mx - 74, my - 114, mx - 30, my - 60], fill=(217, 119, 6))
+    draw.ellipse([mx + 30, my - 114, mx + 74, my - 60], fill=(217, 119, 6))
+    draw.ellipse([mx - 42, my - 134, mx + 42, my - 50], fill=(250, 210, 180))
+    draw.pieslice([mx - 44, my - 142, mx + 44, my - 68], start=180, end=360, fill=(217, 119, 6))
+    draw.ellipse([mx - 20, my - 98, mx - 8, my - 86], fill=(17, 24, 39))
+    draw.ellipse([mx + 6, my - 98, mx + 18, my - 86], fill=(17, 24, 39))
+
+    # Playful confetti sparkles
+    conf_cols = [(236, 72, 153), (250, 204, 21), (16, 185, 129), (168, 85, 247), (249, 115, 22)]
+    for i in range(28):
+        sx = (i * 293 + 91) % sw
+        sy = (i * 157 + 47) % int(sh * 0.72)
+        draw.ellipse([sx - 6, sy - 6, sx + 6, sy + 6], fill=conf_cols[i % len(conf_cols)])
+
+    return img.resize((W, H), Image.Resampling.LANCZOS)
+
+
 RENDERERS = {
     "volcano": draw_volcano_poster,
     "atom": draw_atom_poster,
     "accounting": draw_accounting_poster,
+    "dialogue": draw_dialogue_poster,
 }
 
 

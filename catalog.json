@@ -4,6 +4,11 @@
   "updatedAt": "2026-12-28",
   "subjects": [
     {
+      "id": "italiano",
+      "label": "Italiano",
+      "labelEn": "Italian Language"
+    },
+    {
       "id": "economia-aziendale",
       "label": "Economia Aziendale",
       "labelEn": "Business Economics"
@@ -53,6 +58,29 @@
   ],
   "lessons": [
     {
+      "id": "discorso-diretto-indiretto",
+      "title": "Discorso Diretto e Discorso Indiretto",
+      "titleEn": "Direct and Indirect Speech",
+      "subject": "italiano",
+      "subjectLabel": "Italiano",
+      "ageGroup": "6-10",
+      "ageLabel": "6–10 anni",
+      "durationSec": 124,
+      "durationLabel": "2:04",
+      "featured": true,
+      "level": "Primaria",
+      "previewTheme": "dialogue",
+      "thumbnail": "./assets/thumbnails/discorso-diretto-indiretto.png",
+      "accentColor": "#E50914",
+      "module": "./lessons/discorso-diretto-indiretto.js",
+      "shortDescription": "Impara giocando nel Parco dei Fumetti con Leo, Mia, il cagnolino Luna e il pappagallo Pippo: due punti, virgolette, il ponte «che», pronomi, domande e sfida finale!",
+      "shortDescriptionEn": "Learn by playing in Comic Park with Leo, Mia, puppy Luna, and Pippo the parrot: colons, quotes, the magic bridge, pronouns, questions, and a fun final challenge!",
+      "description": "Una lezione 3D allegra e super pratica pensata per la scuola primaria (6–10 anni): scopri come riconoscere il discorso diretto con due punti e virgolette, attraversa il Ponte Arcobaleno con «che», «se» e «di» per passare al discorso indiretto, fai attenzione ai pronomi come «mio → suo», trasforma domande e comandi e mettiti alla prova con la sfida finale tra i coriandoli!",
+      "descriptionEn": "A cheerful, super-practical 3D lesson for primary school kids (ages 6–10): spot direct speech with colons and quotation marks, cross the Rainbow Bridge with 'that', 'if', and 'to' for indirect speech, transform pronouns like 'my → her', practice questions and commands, and celebrate with a confetti challenge!",
+      "tags": ["italiano", "grammatica", "discorso-diretto", "discorso-indiretto", "primaria", "virgolette", "fumetti"],
+      "chapterCount": 6
+    },
+    {
       "id": "partita-doppia",
       "title": "La Partita Doppia in Economia Aziendale",
       "titleEn": "Double-Entry Bookkeeping in Accounting",
@@ -62,7 +90,7 @@
       "ageLabel": "14–18 anni",
       "durationSec": 163,
       "durationLabel": "2:43",
-      "featured": true,
+      "featured": false,
       "level": "Superiori",
       "previewTheme": "accounting",
       "thumbnail": "./assets/thumbnails/partita-doppia.png",

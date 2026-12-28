@@ -1,6 +1,26 @@
-export const APP_VERSION = '0.6.0';
+export const APP_VERSION = '0.7.0';
 export const APP_NAME = 'EduFlix';
-export const CACHE_NAME = `eduflix-v${APP_VERSION}`;
+export const CACHE_NAME = `eduflix-app-v${APP_VERSION}`;
+export const CONTENT_CACHE_NAME = 'eduflix-content-v1';
+
+export const CONTENT_SYNC_CONFIG = Object.freeze({
+  CHECK_INTERVAL_MS: 10 * 60 * 1000,
+  MIN_AUTO_CHECK_GAP_MS: 60 * 1000,
+  FETCH_TIMEOUT_MS: 10_000,
+});
+
+export function getLessonRevision(lesson, catalog = null) {
+  const raw = [
+    lesson?.contentVersion,
+    lesson?.updatedAt,
+    catalog?.updatedAt,
+    lesson?.durationSec,
+    lesson?.chapterCount,
+  ]
+    .filter(Boolean)
+    .join('-');
+  return encodeURIComponent(raw || '1');
+}
 
 export const EXPORT_PRESETS = Object.freeze({
   low: Object.freeze({
@@ -37,6 +57,7 @@ export const SPEED_OPTIONS = Object.freeze([0.8, 1.0, 1.2, 1.5]);
 export const STORAGE_KEYS = Object.freeze({
   GITHUB_CONFIG: 'eduflix_github_config',
   PREFS: 'eduflix_prefs',
+  CONTENT_SYNC: 'eduflix_content_sync',
 });
 
 export const DEFAULT_PREFS = Object.freeze({

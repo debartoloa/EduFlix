@@ -1,4 +1,4 @@
-import { DEFAULT_GITHUB_CONFIG, DEFAULT_PREFS, STORAGE_KEYS } from './config.js';
+import { DEFAULT_GITHUB_CONFIG, DEFAULT_PREFS, STORAGE_KEYS } from './config.js?v=0.7.0';
 
 const DB_NAME = 'eduflix-db';
 const DB_VERSION = 1;
@@ -168,4 +168,42 @@ export function savePrefs(patch) {
     console.warn('[Storage] Salvataggio preferenze fallito:', err);
   }
   return next;
+}
+
+export function getContentSyncState() {
+  const empty = {
+    syncedCatalogUpdatedAt: '',
+    lastCheckedAt: '',
+    lessons: {},
+  };
+  try {
+    if (typeof localStorage === 'undefined') return empty;
+    const raw = localStorage.getItem(STORAGE_KEYS.CONTENT_SYNC);
+    if (!raw) return empty;
+    const parsed = JSON.parse(raw);
+    return {
+      syncedCatalogUpdatedAt: typeof parsed?.syncedCatalogUpdatedAt === 'string' ? parsed.syncedCatalogUpdatedAt : '',
+      lastCheckedAt: typeof parsed?.lastCheckedAt === 'string' ? parsed.lastCheckedAt : '',
+      lessons: parsed?.lessons && typeof parsed.lessons === 'object' && !Array.isArray(parsed.lessons) ? parsed.lessons : {},
+    };
+  } catch (err) {
+    console.warn('[Storage] Lettura stato sync lezioni fallita:', err);
+    return empty;
+  }
+}
+
+export function saveContentSyncState(nextState) {
+  const clean = {
+    syncedCatalogUpdatedAt: typeof nextState?.syncedCatalogUpdatedAt === 'string' ? nextState.syncedCatalogUpdatedAt : '',
+    lastCheckedAt: typeof nextState?.lastCheckedAt === 'string' ? nextState.lastCheckedAt : '',
+    lessons: nextState?.lessons && typeof nextState.lessons === 'object' && !Array.isArray(nextState.lessons) ? nextState.lessons : {},
+  };
+  try {
+    if (typeof localStorage !== 'undefined') {
+      localStorage.setItem(STORAGE_KEYS.CONTENT_SYNC, JSON.stringify(clean));
+    }
+  } catch (err) {
+    console.warn('[Storage] Salvataggio stato sync lezioni fallito:', err);
+  }
+  return clean;
 }

@@ -95,7 +95,7 @@ export const manifest = {
 ```
 
 > **Voci neurali & sincronizzazione definitiva:** dopo aver scritto `manifest.subtitles`, esegui in sequenza:
-> 1. `python tools/generate_voiceover.py --lesson <slug>` (genera clip MP3 neurali moderne `Isabella`, `Diego` IT e `Andrew` EN).
+> 1. `python tools/generate_voiceover.py --lesson <slug>` (genera le 4 voci neurali italiane — default **William (Baritono Multi)**, più Giuseppe, Isabella, Brian — e **Andrew** EN).
 > 2. `python tools/sync_timings.py --lesson <slug>` (misura la durata reale di ogni MP3 con `ffprobe` e genera `lessons/audio/<slug>/timing.json` con `timeAnchors`, capitoli, sottotitoli, SFX e camera sincronizzati al millisecondo).
 > Il player carica automaticamente `timing.json`, garantendo che **nessuna scena o sottotitolo cambi prima che la voce abbia finito di leggere**.
 
@@ -128,5 +128,5 @@ export const manifest = {
 3. `cameraKeyframes` coprono da `0` a `durationSec` senza tagli bruschi.
 4. `subtitles` sono presenti in italiano (e idealmente inglese) senza sovrapposizioni temporali.
 5. `sfxCues` sono allineati ai momenti visivi chiave della lezione.
-6. La voce corrispondente è registrata in `catalog.json` con `durationSec` e `chapterCount` allineati.
-7. La lezione viene inclusa in `PRECACHE_URLS` di `sw.js` se desideri renderla disponibile subito offline.
+6. La voce corrispondente è registrata in `catalog.json` con `durationSec`, `chapterCount` e `updatedAt` (e opzionalmente `contentVersion` quando aggiorni una lezione esistente).
+7. **NON incrementare `APP_VERSION` e NON modificare `sw.js`** quando aggiungi o aggiorni solo una lezione: EduFlix rileva automaticamente le modifiche in `catalog.json` e scarica i nuovi contenuti nella cache dedicata `eduflix-content-v1`.

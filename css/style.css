@@ -337,6 +337,26 @@ a:hover {
   background: rgba(229, 9, 20, 0.28);
 }
 
+.icon-btn.has-updates {
+  background: rgba(16, 185, 129, 0.16);
+  border-color: rgba(16, 185, 129, 0.55);
+  color: #FFFFFF;
+}
+
+.icon-btn.has-updates:hover {
+  background: rgba(16, 185, 129, 0.26);
+}
+
+.icon-btn.has-updates .count-badge {
+  background: var(--color-success);
+  color: #062118;
+  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.6);
+}
+
+.icon-btn.is-spinning .icon-svg {
+  animation: spin 900ms linear infinite;
+}
+
 .count-badge {
   position: absolute;
   top: -5px;
@@ -866,6 +886,30 @@ a:hover {
   font-size: 0.7rem;
   font-weight: 800;
   letter-spacing: 0.05em;
+}
+
+.card-status-pill {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  backdrop-filter: blur(6px);
+}
+
+.card-status-pill.new {
+  background: rgba(16, 185, 129, 0.92);
+  color: #042117;
+  box-shadow: 0 2px 10px rgba(16, 185, 129, 0.45);
+}
+
+.card-status-pill.offline {
+  background: rgba(14, 14, 18, 0.82);
+  color: #6EE7B7;
+  border: 1px solid rgba(16, 185, 129, 0.45);
 }
 
 .card-play-overlay {
@@ -1733,13 +1777,77 @@ a:hover {
   gap: 8px;
 }
 
-/* PWA Update Toast */
-.pwa-update-banner {
+/* Lessons Sync Modal */
+.sync-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.sync-lessons-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sync-lesson-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: #141417;
+  border: 1px solid var(--border-subtle);
+}
+
+.sync-lesson-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.sync-lesson-title {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin: 0 0 2px;
+  color: var(--text-primary);
+}
+
+.sync-lesson-meta {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.badge.amber {
+  background: var(--color-warning-bg);
+  border-color: rgba(245, 158, 11, 0.48);
+  color: #FDE68A;
+}
+
+.badge.blue {
+  background: rgba(56, 189, 248, 0.14);
+  border-color: rgba(56, 189, 248, 0.45);
+  color: #BAE6FD;
+}
+
+/* Floating Update Banners Stack */
+.floating-banners-stack {
   position: fixed;
   right: 16px;
   bottom: 16px;
   z-index: 500;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
   max-width: min(400px, calc(100vw - 32px));
+}
+
+/* PWA Update Toast */
+.pwa-update-banner {
+  position: relative;
+  width: 100%;
   background: rgba(20, 20, 24, 0.96);
   border: 1px solid rgba(229, 9, 20, 0.55);
   border-radius: var(--radius-md);
@@ -1750,6 +1858,10 @@ a:hover {
   flex-direction: column;
   gap: 10px;
   animation: slideUp 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lessons-update-banner {
+  border-color: rgba(16, 185, 129, 0.62);
 }
 
 @keyframes slideUp {

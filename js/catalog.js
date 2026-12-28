@@ -1,4 +1,4 @@
-import { APP_VERSION } from './config.js?v=0.6.0';
+import { getLessonRevision } from './config.js?v=0.7.0';
 
 function drawAtomGraphic(ctx, w, h, t, options = {}) {
   const cx = options.cx ?? w * 0.5;
@@ -325,11 +325,99 @@ function drawAccountingGraphic(ctx, w, h, t, options = {}) {
   }
 }
 
+function drawDialogueGraphic(ctx, w, h, t, options = {}) {
+  const cx = options.cx ?? w * 0.52;
+  const cy = options.cy ?? h * 0.52;
+  const baseR = options.radius ?? Math.min(w, h) * 0.36;
+
+  // Cheerful twilight-sky-to-park gradient (blends cleanly with dark EduFlix Hero overlay!)
+  const sky = ctx.createRadialGradient(cx, cy * 0.85, baseR * 0.1, cx, cy, Math.max(w, h) * 0.78);
+  sky.addColorStop(0, 'rgba(56, 189, 248, 0.42)');
+  sky.addColorStop(0.45, 'rgba(16, 185, 129, 0.22)');
+  sky.addColorStop(0.75, '#0F1F38');
+  sky.addColorStop(1, '#08101E');
+  ctx.fillStyle = sky;
+  ctx.fillRect(0, 0, w, h);
+
+  // Rainbow Bridge Arch glowing softly
+  const rainbow = ['#EF4444', '#F97316', '#FACC15', '#22C55E', '#38BDF8'];
+  rainbow.forEach((col, i) => {
+    ctx.beginPath();
+    ctx.arc(cx, cy + baseR * 0.62, baseR * (1.18 - i * 0.08), Math.PI, Math.PI * 2);
+    ctx.strokeStyle = col;
+    ctx.globalAlpha = 0.52;
+    ctx.lineWidth = Math.max(2, baseR * 0.045);
+    ctx.stroke();
+  });
+  ctx.globalAlpha = 1;
+
+  // Left bouncing Direct Speech Bubble (: « »)
+  const bobL = Math.sin(t * 2.2) * baseR * 0.055;
+  const lx = cx - baseR * 0.82;
+  const ly = cy - baseR * 0.12 + bobL;
+  const bw = baseR * 0.94;
+  const bh = baseR * 0.52;
+  ctx.fillStyle = 'rgba(255, 253, 247, 0.95)';
+  ctx.strokeStyle = '#38BDF8';
+  ctx.lineWidth = Math.max(2.2, baseR * 0.032);
+  ctx.beginPath();
+  ctx.roundRect(lx - bw / 2, ly - bh / 2, bw, bh, baseR * 0.14);
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.fillStyle = '#EC4899';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.font = `800 ${Math.max(11, Math.round(baseR * 0.18))}px Montserrat, sans-serif`;
+  ctx.fillText(': « ... »', lx, ly + 1);
+
+  // Right bouncing Indirect Speech Bubble (che / se / di)
+  const bobR = Math.cos(t * 2.2) * baseR * 0.055;
+  const rx = cx + baseR * 0.82;
+  const ry = cy - baseR * 0.12 + bobR;
+  ctx.fillStyle = 'rgba(236, 253, 245, 0.95)';
+  ctx.strokeStyle = '#10B981';
+  ctx.beginPath();
+  ctx.roundRect(rx - bw / 2, ry - bh / 2, bw, bh, baseR * 0.14);
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.fillStyle = '#B45309';
+  ctx.font = `800 ${Math.max(10, Math.round(baseR * 0.14))}px Montserrat, sans-serif`;
+  ctx.fillText('che • se • di', rx, ry + 1);
+
+  // Center glowing bridge badge
+  const pulse = 1 + 0.07 * Math.sin(t * 3.5);
+  ctx.fillStyle = '#FEF3C7';
+  ctx.strokeStyle = '#F59E0B';
+  ctx.lineWidth = Math.max(2, baseR * 0.028);
+  ctx.beginPath();
+  ctx.arc(cx, cy - baseR * 0.12, baseR * 0.18 * pulse, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+  ctx.fillStyle = '#B45309';
+  ctx.font = `800 ${Math.max(11, Math.round(baseR * 0.19))}px Montserrat, sans-serif`;
+  ctx.fillText('→', cx, cy - baseR * 0.11);
+
+  // Floating playful confetti sparkles
+  const cols = ['#F472B6', '#FACC15', '#34D399', '#38BDF8', '#C084FC'];
+  for (let i = 0; i < 24; i += 1) {
+    const sx = (((i * 181 + t * (12 + (i % 4) * 5)) % w) + w) % w;
+    const sy = (((i * 131 - t * (14 + (i % 5) * 4)) % h) + h) % h;
+    ctx.fillStyle = cols[i % cols.length];
+    ctx.beginPath();
+    ctx.arc(sx, sy, i % 3 === 0 ? 3 : 1.8, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
+
 function drawThemePreview(ctx, w, h, t, theme, options = {}) {
   if (theme === 'volcano') {
     drawVolcanoGraphic(ctx, w, h, t, options);
   } else if (theme === 'accounting') {
     drawAccountingGraphic(ctx, w, h, t, options);
+  } else if (theme === 'dialogue') {
+    drawDialogueGraphic(ctx, w, h, t, options);
   } else {
     drawAtomGraphic(ctx, w, h, t, options);
   }
@@ -345,6 +433,8 @@ export class CatalogManager {
     this.selectedSubject = 'all';
     this.selectedAge = 'all';
 
+    this._newLessonIds = new Set();
+    this._offlineReadyIds = new Set();
     this._heroRafId = null;
     this._previewRafs = new Map();
 
@@ -424,6 +514,42 @@ export class CatalogManager {
       }
       throw err;
     }
+  }
+
+  setLessonStatuses({ newLessonIds, offlineReadyIds } = {}) {
+    if (newLessonIds instanceof Set) this._newLessonIds = newLessonIds;
+    if (offlineReadyIds instanceof Set) this._offlineReadyIds = offlineReadyIds;
+    if (this.catalog) {
+      this.renderRows();
+    }
+  }
+
+  applyCatalog(data, statusSets = null) {
+    if (!data || !Array.isArray(data.lessons)) return;
+    this.catalog = data;
+    if (statusSets) {
+      if (statusSets.newLessonIds instanceof Set) this._newLessonIds = statusSets.newLessonIds;
+      if (statusSets.offlineReadyIds instanceof Set) this._offlineReadyIds = statusSets.offlineReadyIds;
+    }
+
+    const validSubjects = new Set((data.subjects || []).map((s) => s.id));
+    const validAges = new Set((data.ageGroups || []).map((a) => a.id));
+    if (this.selectedSubject !== 'all' && !validSubjects.has(this.selectedSubject)) {
+      this.selectedSubject = 'all';
+    }
+    if (this.selectedAge !== 'all' && !validAges.has(this.selectedAge)) {
+      this.selectedAge = 'all';
+    }
+
+    this.els.loading?.classList.add('hidden');
+    this.els.error?.classList.add('hidden');
+    this.els.heroSection?.classList.remove('hidden');
+    this.els.filterBar?.classList.remove('hidden');
+    this.els.rows?.classList.remove('hidden');
+
+    this.renderHero();
+    this.renderFilters();
+    this.renderRows();
   }
 
   resetFilters() {
@@ -730,11 +856,12 @@ export class CatalogManager {
     media.className = 'lesson-card-media';
 
     const theme = lesson.previewTheme || 'atom';
+    const rev = getLessonRevision(lesson, this.catalog);
     const thumbImg = document.createElement('img');
     thumbImg.className = 'card-thumb';
     thumbImg.src = lesson.thumbnail
-      ? `${lesson.thumbnail}?v=${APP_VERSION}`
-      : `./assets/thumbnails/${lesson.id}.png?v=${APP_VERSION}`;
+      ? `${lesson.thumbnail}?rev=${rev}`
+      : `./assets/thumbnails/${lesson.id}.png?rev=${rev}`;
     thumbImg.alt = lesson.title;
     thumbImg.loading = 'lazy';
     thumbImg.width = 640;
@@ -760,6 +887,18 @@ export class CatalogManager {
     badge3d.className = 'card-3d-pill';
     badge3d.textContent = '3D';
     media.appendChild(badge3d);
+
+    if (this._newLessonIds.has(lesson.id)) {
+      const statusPill = document.createElement('span');
+      statusPill.className = 'card-status-pill new';
+      statusPill.textContent = 'NUOVA';
+      media.appendChild(statusPill);
+    } else if (this._offlineReadyIds.has(lesson.id)) {
+      const statusPill = document.createElement('span');
+      statusPill.className = 'card-status-pill offline';
+      statusPill.textContent = 'Offline ✓';
+      media.appendChild(statusPill);
+    }
 
     const dur = document.createElement('span');
     dur.className = 'card-duration-badge';

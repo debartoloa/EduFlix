@@ -6,3 +6,4 @@
 > 3. `catalog.json`
 >
 > **Non esplorare né modificare** `js/app.js`, `css/style.css`, `index.html`, `sw.js` o le altre lezioni esistenti, a meno che non sia esplicitamente richiesto per risolvere un bug.
+> **NON incrementare `APP_VERSION` e NON modificare `sw.js`** quando aggiungi o aggiorni solo una lezione: aggiorna solo `catalog.json` (`updatedAt` / `contentVersion`).

@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="./css/style.css?v=0.6.0">
+  <link rel="stylesheet" href="./css/style.css?v=0.7.0">
 
   <script type="importmap">
   {
@@ -44,7 +44,7 @@
           <img class="brand-logo" src="./assets/img/logo.png" alt="EduFlix logo" width="38" height="38">
           <span class="brand-text">
             <span class="brand-name">Edu<span>Flix</span></span>
-            <span class="version-pill accent" id="header-version-badge">v0.6.0</span>
+            <span class="version-pill accent" id="header-version-badge">v0.7.0</span>
           </span>
         </button>
 
@@ -71,6 +71,17 @@
               <line x1="12" y1="15" x2="12" y2="3"></line>
             </svg>
             <span class="btn-label">Installa App</span>
+          </button>
+
+          <button id="lessons-sync-btn" class="icon-btn lessons-sync-btn" type="button" aria-label="Verifica e scarica nuove lezioni" title="Verifica nuove lezioni">
+            <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+              <path d="M3 3v5h5"></path>
+              <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path>
+              <path d="M16 16h5v5"></path>
+            </svg>
+            <span class="btn-label">Lezioni</span>
+            <span id="lessons-sync-badge" class="count-badge hidden">0</span>
           </button>
 
           <button id="history-open-btn" class="icon-btn" type="button" aria-label="Storico esportazioni">
@@ -164,10 +175,11 @@
     <footer class="app-footer">
       <div class="footer-inner">
         <div>
-          <strong>EduFlix</strong> <span class="version-pill" id="footer-version-badge">v0.6.0</span>
+          <strong>EduFlix</strong> <span class="version-pill" id="footer-version-badge">v0.7.0</span>
           <span> — Lezioni scolastiche 3D interattive • Zero Build Step PWA</span>
         </div>
         <div class="footer-links">
+          <button id="footer-sync-btn" type="button">Verifica lezioni</button>
           <button id="footer-history-btn" type="button">Storico Export</button>
           <button id="footer-settings-btn" type="button">Impostazioni &amp; GitHub</button>
           <button id="footer-about-btn" type="button">About</button>
@@ -367,7 +379,7 @@
           <span id="hud-chapter-badge" class="hud-chapter-badge">Capitolo 1</span>
           <span id="hud-timecode" class="hud-mono">0.00s / 62.0s</span>
           <span id="hud-frame" class="hud-mono">F0000 • 30fps</span>
-          <span id="hud-version" class="version-pill">v0.6.0</span>
+          <span id="hud-version" class="version-pill">v0.7.0</span>
         </div>
         <div class="hud-scrubber-wrap">
           <label for="hud-scrubber" class="sr-only">Posizione timeline</label>
@@ -537,7 +549,7 @@
         <section class="settings-section" id="about-section">
           <h3>About EduFlix</h3>
           <p class="settings-hint" lang="en">
-            <strong>EduFlix v0.6.0</strong> is a zero-build-step Progressive Web App built with Vanilla HTML, CSS, ES6+ Modules, and Three.js. It delivers interactive 3D educational lessons with automated cinematography, neural voiceovers (Italian &amp; English), Web Audio API sound effects, synced subtitles, local WebM video export (IndexedDB), and GitHub Releases upload support.
+            <strong>EduFlix v0.7.0</strong> is a zero-build-step Progressive Web App built with Vanilla HTML, CSS, ES6+ Modules, and Three.js. It delivers interactive 3D educational lessons with automated cinematography, neural voiceovers (Italian &amp; English), Web Audio API sound effects, synced subtitles, local WebM video export (IndexedDB), and GitHub Releases upload support.
           </p>
           <p class="settings-hint" lang="en" style="font-size:0.78rem;color:var(--text-muted);">
             Open-source stack: Three.js (MIT), Montserrat &amp; Inter fonts (SIL OFL 1.1). Compatible with GitHub Pages and offline standalone installation.
@@ -547,24 +559,123 @@
     </div>
   </div>
 
-  <!-- PWA Update Toast -->
-  <div id="pwa-update-banner" class="pwa-update-banner hidden" role="status" aria-live="polite">
-    <div class="pwa-update-header">
-      <strong style="font-family:var(--font-display);font-size:0.95rem;">Nuova versione disponibile!</strong>
-      <button id="pwa-update-dismiss-btn" class="modal-close" style="width:32px;height:32px;" type="button" aria-label="Chiudi avviso">×</button>
+  <!-- Lessons Sync Modal (independent of APP_VERSION) -->
+  <div id="lessons-sync-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="lessons-sync-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="lessons-sync-modal-title" class="modal-title">
+          <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>Aggiornamento Lezioni</span>
+        </h2>
+        <button class="modal-close" data-close-modal="lessons-sync-modal" type="button" aria-label="Chiudi">
+          <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div id="sync-status-banner" class="status-banner" aria-live="polite">
+          Premi "Verifica nuove lezioni" per controllare il catalogo aggiornato.
+        </div>
+
+        <div id="sync-progress-wrap" class="hidden" aria-live="polite">
+          <div class="progress-track">
+            <div id="sync-progress-fill" class="progress-fill" style="width:0%"></div>
+          </div>
+          <div class="progress-stats">
+            <span id="sync-progress-phase">Preparazione download...</span>
+            <span id="sync-progress-pct">0%</span>
+          </div>
+        </div>
+
+        <div class="sync-actions-row">
+          <button id="sync-download-btn" class="btn btn-primary hidden" type="button">
+            <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span>Scarica nuove lezioni</span>
+          </button>
+
+          <button id="sync-check-btn" class="btn btn-primary" type="button">
+            <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+              <path d="M3 3v5h5"></path>
+              <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path>
+              <path d="M16 16h5v5"></path>
+            </svg>
+            <span>Verifica nuove lezioni</span>
+          </button>
+
+          <button id="sync-offline-all-btn" class="btn btn-secondary hidden" type="button">
+            <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"></path>
+              <path d="M12 12v9"></path>
+              <path d="m8 17 4 4 4-4"></path>
+            </svg>
+            <span>Scarica tutte offline</span>
+          </button>
+
+          <button id="sync-retry-btn" class="btn btn-primary hidden" type="button">
+            <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+              <polyline points="23 4 23 10 17 10"></polyline>
+              <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+            </svg>
+            <span>Riprova</span>
+          </button>
+        </div>
+
+        <p class="settings-hint" style="margin:0;">
+          Le nuove lezioni si aggiornano automaticamente dal catalogo senza cambiare la versione dell'app.
+        </p>
+
+        <div id="sync-lessons-list" class="sync-lessons-list"></div>
+      </div>
     </div>
-    <p id="pwa-update-msg" style="margin:0;font-size:0.84rem;color:var(--text-secondary);">
-      È disponibile un aggiornamento di EduFlix. Ricarica per applicarlo subito.
-    </p>
-    <div class="pwa-update-actions">
-      <button id="pwa-update-later-btn" class="btn btn-secondary btn-sm" type="button">Più tardi</button>
-      <button id="pwa-update-now-btn" class="btn btn-primary btn-sm" type="button">Aggiorna ora</button>
+  </div>
+
+  <!-- Floating Update Banners Stack -->
+  <div class="floating-banners-stack" aria-live="polite">
+    <!-- New Lessons Available Banner -->
+    <div id="lessons-update-banner" class="pwa-update-banner lessons-update-banner hidden" role="status">
+      <div class="pwa-update-header">
+        <strong style="font-family:var(--font-display);font-size:0.95rem;">Nuove lezioni disponibili!</strong>
+        <button id="lessons-update-dismiss-btn" class="modal-close" style="width:32px;height:32px;" type="button" aria-label="Chiudi avviso">×</button>
+      </div>
+      <p id="lessons-update-msg" style="margin:0;font-size:0.84rem;color:var(--text-secondary);">
+        Sono presenti nuove lezioni pronte da scaricare nel catalogo.
+      </p>
+      <div class="pwa-update-actions">
+        <button id="lessons-update-later-btn" class="btn btn-secondary btn-sm" type="button">Più tardi</button>
+        <button id="lessons-update-now-btn" class="btn btn-primary btn-sm" type="button">Scarica ora</button>
+      </div>
+    </div>
+
+    <!-- PWA Update Toast -->
+    <div id="pwa-update-banner" class="pwa-update-banner hidden" role="status">
+      <div class="pwa-update-header">
+        <strong style="font-family:var(--font-display);font-size:0.95rem;">Nuova versione disponibile!</strong>
+        <button id="pwa-update-dismiss-btn" class="modal-close" style="width:32px;height:32px;" type="button" aria-label="Chiudi avviso">×</button>
+      </div>
+      <p id="pwa-update-msg" style="margin:0;font-size:0.84rem;color:var(--text-secondary);">
+        È disponibile un aggiornamento di EduFlix. Ricarica per applicarlo subito.
+      </p>
+      <div class="pwa-update-actions">
+        <button id="pwa-update-later-btn" class="btn btn-secondary btn-sm" type="button">Più tardi</button>
+        <button id="pwa-update-now-btn" class="btn btn-primary btn-sm" type="button">Aggiorna ora</button>
+      </div>
     </div>
   </div>
 
   <!-- Toast Container -->
   <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
-  <script type="module" src="./js/app.js?v=0.6.0"></script>
+  <script type="module" src="./js/app.js?v=0.7.0"></script>
 </body>
 </html>
