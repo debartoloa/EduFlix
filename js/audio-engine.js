@@ -30,10 +30,29 @@ export class AudioEngine {
     this._loadingTrackPromise = null;
     this._exportScheduledNodes = [];
 
+    // Real-time speech sync state (Audio-Master Speech Gate + accurate pause/resume)
+    this._activeCueIndex = -1;
+    this._speechPlaying = false;
+    this._speechLoading = false;
+    this._playToken = 0;
+    this._bufferStartCtxTime = 0;
+    this._bufferStartOffsetSec = 0;
+    this._bufferPausedOffsetSec = 0;
+    this._pausedCueIndex = -1;
+    this._pausedFallbackText = '';
+
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
       this._refreshVoices();
       window.speechSynthesis.addEventListener('voiceschanged', () => this._refreshVoices());
     }
+  }
+
+  get isSpeechBusy() {
+    return Boolean(this._speechLoading || this._speechPlaying);
+  }
+
+  get activeCueIndex() {
+    return this._activeCueIndex;
   }
 
   get speechSupported() {
@@ -329,8 +348,15 @@ export class AudioEngine {
   }
 
   stopSpeech() {
+    this._playToken += 1;
+    this._speechPlaying = false;
+    this._speechLoading = false;
+    this._activeCueIndex = -1;
+    this._pausedCueIndex = -1;
+    this._bufferPausedOffsetSec = 0;
     if (this._activeBufferSource) {
       try {
+        this._activeBufferSource.onended = null;
         this._activeBufferSource.stop();
       } catch {
         // ignore
@@ -339,6 +365,8 @@ export class AudioEngine {
     }
     if (this._activeHtmlAudio) {
       try {
+        this._activeHtmlAudio.onended = null;
+        this._activeHtmlAudio.onerror = null;
         this._activeHtmlAudio.pause();
         this._activeHtmlAudio.currentTime = 0;
       } catch {
@@ -358,14 +386,29 @@ export class AudioEngine {
   pauseSpeech() {
     if (this._activeHtmlAudio && !this._activeHtmlAudio.paused) {
       this._activeHtmlAudio.pause();
+      this._speechPlaying = false;
     }
     if (this._activeBufferSource) {
-      this.stopSpeech();
+      const ctx = this._ctx;
+      const elapsed = ctx ? Math.max(0, ctx.currentTime - this._bufferStartCtxTime) : 0;
+      this._bufferPausedOffsetSec = this._bufferStartOffsetSec + elapsed;
+      this._pausedCueIndex = this._activeCueIndex;
+      this._playToken += 1;
+      try {
+        this._activeBufferSource.onended = null;
+        this._activeBufferSource.stop();
+      } catch {
+        // ignore
+      }
+      this._activeBufferSource = null;
+      this._speechPlaying = false;
+      this._speechLoading = false;
     }
     if (this.speechSupported) {
       try {
         if (window.speechSynthesis.speaking) {
           window.speechSynthesis.pause();
+          this._speechPlaying = false;
         }
       } catch {
         // ignore
@@ -376,12 +419,24 @@ export class AudioEngine {
   resumeSpeech() {
     if (!this.voiceEnabled) return;
     if (this._activeHtmlAudio && this._activeHtmlAudio.paused) {
-      this._activeHtmlAudio.play().catch(() => {});
+      this._speechPlaying = true;
+      this._activeHtmlAudio.play().catch(() => {
+        this._speechPlaying = false;
+      });
+      return;
+    }
+    if (this._pausedCueIndex !== -1) {
+      const cueIdx = this._pausedCueIndex;
+      const offset = this._bufferPausedOffsetSec;
+      const fallback = this._pausedFallbackText;
+      this._pausedCueIndex = -1;
+      this._playNeuralCue(cueIdx, fallback, offset);
       return;
     }
     if (this.speechSupported) {
       try {
         if (window.speechSynthesis.paused) {
+          this._speechPlaying = true;
           window.speechSynthesis.resume();
         }
       } catch {
@@ -390,44 +445,69 @@ export class AudioEngine {
     }
   }
 
-  async _playNeuralCue(idx, fallbackText) {
+  async _playNeuralCue(idx, fallbackText, offsetSec = 0) {
     const track = this.activeTrack;
     if (!track || !track.files || !track.files[idx]) {
-      this.speakText(fallbackText);
+      this.speakText(fallbackText, idx);
       return;
     }
     const url = new URL(track.files[idx], document.baseURI).href;
+    const startOffset = Math.max(0, Number(offsetSec) || 0);
+
+    this.stopSpeech();
+    const token = ++this._playToken;
+    this._activeCueIndex = idx;
+    this._pausedFallbackText = fallbackText || '';
 
     // For speed != 1.0x use HTMLAudioElement with preservesPitch
     if (Math.abs(this.speed - 1.0) > 0.01) {
-      this.stopSpeech();
       let audio = this._htmlAudioCache.get(url);
       if (!audio) {
         audio = new Audio(url);
         audio.preload = 'auto';
         this._htmlAudioCache.set(url, audio);
       }
-      audio.currentTime = 0;
       audio.playbackRate = this.speed;
       audio.preservesPitch = true;
+      audio.onended = () => {
+        if (this._playToken === token) {
+          this._speechPlaying = false;
+          this._activeHtmlAudio = null;
+        }
+      };
+      audio.onerror = () => {
+        if (this._playToken === token) {
+          this._speechPlaying = false;
+          this._activeHtmlAudio = null;
+        }
+      };
+      try {
+        audio.currentTime = startOffset;
+      } catch {
+        // If metadata not loaded yet, start from 0
+      }
       this._activeHtmlAudio = audio;
+      this._speechPlaying = true;
       audio.play().catch((err) => {
+        if (this._playToken !== token) return;
+        this._speechPlaying = false;
+        this._activeHtmlAudio = null;
         console.warn('[Audio] Riproduzione MP3 neurale bloccata, fallback TTS:', err);
-        this.speakText(fallbackText);
+        this.speakText(fallbackText, idx);
       });
       return;
     }
 
-    // At 1.0x use Web Audio AudioBuffer with micro fade-in/out
+    // At 1.0x use Web Audio AudioBuffer with micro fade-in/out & exact offset support
     const ctx = this.ensureContext();
     if (!ctx || !this._voiceGain) {
-      this.speakText(fallbackText);
+      this.speakText(fallbackText, idx);
       return;
     }
 
-    this.stopSpeech();
     let buf = this._audioBufferCache.get(url);
     if (!buf) {
+      this._speechLoading = true;
       try {
         const res = await fetch(url);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -435,20 +515,31 @@ export class AudioEngine {
         buf = await ctx.decodeAudioData(arrayBuf.slice(0));
         this._audioBufferCache.set(url, buf);
       } catch (err) {
+        if (this._playToken !== token) return;
+        this._speechLoading = false;
         console.warn('[Audio] Caricamento clip neurale fallito, fallback TTS:', err);
-        this.speakText(fallbackText);
+        this.speakText(fallbackText, idx);
         return;
       }
+      if (this._playToken !== token) return;
+      this._speechLoading = false;
     }
 
+    if (startOffset >= buf.duration - 0.05) {
+      this._speechPlaying = false;
+      this._speechLoading = false;
+      return;
+    }
+
+    const remaining = Math.max(0.04, buf.duration - startOffset);
     const src = ctx.createBufferSource();
     src.buffer = buf;
     const gain = ctx.createGain();
     const now = ctx.currentTime;
-    const endAt = now + buf.duration;
+    const endAt = now + remaining;
 
     gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.linearRampToValueAtTime(1.0, now + 0.014);
+    gain.gain.linearRampToValueAtTime(1.0, now + Math.min(0.014, remaining * 0.25));
     gain.gain.setValueAtTime(1.0, Math.max(now + 0.02, endAt - 0.02));
     gain.gain.linearRampToValueAtTime(0.0001, endAt);
 
@@ -456,15 +547,23 @@ export class AudioEngine {
     gain.connect(this._voiceGain);
     src.onended = () => {
       if (this._activeBufferSource === src) this._activeBufferSource = null;
+      if (this._playToken === token) {
+        this._speechPlaying = false;
+      }
     };
     this._activeBufferSource = src;
-    src.start(now);
+    this._bufferStartCtxTime = now;
+    this._bufferStartOffsetSec = startOffset;
+    this._speechPlaying = true;
+    src.start(now, startOffset);
   }
 
-  speakText(text) {
+  speakText(text, cueIdx = -1) {
     if (!this.speechSupported || !this.voiceEnabled || !text) return;
     try {
       window.speechSynthesis.cancel();
+      const token = ++this._playToken;
+      this._activeCueIndex = cueIdx;
       const utterance = new SpeechSynthesisUtterance(text);
       utterance.lang = this.lang === 'en' ? 'en-US' : 'it-IT';
       utterance.rate = this.speed;
@@ -483,8 +582,17 @@ export class AudioEngine {
         utterance.lang = selected.lang || utterance.lang;
       }
 
+      utterance.onend = () => {
+        if (this._playToken === token) this._speechPlaying = false;
+      };
+      utterance.onerror = () => {
+        if (this._playToken === token) this._speechPlaying = false;
+      };
+
+      this._speechPlaying = true;
       window.speechSynthesis.speak(utterance);
     } catch (err) {
+      this._speechPlaying = false;
       console.warn('[Audio] Impossibile avviare sintesi vocale:', err);
     }
   }
@@ -497,13 +605,15 @@ export class AudioEngine {
       this._lastSubtitleIndex = idx;
       if (isPlaying && this.voiceEnabled) {
         const text = this.lang === 'en' ? subtitles[idx].en || subtitles[idx].it : subtitles[idx].it;
+        const delta = Math.max(0, timeSec - subtitles[idx].startSec);
+        const offsetSec = delta > 0.25 ? delta : 0;
         if (this.activeTrack) {
-          this._playNeuralCue(idx, text);
+          this._playNeuralCue(idx, text, offsetSec);
         } else {
-          this.speakText(text);
+          this.speakText(text, idx);
         }
       }
-    } else if (idx === -1) {
+    } else if (idx === -1 && !this.isSpeechBusy) {
       this._lastSubtitleIndex = -1;
     }
 

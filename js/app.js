@@ -1,10 +1,10 @@
-import { APP_VERSION, EXPORT_PRESETS, getLessonRevision } from './config.js?v=0.8.0';
+import { APP_VERSION, EXPORT_PRESETS, getLessonRevision } from './config.js?v=0.8.1';
 import {
   APP_STATES,
   APP_TRANSITIONS,
   CONTENT_SYNC_STATES,
   StateMachine,
-} from './fsm.js?v=0.8.0';
+} from './fsm.js?v=0.8.1';
 import {
   deleteExport,
   formatBytes,
@@ -15,12 +15,12 @@ import {
   saveGitHubConfig,
   savePrefs,
   updateExport,
-} from './storage.js?v=0.8.0';
-import { testConnection, uploadAssetToRelease } from './github-api.js?v=0.8.0';
-import { CatalogManager } from './catalog.js?v=0.8.0';
-import { ContentSyncManager } from './content-sync.js?v=0.8.0';
-import { LessonPlayer } from './player.js?v=0.8.0';
-import { PwaManager } from './pwa.js?v=0.8.0';
+} from './storage.js?v=0.8.1';
+import { testConnection, uploadAssetToRelease } from './github-api.js?v=0.8.1';
+import { CatalogManager } from './catalog.js?v=0.8.1';
+import { ContentSyncManager } from './content-sync.js?v=0.8.1';
+import { LessonPlayer } from './player.js?v=0.8.1';
+import { PwaManager } from './pwa.js?v=0.8.1';
 
 const appFsm = new StateMachine('APP', APP_STATES.BOOTING, APP_TRANSITIONS);
 let prefs = getPrefs();

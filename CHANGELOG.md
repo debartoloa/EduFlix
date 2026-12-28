@@ -5,6 +5,15 @@ All notable changes to **EduFlix** will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.8.1] - 2026-12-28
+
+### Fixed
+- **Guaranteed Audio-Video Sync (Audio-Master Speech Gate):**
+  - Added real-time speech state tracking (`isSpeechBusy`, `activeCueIndex`, anti-race `_playToken`), exact offset seeking (`offsetSec`), and true Web Audio pause/resume at `1.0×` in `js/audio-engine.js`.
+  - Added `_getNextAudioBarrier()` Speech Gate in `js/player.js`: the player now holds chapter/scene transitions and cue switches until the active narrator clip finishes (`onended`), preventing voice cut-offs or premature scene changes across all voices, speeds, and browser TTS fallback.
+  - Fixed `toggleVoice()` re-enabling neural audio instead of falling back to browser TTS.
+  - Hardened `tools/sync_timings.py` to guarantee at least `0.25s` clean silence between each subtitle's end and the next chapter's `startSec`, and re-synced all 4 lessons' `timing.json`.
+
 ## [0.8.0] - 2026-12-28
 
 ### Added

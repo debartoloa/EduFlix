@@ -60,12 +60,18 @@ def compute_exact_timing(lesson_slug: str, sentence_gap: float = 0.55, chapter_p
 
     cursor = intro_pad
     prev_ch = -1
+    prev_sub_end = 0.0
     for i, sub in enumerate(subtitles):
         ch_i = sub_ch[i]
         if ch_i != prev_ch:
             if prev_ch != -1:
                 cursor += chapter_pad
-            ch_start_map[ch_i] = round(max(0.0, cursor - (0.35 if ch_i > 0 else intro_pad)), 2)
+            # Guarantee every chapter transition happens strictly AFTER the previous voice clip ends (+0.25s silence)
+            ch_start_map[ch_i] = (
+                0.0
+                if ch_i == 0
+                else round(max(prev_sub_end + 0.25, cursor - 0.25), 2)
+            )
             prev_ch = ch_i
 
         # Measure max duration across all voice tracks for this cue
@@ -79,13 +85,14 @@ def compute_exact_timing(lesson_slug: str, sentence_gap: float = 0.55, chapter_p
         max_dur = max(durs) if durs else max(3.0, sub["endSec"] - sub["startSec"])
 
         start_sec = round(cursor, 2)
-        end_sec = round(cursor + max_dur + 0.15, 2)
+        end_sec = round(cursor + max_dur + 0.20, 2)
         new_subtitles.append({
             **sub,
             "startSec": start_sec,
             "endSec": end_sec,
             "audioDurationSec": round(max_dur, 2),
         })
+        prev_sub_end = end_sec
         cursor = end_sec + sentence_gap
 
     total_duration = round(cursor - sentence_gap + outro_tail, 1)

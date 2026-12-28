@@ -161,17 +161,17 @@ for (const rel of jsFiles) {
 }
 
 // 6. Version consistency
-console.log('\n6) Version consistency (0.8.0)');
+console.log('\n6) Version consistency (0.8.1)');
 const versionChecks = [
-  ['js/config.js', /APP_VERSION\s*=\s*'0\.8\.0'/],
-  ['sw.js', /APP_VERSION\s*=\s*'0\.8\.0'/],
-  ['index.html', /v0\.8\.0/],
-  ['CHANGELOG.md', /\[0\.8\.0\]/],
-  ['README.md', /v0\.8\.0/],
+  ['js/config.js', /APP_VERSION\s*=\s*'0\.8\.1'/],
+  ['sw.js', /APP_VERSION\s*=\s*'0\.8\.1'/],
+  ['index.html', /v0\.8\.1/],
+  ['CHANGELOG.md', /\[0\.8\.1\]/],
+  ['README.md', /v0\.8\.1/],
 ];
 for (const [rel, re] of versionChecks) {
-  if (re.test(readText(rel))) ok(`Version 0.8.0 found in ${rel}`);
-  else fail(`Version 0.8.0 missing or mismatched in ${rel}`);
+  if (re.test(readText(rel))) ok(`Version 0.8.1 found in ${rel}`);
+  else fail(`Version 0.8.1 missing or mismatched in ${rel}`);
 }
 
 // 6b. Content sync & app/content separation checks
@@ -224,6 +224,15 @@ for (const slug of lessonSlugs) {
     const overflows = (timing.subtitles || []).filter((s) => (s.audioDurationSec || 0) > (s.endSec - s.startSec) + 0.01);
     if (overflows.length === 0) ok(`${timingRel}: 0 audio overflows (${timing.durationSec}s total)`);
     else fail(`${timingRel}: ${overflows.length} cue(s) overflow their subtitle window!`);
+
+    // Verify no chapter starts before the preceding subtitle ends (strict scene-change safety)
+    const chOverlaps = (timing.chapters || []).slice(1).filter((ch) => {
+      const prevSubs = (timing.subtitles || []).filter((s) => s.startSec < ch.startSec);
+      const lastPrev = prevSubs[prevSubs.length - 1];
+      return lastPrev && ch.startSec < lastPrev.endSec + 0.15;
+    });
+    if (chOverlaps.length === 0) ok(`${timingRel}: 0 chapter/voice overlaps`);
+    else fail(`${timingRel}: ${chOverlaps.length} chapter(s) start too close to previous voice end!`);
   } else {
     fail(`Missing ${timingRel} (run python tools/sync_timings.py --lesson ${slug})`);
   }

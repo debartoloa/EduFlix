@@ -1,9 +1,9 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { APP_VERSION, EXPORT_PRESETS, getLessonRevision } from './config.js?v=0.8.0';
-import { PLAYER_STATES, PLAYER_TRANSITIONS, StateMachine } from './fsm.js?v=0.8.0';
-import { AudioEngine } from './audio-engine.js?v=0.8.0';
-import { VideoExporter } from './exporter.js?v=0.8.0';
+import { APP_VERSION, EXPORT_PRESETS, getLessonRevision } from './config.js?v=0.8.1';
+import { PLAYER_STATES, PLAYER_TRANSITIONS, StateMachine } from './fsm.js?v=0.8.1';
+import { AudioEngine } from './audio-engine.js?v=0.8.1';
+import { VideoExporter } from './exporter.js?v=0.8.1';
 
 function easeInOutCubic(t) {
   return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
@@ -90,6 +90,7 @@ export class LessonPlayer {
     this._hudHideTimer = null;
     this._hudHovered = false;
     this._hudDelayMs = 2500;
+    this._speechHoldSec = 0;
 
     this.audio.setSfxEnabled(prefs.sfxEnabled !== false);
     this.audio.setVoiceEnabled(prefs.voiceEnabled !== false);
@@ -365,6 +366,7 @@ export class LessonPlayer {
     this.autoCamera = true;
     this.timeSec = 0;
     this._activeChapterIndex = -1;
+    this._speechHoldSec = 0;
 
     document.body.classList.add('player-open');
     this.els.view?.classList.remove('hidden');
@@ -542,6 +544,34 @@ export class LessonPlayer {
     });
   }
 
+  _getNextAudioBarrier(currTime) {
+    const subs = this.lessonManifest?.subtitles || [];
+    const chapters = this.lessonManifest?.chapters || [];
+    const activeCueIdx = this.audio.activeCueIndex;
+    let barrier = this.durationSec;
+
+    // 1. Never enter the next subtitle cue before the active voice clip finishes
+    if (activeCueIdx >= 0 && activeCueIdx + 1 < subs.length) {
+      const nextSubStart = subs[activeCueIdx + 1].startSec;
+      if (nextSubStart >= currTime - 0.05 && nextSubStart < barrier) {
+        barrier = nextSubStart;
+      }
+    }
+
+    // 2. Never switch chapter/scene before the active voice clip finishes
+    const activeCueStart =
+      activeCueIdx >= 0 && subs[activeCueIdx] ? subs[activeCueIdx].startSec : currTime;
+    const cueChapterIdx = this._findChapterIndex(activeCueStart);
+    if (cueChapterIdx >= 0 && cueChapterIdx + 1 < chapters.length) {
+      const nextChStart = chapters[cueChapterIdx + 1].startSec;
+      if (nextChStart >= currTime - 0.05 && nextChStart < barrier) {
+        barrier = nextChStart;
+      }
+    }
+
+    return barrier;
+  }
+
   _startLoop() {
     if (this._rafId) cancelAnimationFrame(this._rafId);
     const loop = (now) => {
@@ -551,7 +581,23 @@ export class LessonPlayer {
 
       if (this.fsm.state === PLAYER_STATES.PLAYING) {
         const prev = this.timeSec;
-        this.timeSec += dt * this.audio.speed;
+        let nextTime = this.timeSec + dt * this.audio.speed;
+
+        // Audio-Master Speech Gate: never change chapter/scene or cut voice while narrator is speaking
+        if (this.audio.voiceEnabled && this.audio.isSpeechBusy) {
+          const barrier = this._getNextAudioBarrier(this.timeSec);
+          const safeStop = Math.max(0, barrier - 0.02);
+          if (nextTime >= safeStop && this._speechHoldSec < 12.0) {
+            nextTime = Math.min(this.timeSec, safeStop);
+            this._speechHoldSec += dt;
+          } else {
+            this._speechHoldSec = 0;
+          }
+        } else {
+          this._speechHoldSec = 0;
+        }
+
+        this.timeSec = nextTime;
         if (this.timeSec >= this.durationSec) {
           this.timeSec = this.durationSec;
           this.fsm.transitionTo(PLAYER_STATES.ENDED);
@@ -699,6 +745,7 @@ export class LessonPlayer {
     this.audio.stopSpeech();
     this.audio.resetCueState();
     this.timeSec = 0;
+    this._speechHoldSec = 0;
     this.autoCamera = true;
     this.els.autoCamBtn?.classList.add('hidden');
     this._lastFrameTs = performance.now();
@@ -709,6 +756,7 @@ export class LessonPlayer {
 
   seekTo(targetSec, triggerVoice = true) {
     this.timeSec = Math.max(0, Math.min(this.durationSec, targetSec));
+    this._speechHoldSec = 0;
     this.audio.stopSpeech();
     this.audio.resetCueState();
     this._updateScene(this.timeSec, 0.016);
@@ -737,8 +785,8 @@ export class LessonPlayer {
     this.onSavePrefs?.({ voiceEnabled: next });
     this._syncControlUI();
     if (next && this.fsm.state === PLAYER_STATES.PLAYING) {
-      const text = this._getSubtitleText(this.timeSec);
-      if (text) this.audio.speakText(text);
+      this.audio.resetCueState();
+      this.audio.syncSubtitleSpeech(this.timeSec, this.lessonManifest?.subtitles, true);
     }
   }
 
