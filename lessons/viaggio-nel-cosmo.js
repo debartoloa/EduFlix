@@ -134,7 +134,7 @@ export const manifest = {
     { atSec: 111.5, position: [0, 13.0, 22.8], target: [0, 0, 0] },
     { atSec: 124.0, position: [-12.5, 15.5, 26.5], target: [0, 0, 0] },
   ],
-  // Male narrator voice: Kokoro Nicola (Mastered)
+  // Narrator voices: Kokoro Nicola (default) & Kokoro Sara (Mastered)
   audioTracks: [
     {
       id: 'neural-it-nicola',
@@ -143,6 +143,15 @@ export const manifest = {
       files: Array.from(
         { length: 12 },
         (_, i) => `./lessons/audio/viaggio-nel-cosmo/it/william/cue-${String(i).padStart(2, '0')}.mp3`
+      ),
+    },
+    {
+      id: 'neural-it-sara',
+      lang: 'it',
+      label: 'Sara (Kokoro IT • Maestra)',
+      files: Array.from(
+        { length: 12 },
+        (_, i) => `./lessons/audio/viaggio-nel-cosmo/it/isabella/cue-${String(i).padStart(2, '0')}.mp3`
       ),
     },
   ],
