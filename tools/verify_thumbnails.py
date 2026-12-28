@@ -452,12 +452,88 @@ def draw_nouns_poster() -> Image.Image:
     return img.resize((W, H), Image.Resampling.LANCZOS)
 
 
+def draw_articles_poster() -> Image.Image:
+    # 2x supersampled Mechanical Library of Keys poster for "Gli Articoli"
+    sw, sh = W * 2, H * 2
+    img = Image.new("RGB", (sw, sh), (18, 26, 46))
+    draw = ImageDraw.Draw(img)
+
+    # Twilight library backdrop gradient
+    for y in range(sh):
+        t = y / sh
+        r = int(16 + t * 56)
+        g = int(24 + t * 34)
+        b = int(48 + t * 18)
+        draw.line([(0, y), (sw, y)], fill=(r, g, b))
+
+    # Warm golden clockwork glow behind center
+    cx, cy = sw // 2, sh // 2
+    glow = Image.new("RGBA", (sw, sh), (0, 0, 0, 0))
+    gd = ImageDraw.Draw(glow)
+    gd.ellipse([cx - 380, cy - 300, cx + 380, cy + 300], fill=(245, 158, 11, 130))
+    gd.ellipse([120, 140, 480, 500], fill=(56, 189, 248, 115))
+    gd.ellipse([sw - 480, 140, sw - 120, 500], fill=(244, 63, 94, 110))
+    glow = glow.filter(ImageFilter.GaussianBlur(52))
+    img = Image.alpha_composite(img.convert("RGBA"), glow).convert("RGB")
+    draw = ImageDraw.Draw(img)
+
+    # Background brass clockwork gears
+    for gx, gy, gr in ((260, 210, 145), (sw - 240, 230, 165), (cx, 180, 120)):
+        draw.ellipse([gx - gr, gy - gr, gx + gr, gy + gr], outline=(180, 130, 40), width=14)
+        draw.ellipse([gx - gr // 2, gy - gr // 2, gx + gr // 2, gy + gr // 2], outline=(146, 102, 26), width=8)
+        for k in range(12):
+            ang = k * math.pi * 2 / 12
+            x1 = gx + math.cos(ang) * (gr - 6)
+            y1 = gy + math.sin(ang) * (gr - 6)
+            x2 = gx + math.cos(ang) * (gr + 22)
+            y2 = gy + math.sin(ang) * (gr + 22)
+            draw.line([(x1, y1), (x2, y2)], fill=(217, 165, 52), width=16)
+
+    # Polished walnut floor ellipse with brass ring
+    draw.ellipse([90, sh - 210, sw - 90, sh + 150], fill=(82, 49, 28), outline=(234, 179, 8), width=10)
+
+    # Left glass showcase: IL / LO / LA (Sapphire)
+    draw.rounded_rectangle([88, 220, 408, 520], radius=34, fill=(224, 242, 254), outline=(2, 132, 199), width=10)
+    draw.rounded_rectangle([124, 256, 372, 326], radius=18, fill=(2, 132, 199))
+    draw.rounded_rectangle([156, 366, 340, 476], radius=16, fill=(37, 99, 235), outline=(254, 243, 199), width=6)
+    draw.rectangle([176, 386, 320, 404], fill=(250, 204, 21))
+
+    # Right glass showcase: UN / UN' (Ruby-Gold)
+    draw.rounded_rectangle([sw - 408, 220, sw - 88, 520], radius=34, fill=(255, 228, 230), outline=(225, 29, 72), width=10)
+    draw.rounded_rectangle([sw - 372, 256, sw - 124, 326], radius=18, fill=(225, 29, 72))
+    # Golden apostrophe crystal inside right showcase
+    ax, ay = sw - 248, 412
+    draw.polygon([(ax, ay - 52), (ax + 34, ay - 10), (ax + 12, ay + 54), (ax - 22, ay + 46), (ax - 30, ay - 10)], fill=(250, 204, 21), outline=(180, 83, 9), width=6)
+
+    # Centerpiece: Giant Golden & Crystal Key (horizontal)
+    ky = cy + 28
+    # Key bow ring
+    draw.ellipse([cx - 210, ky - 96, cx - 18, ky + 96], fill=(250, 204, 21), outline=(146, 64, 14), width=12)
+    draw.ellipse([cx - 166, ky - 52, cx - 62, ky + 52], fill=(56, 189, 248), outline=(255, 255, 255), width=6)
+    # Key shaft & crystal teeth
+    draw.rounded_rectangle([cx - 28, ky - 22, cx + 224, ky + 22], radius=14, fill=(234, 179, 8), outline=(146, 64, 14), width=8)
+    draw.rounded_rectangle([cx + 110, ky + 16, cx + 150, ky + 88], radius=10, fill=(56, 189, 248), outline=(255, 255, 255), width=5)
+    draw.rounded_rectangle([cx + 168, ky + 16, cx + 206, ky + 72], radius=10, fill=(16, 185, 129), outline=(255, 255, 255), width=5)
+
+    # Floating golden dust motes
+    for i in range(42):
+        sx = (i * 277 + 83) % sw
+        sy = (i * 163 + 41) % int(sh * 0.86)
+        rad = 7 if i % 4 == 0 else 4
+        col = (254, 240, 138) if i % 2 == 0 else (186, 230, 253)
+        draw.ellipse([sx - rad, sy - rad, sx + rad, sy + rad], fill=col)
+
+    return img.resize((W, H), Image.Resampling.LANCZOS)
+
+
 RENDERERS = {
     "volcano": draw_volcano_poster,
     "atom": draw_atom_poster,
     "accounting": draw_accounting_poster,
     "dialogue": draw_dialogue_poster,
     "nouns": draw_nouns_poster,
+    "gli-articoli": draw_articles_poster,
+    "articles": draw_articles_poster,
 }
 
 
@@ -487,7 +563,7 @@ def main():
                 needs_gen = True
 
         if needs_gen:
-            renderer = RENDERERS.get(theme)
+            renderer = RENDERERS.get(slug) or RENDERERS.get(theme)
             if renderer is None:
                 print(f"  [WARN] Unknown previewTheme '{theme}' for '{slug}', using 'atom'")
                 renderer = draw_atom_poster

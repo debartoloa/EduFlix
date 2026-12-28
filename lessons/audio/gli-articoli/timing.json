@@ -1,0 +1,524 @@
+{
+  "lessonId": "gli-articoli",
+  "baseDurationSec": 116.0,
+  "durationSec": 127.3,
+  "timeAnchors": [
+    [
+      0.0,
+      0.0
+    ],
+    [
+      18.53,
+      18.0
+    ],
+    [
+      41.22,
+      38.0
+    ],
+    [
+      60.31,
+      56.0
+    ],
+    [
+      85.25,
+      76.0
+    ],
+    [
+      106.29,
+      95.0
+    ],
+    [
+      127.3,
+      116.0
+    ]
+  ],
+  "chapters": [
+    {
+      "id": "chiave",
+      "startSec": 0.0,
+      "title": "La Chiave del Nome",
+      "titleEn": "The Key to Nouns"
+    },
+    {
+      "id": "determinativi",
+      "startSec": 18.53,
+      "title": "Articoli Determinativi",
+      "titleEn": "Definite Articles"
+    },
+    {
+      "id": "elisione",
+      "startSec": 41.22,
+      "title": "L'Apostrofo: L'",
+      "titleEn": "Elision: L'"
+    },
+    {
+      "id": "indeterminativi",
+      "startSec": 60.31,
+      "title": "Indeterminativi: UN / UN'",
+      "titleEn": "Indefinite: UN / UN'"
+    },
+    {
+      "id": "partitivi",
+      "startSec": 85.25,
+      "title": "Articoli Partitivi",
+      "titleEn": "Partitive Articles"
+    },
+    {
+      "id": "sfida",
+      "startSec": 106.29,
+      "title": "Sfida Finale!",
+      "titleEn": "Final Challenge!"
+    }
+  ],
+  "subtitles": [
+    {
+      "startSec": 0.4,
+      "endSec": 9.2,
+      "it": "Benvenuti nella Biblioteca delle Chiavi! Oggi scopriamo gli articoli: piccole paroline magiche che stanno sempre davanti a un nome.",
+      "en": "Welcome to the Library of Keys! Today we discover articles: little magic words that always stand right in front of a noun.",
+      "audioDurationSec": 8.6
+    },
+    {
+      "startSec": 9.75,
+      "endSec": 17.78,
+      "it": "Come una chiave apre il suo scrigno, l'articolo va sempre d'accordo con il nome: maschile o femminile, singolare o plurale!",
+      "en": "Just like a key unlocks its chest, an article always matches its noun: masculine or feminine, singular or plural!",
+      "audioDurationSec": 7.83
+    },
+    {
+      "startSec": 18.78,
+      "endSec": 28.84,
+      "it": "Iniziamo dagli articoli determinativi: il, lo, la al singolare, e i, gli, le al plurale. Li usiamo quando parliamo di qualcosa di preciso e conosciuto!",
+      "en": "Let us start with definite articles: il, lo, la in the singular, and i, gli, le in the plural. We use them for something specific and known!",
+      "audioDurationSec": 9.86
+    },
+    {
+      "startSec": 29.39,
+      "endSec": 40.47,
+      "it": "Attenzione al trucco di lo e gli: li scegliamo davanti alle parole che iniziano con z, gn, ps, oppure s seguita da consonante, come lo zaino e gli zaini!",
+      "en": "Watch the trick for lo and gli: we pick them before words starting with z, gn, ps, or s plus a consonant, like lo zaino and gli zaini!",
+      "audioDurationSec": 10.88
+    },
+    {
+      "startSec": 41.47,
+      "endSec": 51.68,
+      "it": "E se il nome singolare inizia per vocale? Ecco la magia dell'apostrofo! Lo e la perdono la vocale finale e diventano elle apostrofo: l'albero e l'isola.",
+      "en": "What if a singular noun starts with a vowel? Here comes the magic apostrophe! Lo and la drop their last vowel and become l': l'albero and l'isola.",
+      "audioDurationSec": 10.01
+    },
+    {
+      "startSec": 52.23,
+      "endSec": 59.56,
+      "it": "Ricorda bene: l'apostrofo si usa solo al singolare! Al plurale torna tutto intero: gli alberi e le isole.",
+      "en": "Remember carefully: the apostrophe is only for the singular! In the plural the full articles return: gli alberi and le isole.",
+      "audioDurationSec": 7.13
+    },
+    {
+      "startSec": 60.56,
+      "endSec": 72.02,
+      "it": "Ora scopriamo gli articoli indeterminativi: un, uno, una e un con l'apostrofo! A differenza dei determinativi, indicano un oggetto qualsiasi tra tanti, non uno preciso!",
+      "en": "Now let us meet indefinite articles: un, uno, una, and un'! Unlike definite articles, they point to any one item among many, not a specific one!",
+      "audioDurationSec": 11.26
+    },
+    {
+      "startSec": 72.57,
+      "endSec": 84.5,
+      "it": "Ecco il segreto più importante per il tuo quaderno: con i nomi maschili non si mette mai l'apostrofo, come un orso! Con i nomi femminili davanti a vocale serve sempre, come un'isola!",
+      "en": "Here is the most important notebook secret: masculine nouns never take an apostrophe, like un orso! Feminine nouns before a vowel always need it, like un'isola!",
+      "audioDurationSec": 11.73
+    },
+    {
+      "startSec": 85.5,
+      "endSec": 94.89,
+      "it": "E per il plurale degli indeterminativi, o per dire una piccola quantità? Arrivano gli articoli partitivi: del, dello, della, dei, degli e delle!",
+      "en": "What about the plural of indefinite articles, or a small amount? Here come partitive articles: del, dello, della, dei, degli, and delle!",
+      "audioDurationSec": 9.19
+    },
+    {
+      "startSec": 95.44,
+      "endSec": 105.54,
+      "it": "Il trucco per riconoscerli è facilissimo: sostituiscili con un po' di oppure alcuni! Del pane significa un po' di pane; dei fiori significa alcuni fiori!",
+      "en": "The trick to spot them is super easy: swap them with some or a few! Del pane means some bread; dei fiori means some flowers!",
+      "audioDurationSec": 9.9
+    },
+    {
+      "startSec": 106.54,
+      "endSec": 115.59,
+      "it": "Sfida finale! Davanti al nome femminile aquila scrivi un oppure un con l'apostrofo? E davanti al nome maschile elefante? Pensaci un attimo...",
+      "en": "Final challenge! Before the feminine noun aquila do you write un or un'? And before the masculine noun elefante? Think for a second...",
+      "audioDurationSec": 8.85
+    },
+    {
+      "startSec": 116.14,
+      "endSec": 126.07,
+      "it": "Bravissimo! Un'aquila vuole l'apostrofo perché è femminile, mentre un elefante non lo vuole mai perché è maschile! Ora sei un vero maestro degli articoli!",
+      "en": "Awesome! Un'aquila needs the apostrophe because it is feminine, while un elefante never takes one because it is masculine! You are now a true master of articles!",
+      "audioDurationSec": 9.73
+    }
+  ],
+  "sfxCues": [
+    {
+      "atSec": 0.31,
+      "type": "chime",
+      "gain": 0.44
+    },
+    {
+      "atSec": 10.91,
+      "type": "nuclear_lock",
+      "gain": 0.46
+    },
+    {
+      "atSec": 18.64,
+      "type": "transition",
+      "gain": 0.45
+    },
+    {
+      "atSec": 25.79,
+      "type": "pulse",
+      "gain": 0.38
+    },
+    {
+      "atSec": 32.37,
+      "type": "photon_emit",
+      "gain": 0.44
+    },
+    {
+      "atSec": 41.33,
+      "type": "transition",
+      "gain": 0.46
+    },
+    {
+      "atSec": 45.67,
+      "type": "whoosh",
+      "duration": 0.85,
+      "gain": 0.42
+    },
+    {
+      "atSec": 47.58,
+      "type": "photon_emit",
+      "gain": 0.48
+    },
+    {
+      "atSec": 53.95,
+      "type": "pulse",
+      "gain": 0.4
+    },
+    {
+      "atSec": 60.43,
+      "type": "transition",
+      "gain": 0.45
+    },
+    {
+      "atSec": 65.92,
+      "type": "pulse",
+      "gain": 0.38
+    },
+    {
+      "atSec": 74.65,
+      "type": "nuclear_lock",
+      "gain": 0.45
+    },
+    {
+      "atSec": 80.26,
+      "type": "photon_emit",
+      "gain": 0.48
+    },
+    {
+      "atSec": 85.36,
+      "type": "transition",
+      "gain": 0.45
+    },
+    {
+      "atSec": 96.55,
+      "type": "orbit_hum",
+      "gain": 0.36
+    },
+    {
+      "atSec": 101.31,
+      "type": "chime",
+      "gain": 0.42
+    },
+    {
+      "atSec": 106.39,
+      "type": "transition",
+      "gain": 0.48
+    },
+    {
+      "atSec": 116.69,
+      "type": "nuclear_lock",
+      "gain": 0.5
+    },
+    {
+      "atSec": 117.2,
+      "type": "chime",
+      "gain": 0.52
+    },
+    {
+      "atSec": 125.5,
+      "type": "chime",
+      "gain": 0.38
+    }
+  ],
+  "cameraKeyframes": [
+    {
+      "atSec": 0.0,
+      "position": [
+        12,
+        7.6,
+        19.2
+      ],
+      "target": [
+        0,
+        3.2,
+        0
+      ]
+    },
+    {
+      "atSec": 8.65,
+      "position": [
+        3.8,
+        3.8,
+        10.4
+      ],
+      "target": [
+        0,
+        2.2,
+        2
+      ]
+    },
+    {
+      "atSec": 17.09,
+      "position": [
+        -2.6,
+        4.2,
+        12
+      ],
+      "target": [
+        0,
+        2.9,
+        0.4
+      ]
+    },
+    {
+      "atSec": 19.89,
+      "position": [
+        0,
+        4.9,
+        13.8
+      ],
+      "target": [
+        0,
+        3.7,
+        -1.5
+      ]
+    },
+    {
+      "atSec": 26.47,
+      "position": [
+        -5,
+        3.4,
+        9.6
+      ],
+      "target": [
+        -2.2,
+        2,
+        1.8
+      ]
+    },
+    {
+      "atSec": 32.71,
+      "position": [
+        5.2,
+        3.5,
+        9.6
+      ],
+      "target": [
+        2.2,
+        2.1,
+        1.8
+      ]
+    },
+    {
+      "atSec": 39.63,
+      "position": [
+        1.6,
+        4.4,
+        12.6
+      ],
+      "target": [
+        0,
+        3.1,
+        0.2
+      ]
+    },
+    {
+      "atSec": 42.7,
+      "position": [
+        -5.8,
+        4.1,
+        10
+      ],
+      "target": [
+        -4.4,
+        2.6,
+        0.4
+      ]
+    },
+    {
+      "atSec": 49.7,
+      "position": [
+        -2,
+        3.6,
+        8.6
+      ],
+      "target": [
+        -4.4,
+        2.7,
+        0.4
+      ]
+    },
+    {
+      "atSec": 57.76,
+      "position": [
+        0.8,
+        4.6,
+        13
+      ],
+      "target": [
+        -1.2,
+        3.5,
+        -1
+      ]
+    },
+    {
+      "atSec": 62.06,
+      "position": [
+        4.2,
+        4.3,
+        12
+      ],
+      "target": [
+        4,
+        2.7,
+        0.6
+      ]
+    },
+    {
+      "atSec": 68.04,
+      "position": [
+        7.2,
+        4,
+        9.8
+      ],
+      "target": [
+        4.4,
+        2.6,
+        0.6
+      ]
+    },
+    {
+      "atSec": 74.28,
+      "position": [
+        2,
+        3.4,
+        8.2
+      ],
+      "target": [
+        3.2,
+        2.5,
+        0.6
+      ]
+    },
+    {
+      "atSec": 80.51,
+      "position": [
+        6.8,
+        3.5,
+        8.2
+      ],
+      "target": [
+        5.4,
+        2.6,
+        0.6
+      ]
+    },
+    {
+      "atSec": 87.02,
+      "position": [
+        -0.8,
+        4.5,
+        12.8
+      ],
+      "target": [
+        0,
+        2.7,
+        2.1
+      ]
+    },
+    {
+      "atSec": 95.66,
+      "position": [
+        -3.8,
+        3.3,
+        8.8
+      ],
+      "target": [
+        -1.6,
+        2.1,
+        2.3
+      ]
+    },
+    {
+      "atSec": 102.52,
+      "position": [
+        3.8,
+        3.5,
+        9
+      ],
+      "target": [
+        1.6,
+        2.4,
+        2.2
+      ]
+    },
+    {
+      "atSec": 108.09,
+      "position": [
+        0,
+        4.9,
+        13.6
+      ],
+      "target": [
+        0,
+        4,
+        -1.6
+      ]
+    },
+    {
+      "atSec": 116.9,
+      "position": [
+        -3.4,
+        5.1,
+        14.8
+      ],
+      "target": [
+        0,
+        3.6,
+        0
+      ]
+    },
+    {
+      "atSec": 127.3,
+      "position": [
+        11.6,
+        7.4,
+        19.6
+      ],
+      "target": [
+        0,
+        3.2,
+        0
+      ]
+    }
+  ]
+}

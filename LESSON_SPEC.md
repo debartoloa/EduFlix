@@ -136,7 +136,7 @@ export const manifest = {
 ```
 
 > **Voci neurali & sincronizzazione definitiva:** dopo aver scritto `manifest.subtitles`, esegui in sequenza:
-> 1. `python tools/generate_voiceover.py --lesson <slug>` (genera le 4 voci neurali italiane — default **William (Baritono Multi)**, più Giuseppe, Isabella, Brian — e **Andrew** EN).
+> 1. `python tools/generate_voiceover.py --lesson <slug> --engine kokoro --voices isabella` (di default genera **solo la voce Sara (Kokoro IT • Maestra)** per velocizzare il flusso; opzionalmente aggiungi `william` per Nicola o `andrew` per Michael EN se richiesto esplicitamente).
 > 2. `python tools/sync_timings.py --lesson <slug>` (misura la durata reale di ogni MP3 con `ffprobe` e genera `lessons/audio/<slug>/timing.json` con `timeAnchors`, capitoli, sottotitoli, SFX e camera sincronizzati al millisecondo).
 > Il player carica automaticamente `timing.json`, garantendo che **nessuna scena o sottotitolo cambi prima che la voce abbia finito di leggere**.
 
@@ -165,7 +165,7 @@ export const manifest = {
 ## 4. Checklist Pre-Consegna di una Nuova Lezione
 
 1. `lessons/<slug>_plan.md` è completo (verifica fatti, script, storyboard inquadrature) e contiene la sezione *Esito auto-revisione* (Fasi 1 e 2 completate prima del codice).
-2. `node --check lessons/<slug>.js` passa senza errori.
+2. `node --check lessons/<slug>.js` passa senza errori (**verifica rapida:** quando crei una nuova lezione, salta la suite di validazione completa e controlla solo sintassi del modulo JS e validità JSON di `catalog.json` e `timing.json`).
 3. La scena rispetta la qualità CGI (atmosfera, materiali/shader procedurali, luci a più punti con ombre morbide, micro-animazioni) senza personaggi umani complessi modellati in codice.
 4. Tutte le geometrie, materiali e `CanvasTexture` sono tracciati e liberati in `dispose()`.
 5. `cameraKeyframes` coprono da `0` a `durationSec` senza tagli bruschi e con buona varietà di inquadrature.
