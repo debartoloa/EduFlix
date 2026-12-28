@@ -759,6 +759,7 @@ export class LessonPlayer {
     this._highlightChapter(this._activeChapterIndex);
     this._updateSubtitleOverlay(this._getSubtitleText(this.timeSec));
     this._syncControlUI();
+    this._updateScene(this.timeSec, 0);
   }
 
   async startExport() {

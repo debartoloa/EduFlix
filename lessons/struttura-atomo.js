@@ -96,6 +96,12 @@ export const manifest = {
   ],
   audioTracks: [
     {
+      id: 'neural-it-william',
+      lang: 'it',
+      label: 'William (Baritono Multi)',
+      files: Array.from({ length: 10 }, (_, i) => `./lessons/audio/struttura-atomo/it/william/cue-${String(i).padStart(2, '0')}.mp3`),
+    },
+    {
       id: 'neural-it-giuseppe',
       lang: 'it',
       label: 'Giuseppe (Calda IT)',
@@ -106,12 +112,6 @@ export const manifest = {
       lang: 'it',
       label: 'Isabella (Donna IT)',
       files: Array.from({ length: 10 }, (_, i) => `./lessons/audio/struttura-atomo/it/isabella/cue-${String(i).padStart(2, '0')}.mp3`),
-    },
-    {
-      id: 'neural-it-william',
-      lang: 'it',
-      label: 'William (Baritono Multi)',
-      files: Array.from({ length: 10 }, (_, i) => `./lessons/audio/struttura-atomo/it/william/cue-${String(i).padStart(2, '0')}.mp3`),
     },
     {
       id: 'neural-it-brian',

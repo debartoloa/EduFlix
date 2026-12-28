@@ -70,6 +70,15 @@ export const manifest = {
   // Tracce vocali neurali pre-generate da tools/generate_voiceover.py
   audioTracks: [
     {
+      id: 'neural-it-william',
+      lang: 'it',
+      label: 'William (Baritono Multi)',
+      files: Array.from(
+        { length: 4 },
+        (_, i) => `./lessons/audio/slug-univoco/it/william/cue-${String(i).padStart(2, '0')}.mp3`
+      ),
+    },
+    {
       id: 'neural-it-giuseppe',
       lang: 'it',
       label: 'Giuseppe (Calda IT)',
@@ -85,15 +94,6 @@ export const manifest = {
       files: Array.from(
         { length: 4 },
         (_, i) => `./lessons/audio/slug-univoco/it/isabella/cue-${String(i).padStart(2, '0')}.mp3`
-      ),
-    },
-    {
-      id: 'neural-it-william',
-      lang: 'it',
-      label: 'William (Baritono Multi)',
-      files: Array.from(
-        { length: 4 },
-        (_, i) => `./lessons/audio/slug-univoco/it/william/cue-${String(i).padStart(2, '0')}.mp3`
       ),
     },
     {

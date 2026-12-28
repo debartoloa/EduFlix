@@ -8,7 +8,7 @@ export const manifest = {
     { id: 'mastrino', startSec: 18, title: 'Il Mastrino a T', titleEn: 'The T-Account' },
     { id: 'due-mondi', startSec: 36, title: 'I Due Mondi', titleEn: 'Two Perspectives' },
     { id: 'novacaffe', startSec: 59, title: 'Nasce NovaCaffè', titleEn: 'NovaCaffè Startup' },
-    { id: 'permutazione', startSec: 82, title: 'Vendita e Permutazione', titleEn: 'Sales & Swaps' },
+    { id: 'permutazione', startSec: 82, title: 'Vendita e Incasso', titleEn: 'Sales & Swaps' },
     { id: 'bilancio', startSec: 99, title: 'Il Bilancio Quadra!', titleEn: 'Perfect Balance' },
   ],
   subtitles: [
@@ -129,43 +129,55 @@ export const manifest = {
   ],
   cameraKeyframes: [
     // Ch 1: Venice 1494 — open Pacioli book & golden balance scale reveal
-    { atSec: 0, position: [7.5, 6.2, 16.5], target: [0, 3.6, 2.0] },
-    { atSec: 9, position: [-5.5, 6.6, 15.8], target: [0, 5.2, -1.0] },
-    { atSec: 17.5, position: [0.5, 6.0, 17.5], target: [0, 5.4, -1.5] },
-    // Ch 2: Giant T-Account front-and-center
-    { atSec: 19.5, position: [0, 4.9, 14.8], target: [0, 4.5, 4.0] },
-    { atSec: 28, position: [-3.2, 5.4, 15.6], target: [0, 4.8, 2.0] },
-    { atSec: 35.5, position: [2.5, 5.8, 17.2], target: [0, 4.8, 2.0] },
-    // Ch 3: Dual Worlds (Financial Emerald left, Economic Coral right)
-    { atSec: 38, position: [0, 6.0, 19.2], target: [0, 4.8, 2.6] },
-    { atSec: 45.5, position: [-6.6, 5.3, 14.2], target: [-5.6, 4.7, 4.2] },
-    { atSec: 53.5, position: [6.6, 5.3, 14.2], target: [5.6, 4.7, 4.2] },
-    { atSec: 58.5, position: [0, 6.8, 20.5], target: [0, 4.4, 3.5] },
+    { atSec: 0, position: [5.5, 6.2, 20.5], target: [0, 3.6, 2.2] },
+    { atSec: 9, position: [-4.5, 6.5, 20.8], target: [0, 4.0, 0.2] },
+    { atSec: 17.5, position: [0.5, 6.0, 21.8], target: [0, 4.0, 0.5] },
+    // Ch 2: Giant T-Account front-and-center (cinema safe zone)
+    { atSec: 19.5, position: [0, 4.8, 20.6], target: [0, 4.0, 4.6] },
+    { atSec: 28, position: [-2.6, 5.2, 21.4], target: [0, 4.0, 3.4] },
+    { atSec: 35.5, position: [2.2, 5.5, 22.8], target: [0, 4.0, 2.8] },
+    // Ch 3: Dual Worlds (Financial Emerald left, Economic Coral right — full margin framing)
+    { atSec: 38, position: [0, 5.6, 25.2], target: [0, 3.9, 3.6] },
+    { atSec: 45.5, position: [-4.6, 5.2, 20.2], target: [-4.2, 4.1, 4.0] },
+    { atSec: 53.5, position: [4.6, 5.2, 20.2], target: [4.2, 4.1, 4.0] },
+    { atSec: 58.5, position: [0, 6.0, 26.2], target: [0, 3.6, 3.4] },
     // Ch 4: NovaCaffè Startup & First 2 Entries
-    { atSec: 61.5, position: [3.2, 5.4, 17.2], target: [0, 2.6, 6.2] },
-    { atSec: 68.5, position: [-4.8, 6.8, 20.8], target: [-2.4, 4.2, 3.2] },
-    { atSec: 76.5, position: [4.8, 6.8, 20.8], target: [2.4, 4.2, 3.2] },
+    { atSec: 61.5, position: [2.8, 5.8, 22.5], target: [0, 2.4, 5.4] },
+    { atSec: 68.5, position: [-3.4, 6.2, 26.8], target: [-1.2, 2.5, 3.4] },
+    { atSec: 76.5, position: [3.4, 6.2, 26.8], target: [1.2, 2.5, 3.4] },
     // Ch 5: Sales & Financial Swap
-    { atSec: 84.5, position: [6.5, 6.6, 21.2], target: [3.2, 4.2, 3.6] },
-    { atSec: 93.5, position: [2.2, 6.9, 21.8], target: [0.6, 4.2, 2.8] },
+    { atSec: 84.5, position: [4.8, 6.2, 27.6], target: [2.2, 2.6, 3.6] },
+    { atSec: 93.5, position: [1.6, 6.4, 27.4], target: [0.4, 2.5, 3.2] },
     // Ch 6: Bilancio d'Esercizio Grand Finale
-    { atSec: 101, position: [-5.4, 5.6, 16.5], target: [-4.8, 4.4, 3.0] },
-    { atSec: 109.5, position: [5.4, 5.6, 16.5], target: [4.8, 4.4, 3.0] },
-    { atSec: 115.5, position: [0, 7.6, 22.8], target: [0, 4.6, 1.5] },
-    { atSec: 120, position: [7.2, 8.2, 21.5], target: [0, 4.8, 1.2] },
+    { atSec: 101, position: [-4.5, 5.8, 23.2], target: [-3.6, 3.4, 3.6] },
+    { atSec: 109.5, position: [4.5, 5.8, 23.2], target: [3.6, 3.4, 3.6] },
+    { atSec: 115.5, position: [0, 6.6, 26.6], target: [0, 3.2, 2.4] },
+    { atSec: 120, position: [6.4, 7.0, 25.8], target: [0, 3.3, 2.2] },
   ],
   audioTracks: [
     {
+      id: 'neural-it-william',
+      lang: 'it',
+      label: 'William (Baritono Multi)',
+      files: Array.from({ length: 15 }, (_, i) => `./lessons/audio/partita-doppia/it/william/cue-${String(i).padStart(2, '0')}.mp3`),
+    },
+    {
+      id: 'neural-it-giuseppe',
+      lang: 'it',
+      label: 'Giuseppe (Calda IT)',
+      files: Array.from({ length: 15 }, (_, i) => `./lessons/audio/partita-doppia/it/giuseppe/cue-${String(i).padStart(2, '0')}.mp3`),
+    },
+    {
       id: 'neural-it-isabella',
       lang: 'it',
-      label: 'Isabella (IT • Neural)',
+      label: 'Isabella (Donna IT)',
       files: Array.from({ length: 15 }, (_, i) => `./lessons/audio/partita-doppia/it/isabella/cue-${String(i).padStart(2, '0')}.mp3`),
     },
     {
-      id: 'neural-it-diego',
+      id: 'neural-it-brian',
       lang: 'it',
-      label: 'Diego (IT • Neural)',
-      files: Array.from({ length: 15 }, (_, i) => `./lessons/audio/partita-doppia/it/diego/cue-${String(i).padStart(2, '0')}.mp3`),
+      label: 'Brian (Spot Multi)',
+      files: Array.from({ length: 15 }, (_, i) => `./lessons/audio/partita-doppia/it/brian/cue-${String(i).padStart(2, '0')}.mp3`),
     },
     {
       id: 'neural-en-andrew',
@@ -702,7 +714,7 @@ function drawMastrinoCanvas(canvas, accountDef, stage, lang, isActive) {
     ctx.fillText(`€ ${row.amount.toLocaleString('it-IT')}`, w * 0.25, y);
     ctx.font = '700 18px Montserrat, sans-serif';
     ctx.fillStyle = row.tagColor;
-    ctx.fillText(row.tag, w * 0.25, y + 24);
+    ctx.fillText(isEn ? row.tagEn || row.tag : row.tag, w * 0.25, y + 24);
     ctx.font = '700 27px Inter, sans-serif';
   });
 
@@ -712,7 +724,7 @@ function drawMastrinoCanvas(canvas, accountDef, stage, lang, isActive) {
     ctx.fillText(`€ ${row.amount.toLocaleString('it-IT')}`, w * 0.75, y);
     ctx.font = '700 18px Montserrat, sans-serif';
     ctx.fillStyle = row.tagColor;
-    ctx.fillText(row.tag, w * 0.75, y + 24);
+    ctx.fillText(isEn ? row.tagEn || row.tag : row.tag, w * 0.75, y + 24);
     ctx.font = '700 27px Inter, sans-serif';
   });
 
@@ -1022,23 +1034,28 @@ function drawEquilibriumBanner(canvas, stage, lang) {
   }
 }
 
-function makeSimpleSpriteLabel(THREE, text, borderColor = '#38BDF8', scaleX = 4.6) {
-  const canvas = document.createElement('canvas');
-  canvas.width = 560;
-  canvas.height = 128;
+function paintDynamicSpriteLabel(canvas, text, borderColor) {
   const ctx = canvas.getContext('2d');
-  ctx.clearRect(0, 0, 560, 128);
+  const w = canvas.width;
+  const h = canvas.height;
+  ctx.clearRect(0, 0, w, h);
 
-  ctx.font = '800 32px Montserrat, Inter, sans-serif';
-  const tw = Math.min(480, ctx.measureText(text).width);
-  const bw = tw + 60;
-  const bh = 72;
-  const bx = (560 - bw) / 2;
-  const by = (128 - bh) / 2;
+  // Auto-fit font size so long bilingual labels never overflow their pill frame
+  let fontSize = 34;
+  ctx.font = `800 ${fontSize}px Montserrat, Inter, sans-serif`;
+  while (ctx.measureText(text).width > w - 110 && fontSize > 20) {
+    fontSize -= 2;
+    ctx.font = `800 ${fontSize}px Montserrat, Inter, sans-serif`;
+  }
+  const tw = ctx.measureText(text).width;
+  const bw = Math.min(w - 28, tw + 74);
+  const bh = 74;
+  const bx = (w - bw) / 2;
+  const by = (h - bh) / 2;
 
   ctx.beginPath();
-  ctx.roundRect(bx, by, bw, bh, 22);
-  ctx.fillStyle = 'rgba(10, 14, 24, 0.90)';
+  ctx.roundRect(bx, by, bw, bh, 24);
+  ctx.fillStyle = 'rgba(10, 14, 24, 0.92)';
   ctx.fill();
   ctx.lineWidth = 4;
   ctx.strokeStyle = borderColor;
@@ -1047,14 +1064,21 @@ function makeSimpleSpriteLabel(THREE, text, borderColor = '#38BDF8', scaleX = 4.
   ctx.fillStyle = '#FFFFFF';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.fillText(text, 280, 65);
+  ctx.fillText(text, w / 2, h / 2 + 1);
+}
+
+function makeDynamicSpriteLabel(THREE, textIt, textEn, borderColor = '#38BDF8', scaleX = 6.2) {
+  const canvas = document.createElement('canvas');
+  canvas.width = 960;
+  canvas.height = 128;
+  paintDynamicSpriteLabel(canvas, textIt, borderColor);
 
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
   const material = new THREE.SpriteMaterial({ map: texture, transparent: true, depthTest: false, opacity: 0 });
   const sprite = new THREE.Sprite(material);
-  sprite.scale.set(scaleX, scaleX * (128 / 560), 1);
-  return { sprite, texture, material };
+  sprite.scale.set(scaleX, scaleX * (128 / 960), 1);
+  return { sprite, canvas, texture, material, textIt, textEn, borderColor };
 }
 
 // ---------------------------------------------------------------------------
@@ -1069,12 +1093,12 @@ const ACCOUNTS = [
     natureEn: 'Financial Account (Asset)',
     accent: '#10B981',
     headerBg: 'rgba(16, 185, 129, 0.28)',
-    pos: [-8.2, 5.5, 2.5],
-    rotY: 0.28,
+    pos: [-7.0, 5.7, 2.6],
+    rotY: 0.24,
     entries: [
-      { step: 1, side: 'D', amount: 10000, tag: 'VF+ (+Denaro)', tagColor: '#6EE7B7' },
-      { step: 3, side: 'D', amount: 3500, tag: 'VF+ (+Incasso)', tagColor: '#6EE7B7' },
-      { step: 4, side: 'A', amount: 2000, tag: 'VF− (−Denaro)', tagColor: '#FDA4AF' },
+      { step: 1, side: 'D', amount: 10000, tag: 'VF+ (+Denaro)', tagEn: 'VF+ (+Cash)', tagColor: '#6EE7B7' },
+      { step: 3, side: 'D', amount: 3500, tag: 'VF+ (+Incasso)', tagEn: 'VF+ (+Sales Cash)', tagColor: '#6EE7B7' },
+      { step: 4, side: 'A', amount: 2000, tag: 'VF− (−Denaro)', tagEn: 'VF− (−Cash)', tagColor: '#FDA4AF' },
     ],
   },
   {
@@ -1085,9 +1109,9 @@ const ACCOUNTS = [
     natureEn: 'Economic Equity Account',
     accent: '#A855F7',
     headerBg: 'rgba(168, 85, 247, 0.28)',
-    pos: [-8.5, 2.0, 3.8],
-    rotY: 0.34,
-    entries: [{ step: 1, side: 'A', amount: 10000, tag: 'VE+ (+Capitale)', tagColor: '#DDD6FE' }],
+    pos: [-7.2, 2.55, 3.8],
+    rotY: 0.28,
+    entries: [{ step: 1, side: 'A', amount: 10000, tag: 'VE+ (+Capitale)', tagEn: 'VE+ (+Equity)', tagColor: '#DDD6FE' }],
   },
   {
     id: 'acquisti',
@@ -1097,9 +1121,9 @@ const ACCOUNTS = [
     natureEn: 'Economic Cost Account',
     accent: '#F43F5E',
     headerBg: 'rgba(244, 63, 94, 0.28)',
-    pos: [8.2, 5.5, 2.5],
-    rotY: -0.28,
-    entries: [{ step: 2, side: 'D', amount: 2000, tag: 'VE− (+Costo)', tagColor: '#FDA4AF' }],
+    pos: [7.0, 5.7, 2.6],
+    rotY: -0.24,
+    entries: [{ step: 2, side: 'D', amount: 2000, tag: 'VE− (+Costo)', tagEn: 'VE− (+Cost)', tagColor: '#FDA4AF' }],
   },
   {
     id: 'debiti',
@@ -1109,11 +1133,11 @@ const ACCOUNTS = [
     natureEn: 'Financial Liability Account',
     accent: '#06B6D4',
     headerBg: 'rgba(6, 182, 212, 0.26)',
-    pos: [8.5, 2.0, 3.8],
-    rotY: -0.34,
+    pos: [7.2, 2.55, 3.8],
+    rotY: -0.28,
     entries: [
-      { step: 2, side: 'A', amount: 2000, tag: 'VF− (+Debito)', tagColor: '#FDA4AF' },
-      { step: 4, side: 'D', amount: 2000, tag: 'VF+ (−Debito)', tagColor: '#6EE7B7' },
+      { step: 2, side: 'A', amount: 2000, tag: 'VF− (+Debito)', tagEn: 'VF− (+Payable)', tagColor: '#FDA4AF' },
+      { step: 4, side: 'D', amount: 2000, tag: 'VF+ (−Debito)', tagEn: 'VF+ (−Payable)', tagColor: '#6EE7B7' },
     ],
   },
   {
@@ -1124,9 +1148,9 @@ const ACCOUNTS = [
     natureEn: 'Economic Revenue Account',
     accent: '#F59E0B',
     headerBg: 'rgba(245, 158, 11, 0.28)',
-    pos: [13.2, 3.8, 5.4],
-    rotY: -0.46,
-    entries: [{ step: 3, side: 'A', amount: 3500, tag: 'VE+ (+Ricavo)', tagColor: '#FDE68A' }],
+    pos: [10.6, 4.15, 5.4],
+    rotY: -0.4,
+    entries: [{ step: 3, side: 'A', amount: 3500, tag: 'VE+ (+Ricavo)', tagEn: 'VE+ (+Revenue)', tagColor: '#FDE68A' }],
   },
 ];
 
@@ -1373,20 +1397,22 @@ export function createLesson({ THREE, scene, renderer }) {
     beamCapR.position.x = 5.4;
     beamPivot.add(beamBar, beamCapL, beamCapR);
 
-    // Helper to build a suspended pan + 3 brass chains + coin stack
+    // Helper to build a suspended pan + 3 vector-aligned brass chains + coin stack
     function buildPan(xPos, rimMat, coinColorHex, stackArr) {
       const pivot = new THREE.Group();
       pivot.position.set(xPos, 0, 0);
 
-      const chainGeo = tGeo(new THREE.CylinderGeometry(0.032, 0.032, 4.05, 8));
+      const upVec = new THREE.Vector3(0, 1, 0);
+      const startPt = new THREE.Vector3(0, 0, 0);
+      const chainLen = Math.hypot(1.74, 3.72);
+      const chainGeo = tGeo(new THREE.CylinderGeometry(0.032, 0.032, chainLen, 8));
       for (let i = 0; i < 3; i += 1) {
         const ang = (i / 3) * Math.PI * 2 + Math.PI / 6;
+        const endPt = new THREE.Vector3(Math.cos(ang) * 1.74, -3.72, Math.sin(ang) * 1.74);
+        const dir = endPt.clone().sub(startPt).normalize();
         const rod = new THREE.Mesh(chainGeo, goldMat);
-        const rx = Math.cos(ang) * 0.78;
-        const rz = Math.sin(ang) * 0.78;
-        rod.position.set(rx, -1.92, rz);
-        rod.rotation.z = -Math.atan2(rx, 3.8);
-        rod.rotation.x = Math.atan2(rz, 3.8);
+        rod.position.copy(startPt).lerp(endPt, 0.5);
+        rod.quaternion.setFromUnitVectors(upVec, dir);
         pivot.add(rod);
       }
 
@@ -1442,8 +1468,8 @@ export function createLesson({ THREE, scene, renderer }) {
     eqBannerTex.colorSpace = THREE.SRGBColorSpace;
     const eqMat = tMat(new THREE.SpriteMaterial({ map: eqBannerTex, transparent: true, depthTest: false, opacity: 0 }));
     eqBanner = new THREE.Sprite(eqMat);
-    eqBanner.scale.set(7.6, 1.26, 1);
-    eqBanner.position.set(0, 10.75, 0);
+    eqBanner.scale.set(7.2, 1.2, 1);
+    eqBanner.position.set(0, 10.3, 0);
     scaleGroup.add(eqBanner);
 
     root.add(scaleGroup);
@@ -1451,20 +1477,20 @@ export function createLesson({ THREE, scene, renderer }) {
 
   function buildPacioliBook() {
     bookGroup = new THREE.Group();
-    bookGroup.position.set(0, 2.2, 6.4);
+    bookGroup.position.set(0, 3.85, 5.2);
 
-    // Lectern pedestal
+    // Tall ornate brass & mahogany lectern pedestal
     const standMat = tMat(new THREE.MeshStandardMaterial({ color: 0x2c1b12, roughness: 0.55, metalness: 0.25 }));
     const brassMat = tMat(new THREE.MeshStandardMaterial({ color: 0xd99b26, metalness: 0.82, roughness: 0.28 }));
-    const standBase = new THREE.Mesh(tGeo(new THREE.CylinderGeometry(1.1, 1.45, 0.3, 24)), brassMat);
-    standBase.position.y = -2.05;
-    const standCol = new THREE.Mesh(tGeo(new THREE.CylinderGeometry(0.18, 0.28, 1.9, 16)), standMat);
-    standCol.position.y = -1.0;
+    const standBase = new THREE.Mesh(tGeo(new THREE.CylinderGeometry(1.15, 1.5, 0.34, 28)), brassMat);
+    standBase.position.y = -3.72;
+    const standCol = new THREE.Mesh(tGeo(new THREE.CylinderGeometry(0.2, 0.3, 3.55, 18)), standMat);
+    standCol.position.y = -1.85;
     bookGroup.add(standBase, standCol);
 
-    // Tilted open leather book
+    // Tilted open leather book facing the viewer
     const bookTilt = new THREE.Group();
-    bookTilt.rotation.x = -0.34;
+    bookTilt.rotation.x = 0.56;
 
     const coverMat = tMat(new THREE.MeshStandardMaterial({ color: 0x6b1c1c, roughness: 0.68, metalness: 0.15 }));
     const leftCover = new THREE.Mesh(tGeo(new THREE.BoxGeometry(2.8, 0.14, 3.6)), coverMat);
@@ -1479,8 +1505,8 @@ export function createLesson({ THREE, scene, renderer }) {
 
     const leftPageTex = tTex(makeParchmentPageTexture(THREE, 'left', maxAniso));
     const rightPageTex = tTex(makeParchmentPageTexture(THREE, 'right', maxAniso));
-    const leftPageMat = tMat(new THREE.MeshStandardMaterial({ map: leftPageTex, roughness: 0.78 }));
-    const rightPageMat = tMat(new THREE.MeshStandardMaterial({ map: rightPageTex, roughness: 0.78 }));
+    const leftPageMat = tMat(new THREE.MeshStandardMaterial({ map: leftPageTex, roughness: 0.72, emissive: 0x3b2a14, emissiveIntensity: 0.22 }));
+    const rightPageMat = tMat(new THREE.MeshStandardMaterial({ map: rightPageTex, roughness: 0.72, emissive: 0x3b2a14, emissiveIntensity: 0.22 }));
 
     const leftPage = new THREE.Mesh(tGeo(new THREE.BoxGeometry(2.6, 0.16, 3.38)), leftPageMat);
     leftPage.position.set(-1.32, 0.08, 0);
@@ -1497,7 +1523,7 @@ export function createLesson({ THREE, scene, renderer }) {
 
   function buildHeroTAccount() {
     heroTGroup = new THREE.Group();
-    heroTGroup.position.set(0, 4.6, 5.4);
+    heroTGroup.position.set(0, 5.2, 4.6);
 
     heroTCanvas = document.createElement('canvas');
     heroTCanvas.width = 1024;
@@ -1514,11 +1540,17 @@ export function createLesson({ THREE, scene, renderer }) {
         side: THREE.DoubleSide,
       })
     );
-    const panel = new THREE.Mesh(tGeo(new THREE.PlaneGeometry(8.8, 5.5)), heroTMat);
+    const panel = new THREE.Mesh(tGeo(new THREE.PlaneGeometry(7.8, 4.88)), heroTMat);
     heroTGroup.add(panel);
 
-    mythSprite = makeSimpleSpriteLabel(THREE, '✗  "Dare = pagare?" NO! Solo Sinistra / Destra', '#EF4444', 6.8);
-    mythSprite.sprite.position.set(0, 3.45, 0.25);
+    mythSprite = makeDynamicSpriteLabel(
+      THREE,
+      '✗  "Dare = pagare?"  NO!  Solo Sinistra / Destra',
+      '✗  "Dare = to pay?"  NO!  Just Left / Right',
+      '#EF4444',
+      8.0
+    );
+    mythSprite.sprite.position.set(0, 3.02, 0.25);
     heroTGroup.add(mythSprite.sprite);
 
     root.add(heroTGroup);
@@ -1534,9 +1566,9 @@ export function createLesson({ THREE, scene, renderer }) {
     finTex.colorSpace = THREE.SRGBColorSpace;
     finTex.anisotropy = maxAniso;
     const finMat = tMat(new THREE.MeshBasicMaterial({ map: finTex, transparent: true, opacity: 0, side: THREE.DoubleSide }));
-    finBoard = new THREE.Mesh(tGeo(new THREE.PlaneGeometry(7.2, 4.65)), finMat);
-    finBoard.position.set(-5.8, 4.6, 4.2);
-    finBoard.rotation.y = 0.25;
+    finBoard = new THREE.Mesh(tGeo(new THREE.PlaneGeometry(6.1, 3.94)), finMat);
+    finBoard.position.set(-4.75, 5.3, 4.0);
+    finBoard.rotation.y = 0.18;
 
     ecoCanvas = document.createElement('canvas');
     ecoCanvas.width = 960;
@@ -1545,41 +1577,41 @@ export function createLesson({ THREE, scene, renderer }) {
     ecoTex.colorSpace = THREE.SRGBColorSpace;
     ecoTex.anisotropy = maxAniso;
     const ecoMat = tMat(new THREE.MeshBasicMaterial({ map: ecoTex, transparent: true, opacity: 0, side: THREE.DoubleSide }));
-    ecoBoard = new THREE.Mesh(tGeo(new THREE.PlaneGeometry(7.2, 4.65)), ecoMat);
-    ecoBoard.position.set(5.8, 4.6, 4.2);
-    ecoBoard.rotation.y = -0.25;
+    ecoBoard = new THREE.Mesh(tGeo(new THREE.PlaneGeometry(6.1, 3.94)), ecoMat);
+    ecoBoard.position.set(4.75, 5.3, 4.0);
+    ecoBoard.rotation.y = -0.18;
 
     // Floating 3D Financial Coin Emblem above left monolith
     finIcon = new THREE.Group();
-    finIcon.position.set(-5.8, 7.85, 4.2);
+    finIcon.position.set(-4.75, 8.05, 4.0);
     const coinDisk = new THREE.Mesh(
-      tGeo(new THREE.CylinderGeometry(0.78, 0.78, 0.16, 32)),
+      tGeo(new THREE.CylinderGeometry(0.68, 0.68, 0.16, 32)),
       tMat(new THREE.MeshStandardMaterial({ color: 0x10b981, emissive: 0x059669, emissiveIntensity: 0.45, metalness: 0.72, roughness: 0.24 }))
     );
     coinDisk.rotation.x = Math.PI / 2;
     const coinRing = new THREE.Mesh(
-      tGeo(new THREE.TorusGeometry(0.96, 0.06, 12, 32)),
+      tGeo(new THREE.TorusGeometry(0.84, 0.055, 12, 32)),
       tMat(new THREE.MeshStandardMaterial({ color: 0x6ee7b7, emissive: 0x10b981, emissiveIntensity: 0.6 }))
     );
     finIcon.add(coinDisk, coinRing);
 
     // Floating 3D Economic Chart / Crate Emblem above right monolith
     ecoIcon = new THREE.Group();
-    ecoIcon.position.set(5.8, 7.85, 4.2);
+    ecoIcon.position.set(4.75, 8.05, 4.0);
     const barMats = [
       tMat(new THREE.MeshStandardMaterial({ color: 0xf43f5e, emissive: 0xbe123c, emissiveIntensity: 0.45 })),
       tMat(new THREE.MeshStandardMaterial({ color: 0xf59e0b, emissive: 0xb45309, emissiveIntensity: 0.45 })),
       tMat(new THREE.MeshStandardMaterial({ color: 0x22c55e, emissive: 0x15803d, emissiveIntensity: 0.5 })),
     ];
-    [0.55, 0.92, 1.35].forEach((bh, idx) => {
-      const b = new THREE.Mesh(tGeo(new THREE.BoxGeometry(0.32, bh, 0.32)), barMats[idx]);
-      b.position.set((idx - 1) * 0.48, bh * 0.5 - 0.5, 0);
+    [0.5, 0.84, 1.22].forEach((bh, idx) => {
+      const b = new THREE.Mesh(tGeo(new THREE.BoxGeometry(0.3, bh, 0.3)), barMats[idx]);
+      b.position.set((idx - 1) * 0.44, bh * 0.5 - 0.48, 0);
       ecoIcon.add(b);
     });
 
     // Translucent mirror divider plane between Financial and Economic worlds
     mirrorPlane = new THREE.Mesh(
-      tGeo(new THREE.PlaneGeometry(0.12, 5.2)),
+      tGeo(new THREE.PlaneGeometry(0.1, 4.4)),
       tMat(
         new THREE.MeshBasicMaterial({
           color: 0xe0f2fe,
@@ -1589,7 +1621,7 @@ export function createLesson({ THREE, scene, renderer }) {
         })
       )
     );
-    mirrorPlane.position.set(0, 4.6, 4.6);
+    mirrorPlane.position.set(0, 5.3, 4.4);
 
     dualWorldsGroup.add(finBoard, ecoBoard, finIcon, ecoIcon, mirrorPlane);
     root.add(dualWorldsGroup);
@@ -1597,18 +1629,20 @@ export function createLesson({ THREE, scene, renderer }) {
 
   function buildNovaCaffe() {
     cafeGroup = new THREE.Group();
-    cafeGroup.position.set(0, 0.08, 6.8);
+    cafeGroup.position.set(0, 2.15, 5.4);
 
-    // Circular illuminated display platform
+    // Sleek brass display pedestal supporting NovaCaffè above the foreground journal
     const platMat = tMat(new THREE.MeshStandardMaterial({ color: 0x1e2433, roughness: 0.5, metalness: 0.35 }));
     const rimMat = tMat(new THREE.MeshStandardMaterial({ color: 0xf59e0b, emissive: 0xb45309, emissiveIntensity: 0.45, metalness: 0.7, roughness: 0.25 }));
-    const plat = new THREE.Mesh(tGeo(new THREE.CylinderGeometry(3.5, 3.8, 0.3, 40)), platMat);
+    const supportPillar = new THREE.Mesh(tGeo(new THREE.CylinderGeometry(1.2, 1.65, 2.1, 28)), platMat);
+    supportPillar.position.y = -1.05;
+    const plat = new THREE.Mesh(tGeo(new THREE.CylinderGeometry(3.25, 3.55, 0.3, 40)), platMat);
     plat.position.y = 0.15;
     plat.receiveShadow = true;
-    const platRim = new THREE.Mesh(tGeo(new THREE.TorusGeometry(3.62, 0.06, 12, 48)), rimMat);
+    const platRim = new THREE.Mesh(tGeo(new THREE.TorusGeometry(3.38, 0.06, 12, 48)), rimMat);
     platRim.rotation.x = Math.PI / 2;
     platRim.position.y = 0.29;
-    cafeGroup.add(plat, platRim);
+    cafeGroup.add(supportPillar, plat, platRim);
 
     // Warm oak specialty coffee bar counter
     const oakMat = tMat(new THREE.MeshStandardMaterial({ color: 0x8c5630, roughness: 0.72 }));
@@ -1742,7 +1776,7 @@ export function createLesson({ THREE, scene, renderer }) {
           side: THREE.DoubleSide,
         })
       );
-      const mesh = new THREE.Mesh(tGeo(new THREE.PlaneGeometry(4.6, 3.0)), mat);
+      const mesh = new THREE.Mesh(tGeo(new THREE.PlaneGeometry(4.2, 2.74)), mat);
       mesh.position.set(acc.pos[0], acc.pos[1], acc.pos[2]);
       mesh.rotation.y = acc.rotY;
       mastriniGroup.add(mesh);
@@ -1758,10 +1792,10 @@ export function createLesson({ THREE, scene, renderer }) {
     });
     root.add(mastriniGroup);
 
-    // Live Libro Giornale Console (lower foreground)
+    // Live Libro Giornale Console (clearly visible above subtitles!)
     journalGroup = new THREE.Group();
-    journalGroup.position.set(0, 1.2, 11.4);
-    journalGroup.rotation.x = -0.34;
+    journalGroup.position.set(0, 0.9, 8.9);
+    journalGroup.rotation.x = -0.2;
 
     journalCanvas = document.createElement('canvas');
     journalCanvas.width = 1024;
@@ -1777,7 +1811,7 @@ export function createLesson({ THREE, scene, renderer }) {
         side: THREE.DoubleSide,
       })
     );
-    const jPlane = new THREE.Mesh(tGeo(new THREE.PlaneGeometry(7.2, 2.75)), journalMat);
+    const jPlane = new THREE.Mesh(tGeo(new THREE.PlaneGeometry(6.0, 2.28)), journalMat);
     journalGroup.add(jPlane);
     root.add(journalGroup);
 
@@ -1809,22 +1843,22 @@ export function createLesson({ THREE, scene, renderer }) {
     ceTex.colorSpace = THREE.SRGBColorSpace;
     ceTex.anisotropy = maxAniso;
     ceMat = tMat(new THREE.MeshBasicMaterial({ map: ceTex, transparent: true, opacity: 0, side: THREE.DoubleSide }));
-    const ceCard = new THREE.Mesh(tGeo(new THREE.PlaneGeometry(6.8, 4.3)), ceMat);
-    ceCard.position.set(-6.4, 5.7, 3.0);
-    ceCard.rotation.y = 0.24;
+    const ceCard = new THREE.Mesh(tGeo(new THREE.PlaneGeometry(6.0, 3.8)), ceMat);
+    ceCard.position.set(-5.4, 6.85, 3.0);
+    ceCard.rotation.y = 0.2;
     bilancioGroup.add(ceCard);
 
     // 3D Bars for Conto Economico (Costi €2.000, Ricavi €3.500, Utile +€1.500)
     const ceBase = new THREE.Group();
-    ceBase.position.set(-6.4, 0.1, 4.6);
-    ceBase.rotation.y = 0.24;
+    ceBase.position.set(-5.4, 0.85, 4.6);
+    ceBase.rotation.y = 0.2;
 
-    const unitBarGeo = tGeo(new THREE.BoxGeometry(0.95, 1, 0.95));
+    const unitBarGeo = tGeo(new THREE.BoxGeometry(0.92, 1, 0.92));
     ceBarCosti = new THREE.Mesh(
       unitBarGeo,
       tMat(new THREE.MeshStandardMaterial({ color: 0xf43f5e, emissive: 0xbe123c, emissiveIntensity: 0.45, roughness: 0.25, metalness: 0.2, transparent: true, opacity: 0.92 }))
     );
-    ceBarCosti.position.set(-1.5, 0.5, 0);
+    ceBarCosti.position.set(-1.38, 0.5, 0);
 
     ceBarRicavi = new THREE.Mesh(
       unitBarGeo,
@@ -1836,7 +1870,7 @@ export function createLesson({ THREE, scene, renderer }) {
       unitBarGeo,
       tMat(new THREE.MeshStandardMaterial({ color: 0x10b981, emissive: 0x059669, emissiveIntensity: 0.72, roughness: 0.2, metalness: 0.3, transparent: true, opacity: 0.95 }))
     );
-    ceBarUtile.position.set(1.5, 0.5, 0);
+    ceBarUtile.position.set(1.38, 0.5, 0);
 
     ceBase.add(ceBarCosti, ceBarRicavi, ceBarUtile);
     bilancioGroup.add(ceBase);
@@ -1849,41 +1883,41 @@ export function createLesson({ THREE, scene, renderer }) {
     spTex.colorSpace = THREE.SRGBColorSpace;
     spTex.anisotropy = maxAniso;
     spMat = tMat(new THREE.MeshBasicMaterial({ map: spTex, transparent: true, opacity: 0, side: THREE.DoubleSide }));
-    const spCard = new THREE.Mesh(tGeo(new THREE.PlaneGeometry(6.8, 4.3)), spMat);
-    spCard.position.set(6.4, 5.7, 3.0);
-    spCard.rotation.y = -0.24;
+    const spCard = new THREE.Mesh(tGeo(new THREE.PlaneGeometry(6.0, 3.8)), spMat);
+    spCard.position.set(5.4, 6.85, 3.0);
+    spCard.rotation.y = -0.2;
     bilancioGroup.add(spCard);
 
     // 3D Equal-Height Crystal Pillars for Stato Patrimoniale (Attivo €11.500 === Cap €10.000 + Utile €1.500!)
     const spBase = new THREE.Group();
-    spBase.position.set(6.4, 0.1, 4.6);
-    spBase.rotation.y = -0.24;
+    spBase.position.set(5.4, 0.85, 4.6);
+    spBase.rotation.y = -0.2;
 
-    const pillarGeo = tGeo(new THREE.BoxGeometry(1.25, 1, 1.25));
+    const pillarGeo = tGeo(new THREE.BoxGeometry(1.18, 1, 1.18));
     spColAttivo = new THREE.Mesh(
       pillarGeo,
       tMat(new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.52, roughness: 0.2, metalness: 0.3, transparent: true, opacity: 0.92 }))
     );
-    spColAttivo.position.set(-1.15, 0.5, 0);
+    spColAttivo.position.set(-1.08, 0.5, 0);
 
     spColCap = new THREE.Mesh(
       pillarGeo,
       tMat(new THREE.MeshStandardMaterial({ color: 0xa855f7, emissive: 0x7e22ce, emissiveIntensity: 0.45, roughness: 0.25, metalness: 0.25, transparent: true, opacity: 0.92 }))
     );
-    spColCap.position.set(1.15, 0.5, 0);
+    spColCap.position.set(1.08, 0.5, 0);
 
     spColUtile = new THREE.Mesh(
       pillarGeo,
       tMat(new THREE.MeshStandardMaterial({ color: 0x10b981, emissive: 0x059669, emissiveIntensity: 0.78, roughness: 0.18, metalness: 0.3, transparent: true, opacity: 0.95 }))
     );
-    spColUtile.position.set(1.15, 3.2, 0);
+    spColUtile.position.set(1.08, 3.05, 0);
 
     // Golden horizontal laser beam linking the EXACT same top height of both pillars!
     spLaserBeam = new THREE.Mesh(
-      tGeo(new THREE.BoxGeometry(3.7, 0.09, 0.16)),
+      tGeo(new THREE.BoxGeometry(3.45, 0.09, 0.16)),
       tMat(new THREE.MeshBasicMaterial({ color: 0xfde047, transparent: true, opacity: 0 }))
     );
-    spLaserBeam.position.set(0, 3.48, 0);
+    spLaserBeam.position.set(0, 3.35, 0);
 
     spBase.add(spColAttivo, spColCap, spColUtile, spLaserBeam);
     bilancioGroup.add(spBase);
@@ -1904,6 +1938,15 @@ export function createLesson({ THREE, scene, renderer }) {
       ceTex.needsUpdate = true;
       drawBilancioCardCanvas(spCanvas, 'sp', lang);
       spTex.needsUpdate = true;
+      const isEn = lang === 'en';
+      Object.values(labels).forEach((lbl) => {
+        paintDynamicSpriteLabel(lbl.canvas, isEn ? lbl.textEn : lbl.textIt, lbl.borderColor);
+        lbl.texture.needsUpdate = true;
+      });
+      if (mythSprite) {
+        paintDynamicSpriteLabel(mythSprite.canvas, isEn ? mythSprite.textEn : mythSprite.textIt, mythSprite.borderColor);
+        mythSprite.texture.needsUpdate = true;
+      }
     }
     if (stage !== lastStage || lang !== lastLang) {
       drawJournalCanvas(journalCanvas, stage, lang);
@@ -2014,21 +2057,21 @@ export function createLesson({ THREE, scene, renderer }) {
     buildLiveMastriniAndJournal();
     buildBilancioTowers();
 
-    // Contextual 3D floating badges
-    labels.darePan = makeSimpleSpriteLabel(THREE, 'DARE  (Sinistra)', '#38BDF8', 4.4);
-    labels.darePan.sprite.position.set(-5.2, 2.75, -2.2);
+    // Contextual 3D floating bilingual badges (auto-fit width, zero overflow)
+    labels.darePan = makeDynamicSpriteLabel(THREE, 'DARE  (Sinistra)', 'DARE  (Left)', '#38BDF8', 5.2);
+    labels.darePan.sprite.position.set(-5.2, 3.1, -2.2);
 
-    labels.averePan = makeSimpleSpriteLabel(THREE, 'AVERE  (Destra)', '#F59E0B', 4.4);
-    labels.averePan.sprite.position.set(5.2, 2.75, -2.2);
+    labels.averePan = makeDynamicSpriteLabel(THREE, 'AVERE  (Destra)', 'AVERE  (Right)', '#F59E0B', 5.2);
+    labels.averePan.sprite.position.set(5.2, 3.1, -2.2);
 
-    labels.pacioli = makeSimpleSpriteLabel(THREE, 'LUCA PACIOLI • VENEZIA 1494', '#F59E0B', 5.6);
-    labels.pacioli.sprite.position.set(0, 4.9, 6.4);
+    labels.pacioli = makeDynamicSpriteLabel(THREE, 'LUCA PACIOLI • VENEZIA 1494', 'LUCA PACIOLI • VENICE 1494', '#F59E0B', 6.8);
+    labels.pacioli.sprite.position.set(0, 6.25, 5.2);
 
-    labels.swap = makeSimpleSpriteLabel(THREE, 'PERMUTAZIONE FINANZIARIA (VF+ ↔ VF−)', '#10B981', 6.4);
-    labels.swap.sprite.position.set(0, 4.2, 7.2);
+    labels.swap = makeDynamicSpriteLabel(THREE, 'PERMUTAZIONE FINANZIARIA (VF+ ↔ VF−)', 'FINANCIAL SWAP (VF+ ↔ VF−)', '#10B981', 7.4);
+    labels.swap.sprite.position.set(0, 5.4, 5.4);
 
-    labels.pareggio = makeSimpleSpriteLabel(THREE, 'ATTIVO € 11.500  =  P.N. + UTILE € 11.500', '#FDE047', 6.4);
-    labels.pareggio.sprite.position.set(6.4, 4.35, 4.6);
+    labels.pareggio = makeDynamicSpriteLabel(THREE, 'ATTIVO € 11.500 = P.N. + UTILE € 11.500 ✓', 'ASSETS € 11.500 = EQUITY + PROFIT € 11.500 ✓', '#FDE047', 6.8);
+    labels.pareggio.sprite.position.set(5.4, 4.55, 4.75);
 
     Object.values(labels).forEach((l) => root.add(l.sprite));
 
@@ -2138,15 +2181,18 @@ export function createLesson({ THREE, scene, renderer }) {
       }
     }
     if (eqBanner) {
-      eqBanner.material.opacity = smoothWindow(timeSec, 9.2, 10.6, 118.8, 120.2);
+      eqBanner.material.opacity = Math.max(
+        smoothWindow(timeSec, 9.2, 10.6, 17.6, 18.2),
+        smoothWindow(timeSec, 35.8, 37.0, 118.8, 120.2)
+      );
     }
 
     // 4. Ch 1: Illuminated Renaissance Book
     const bookW = smoothWindow(timeSec, 0, 1.4, 16.8, 18.2);
     if (bookGroup) {
       bookGroup.visible = bookW > 0.01;
-      bookGroup.position.y = lerp(-2.6, 2.25, bookW) + Math.sin(timeSec * 1.8) * 0.08;
-      bookGroup.rotation.y = Math.sin(timeSec * 0.42) * 0.18;
+      bookGroup.position.y = lerp(-2.6, 3.85, bookW) + Math.sin(timeSec * 1.8) * 0.08;
+      bookGroup.rotation.y = Math.sin(timeSec * 0.42) * 0.16;
     }
 
     // 5. Ch 2: Giant Hero T-Account
@@ -2156,7 +2202,7 @@ export function createLesson({ THREE, scene, renderer }) {
       heroTMat.opacity = heroTW;
       const sc = lerp(0.86, 1.0, easeOutCubic(heroTW));
       heroTGroup.scale.setScalar(sc);
-      heroTGroup.position.y = 4.6 + Math.sin(timeSec * 1.3) * 0.08;
+      heroTGroup.position.y = 5.2 + Math.sin(timeSec * 1.3) * 0.08;
     }
     if (mythSprite) {
       mythSprite.material.opacity = smoothWindow(timeSec, 19.2, 20.4, 26.2, 27.4);
@@ -2174,18 +2220,18 @@ export function createLesson({ THREE, scene, renderer }) {
       ecoBoard.scale.setScalar(lerp(0.85, 1.0, dualW) * ecoPulse);
 
       finIcon.rotation.y = timeSec * 1.5;
-      finIcon.position.y = 7.8 + Math.sin(timeSec * 2.1) * 0.16;
+      finIcon.position.y = 8.05 + Math.sin(timeSec * 2.1) * 0.16;
       ecoIcon.rotation.y = -timeSec * 1.1;
-      ecoIcon.position.y = 7.8 + Math.cos(timeSec * 2.1) * 0.16;
+      ecoIcon.position.y = 8.05 + Math.cos(timeSec * 2.1) * 0.16;
 
       mirrorPlane.material.opacity = smoothWindow(timeSec, 51.2, 52.2, 57.4, 58.6) * 0.65;
     }
 
-    // 7. Ch 4–6: NovaCaffè S.r.l. Diorama
+    // 7. Ch 4–6: NovaCaffè S.r.l. Diorama (elevated showcase pedestal)
     const cafeW = smoothWindow(timeSec, 59.0, 60.8, 120, 125);
     if (cafeGroup) {
       cafeGroup.visible = cafeW > 0.01;
-      cafeGroup.position.y = lerp(-3.2, 0.08, easeOutCubic(cafeW));
+      cafeGroup.position.y = lerp(-3.0, 2.15, easeOutCubic(cafeW));
       if (cafeVaultDial) {
         cafeVaultDial.rotation.z = timeSec * (stage >= 1 ? 1.4 : 0.3);
       }
@@ -2243,10 +2289,10 @@ export function createLesson({ THREE, scene, renderer }) {
 
     // 9. Parabolic Flying Value Packets (NovaCaffè → Scale Pans!)
     const ops = [
-      { t0: 66.8, t1: 68.8, start: [-2.2, 1.4, 6.8], endL: [-5.2, 4.8, -2.6], endR: [5.2, 4.8, -2.6] },
-      { t0: 75.0, t1: 77.0, start: [2.2, 1.4, 6.8], endL: [-5.2, 4.8, -2.6], endR: [5.2, 4.8, -2.6] },
-      { t0: 83.2, t1: 85.2, start: [0.4, 1.6, 6.8], endL: [-5.2, 4.8, -2.6], endR: [5.2, 4.8, -2.6] },
-      { t0: 91.2, t1: 93.2, start: [-2.2, 1.4, 6.8], endL: [-5.2, 4.8, -2.6], endR: [5.2, 4.8, -2.6] },
+      { t0: 66.8, t1: 68.8, start: [-2.2, 3.2, 5.4], endL: [-5.2, 4.8, -2.6], endR: [5.2, 4.8, -2.6] },
+      { t0: 75.0, t1: 77.0, start: [2.2, 3.2, 5.4], endL: [-5.2, 4.8, -2.6], endR: [5.2, 4.8, -2.6] },
+      { t0: 83.2, t1: 85.2, start: [0.4, 3.4, 5.4], endL: [-5.2, 4.8, -2.6], endR: [5.2, 4.8, -2.6] },
+      { t0: 91.2, t1: 93.2, start: [-2.2, 3.2, 5.4], endL: [-5.2, 4.8, -2.6], endR: [5.2, 4.8, -2.6] },
     ];
     flowPackets.forEach((p) => { p.mat.opacity = 0; });
     ops.forEach((op) => {
@@ -2286,12 +2332,12 @@ export function createLesson({ THREE, scene, renderer }) {
       ceBarUtile.scale.y = hUtile;
       ceBarUtile.position.y = hUtile * 0.5;
 
-      // Animate Stato Patrimoniale equal-height pillars (€11.500 = 3.45m!)
+      // Animate Stato Patrimoniale equal-height pillars (€11.500 = 3.30m!)
       const spGrow = easeOutCubic(clamp01((timeSec - 107.0) / 2.2));
       const spUtileGrow = easeOutCubic(clamp01((timeSec - 108.4) / 1.5));
-      const hAttivo = Math.max(0.05, 3.45 * spGrow);
-      const hCap = Math.max(0.05, 3.0 * spGrow);
-      const hSpUtile = Math.max(0.05, 0.45 * spUtileGrow);
+      const hAttivo = Math.max(0.05, 3.3 * spGrow);
+      const hCap = Math.max(0.05, 2.87 * spGrow);
+      const hSpUtile = Math.max(0.05, 0.43 * spUtileGrow);
 
       spColAttivo.scale.y = hAttivo;
       spColAttivo.position.y = hAttivo * 0.5;
@@ -2310,7 +2356,7 @@ export function createLesson({ THREE, scene, renderer }) {
     labels.pacioli.material.opacity = smoothWindow(timeSec, 0.8, 2.0, 15.5, 17.2);
     labels.darePan.material.opacity = Math.max(
       smoothWindow(timeSec, 9.4, 10.6, 17.6, 18.4),
-      smoothWindow(timeSec, 59.8, 61.2, 118.5, 120.2)
+      smoothWindow(timeSec, 59.8, 61.2, 98.0, 99.0)
     );
     labels.averePan.material.opacity = labels.darePan.material.opacity;
     labels.swap.material.opacity = smoothWindow(timeSec, 92.2, 93.4, 97.6, 98.8);

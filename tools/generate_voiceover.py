@@ -14,9 +14,9 @@ from pathlib import Path
 import edge_tts
 
 DEFAULT_VOICES = [
+    ("it", "william", "en-AU-WilliamMultilingualNeural", "William (Baritono Multi)"),
     ("it", "giuseppe", "it-IT-GiuseppeMultilingualNeural", "Giuseppe (Calda IT)"),
     ("it", "isabella", "it-IT-IsabellaNeural", "Isabella (Donna IT)"),
-    ("it", "william", "en-AU-WilliamMultilingualNeural", "William (Baritono Multi)"),
     ("it", "brian", "en-US-BrianMultilingualNeural", "Brian (Spot Multi)"),
     ("en", "andrew", "en-US-AndrewNeural", "Andrew (EN • Neural)"),
 ]

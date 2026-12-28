@@ -1,3 +1,7 @@
+const DEFAULT_NEURAL_VOICE_BY_LANG = {
+  it: 'neural-it-william',
+};
+
 export class AudioEngine {
   constructor() {
     this._ctx = null;
@@ -40,6 +44,12 @@ export class AudioEngine {
     return this.getNeuralVoicesForLang(this.lang).length > 0;
   }
 
+  _pickDefaultNeuralTrack(tracks) {
+    if (!tracks.length) return null;
+    const preferredId = DEFAULT_NEURAL_VOICE_BY_LANG[this.lang];
+    return (preferredId && tracks.find((t) => t.id === preferredId)) || tracks[0];
+  }
+
   get activeTrack() {
     const matching = this.getNeuralVoicesForLang(this.lang);
     if (!matching.length) return null;
@@ -51,7 +61,7 @@ export class AudioEngine {
       const found = matching.find((t) => t.id === this.voiceURI);
       if (found) return found;
     }
-    return matching[0];
+    return this._pickDefaultNeuralTrack(matching);
   }
 
   getNeuralVoicesForLang(lang = this.lang) {
@@ -63,7 +73,8 @@ export class AudioEngine {
     this._lessonAudioTracks = Array.isArray(tracks) ? tracks : [];
     const matching = this.getNeuralVoicesForLang(this.lang);
     if (matching.length) {
-      const preferred = matching.find((t) => t.id === this.voiceURI) || matching[0];
+      const preferred =
+        matching.find((t) => t.id === this.voiceURI) || this._pickDefaultNeuralTrack(matching);
       this._activeTrackId = preferred.id;
     } else {
       this._activeTrackId = '';
@@ -231,7 +242,8 @@ export class AudioEngine {
   setLanguage(lang) {
     this.lang = lang === 'en' ? 'en' : 'it';
     const neural = this.getNeuralVoicesForLang(this.lang);
-    this._activeTrackId = neural.length ? neural[0].id : '';
+    const defaultTrack = this._pickDefaultNeuralTrack(neural);
+    this._activeTrackId = defaultTrack ? defaultTrack.id : '';
     this.resetCueState();
     this.stopSpeech();
     this._emitVoices();
@@ -254,7 +266,8 @@ export class AudioEngine {
       this.preloadActiveTrack();
     } else if (!this.voiceURI) {
       const neural = this.getNeuralVoicesForLang(this.lang);
-      this._activeTrackId = neural.length ? neural[0].id : '';
+      const defaultTrack = this._pickDefaultNeuralTrack(neural);
+      this._activeTrackId = defaultTrack ? defaultTrack.id : '';
     } else {
       this._activeTrackId = '';
     }
