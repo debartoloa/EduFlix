@@ -1,0 +1,226 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import http from 'node:http';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(__dirname, '..');
+
+let passed = 0;
+let failed = 0;
+
+function ok(msg) {
+  passed += 1;
+  console.log(`  [PASS] ${msg}`);
+}
+
+function fail(msg) {
+  failed += 1;
+  console.error(`  [FAIL] ${msg}`);
+}
+
+function readText(rel) {
+  return fs.readFileSync(path.join(ROOT, rel), 'utf8');
+}
+
+function assertExists(rel) {
+  if (fs.existsSync(path.join(ROOT, rel))) ok(`Exists: ${rel}`);
+  else fail(`Missing: ${rel}`);
+}
+
+function readPngSize(rel) {
+  const buf = fs.readFileSync(path.join(ROOT, rel));
+  if (buf.readUInt32BE(0) !== 0x89504e47) return null;
+  return { w: buf.readUInt32BE(16), h: buf.readUInt32BE(20) };
+}
+
+console.log('=== EduFlix CLI Validation Suite ===\n');
+
+// 1. Required files
+console.log('1) File structure');
+[
+  'index.html',
+  'manifest.json',
+  'sw.js',
+  'catalog.json',
+  'LESSON_SPEC.md',
+  'README.md',
+  'CHANGELOG.md',
+  'THIRD_PARTY_LICENSES.md',
+  '.gitignore',
+  '.well-known/assetlinks.json',
+  'css/style.css',
+  'start.bat',
+  'start.sh',
+  'assets/img/logo.png',
+  'assets/icons/icon-192.png',
+  'assets/icons/icon-512.png',
+  'assets/icons/icon-maskable-192.png',
+  'assets/icons/icon-maskable-512.png',
+  'assets/icons/apple-touch-icon.png',
+  'assets/screenshots/screenshot-wide.png',
+  'assets/screenshots/screenshot-narrow.png',
+  'lessons/struttura-atomo.js',
+].forEach(assertExists);
+
+// 2. JSON validity & schema assertions
+console.log('\n2) JSON & Manifest schema');
+try {
+  const manifest = JSON.parse(readText('manifest.json'));
+  if (manifest.start_url === './' && manifest.scope === './') ok('manifest.json uses relative GitHub-Pages-safe scope/start_url');
+  else fail(`manifest.json scope/start_url should be "./" (got ${manifest.start_url}, ${manifest.scope})`);
+
+  const icons = manifest.icons || [];
+  const hasSvg = icons.some((i) => i.type === 'image/svg+xml' || /\.svg$/i.test(i.src));
+  if (!hasSvg) ok('manifest.json icons are PNG-only (no SVG)');
+  else fail('manifest.json contains forbidden SVG icon');
+
+  const hasCombined = icons.some((i) => (i.purpose || '').includes('any') && (i.purpose || '').includes('maskable'));
+  if (!hasCombined) ok('manifest.json separates "any" and "maskable" purposes');
+  else fail('manifest.json combines "any maskable" in one entry');
+
+  const formFactors = new Set((manifest.screenshots || []).map((s) => s.form_factor));
+  if (formFactors.has('wide') && formFactors.has('narrow')) ok('manifest.json includes both wide and narrow screenshots');
+  else fail('manifest.json missing wide or narrow screenshot');
+} catch (err) {
+  fail(`manifest.json parse error: ${err.message}`);
+}
+
+let catalog = null;
+try {
+  catalog = JSON.parse(readText('catalog.json'));
+  if (Array.isArray(catalog.lessons) && catalog.lessons.length > 0) {
+    ok(`catalog.json valid (${catalog.lessons.length} lesson(s))`);
+    for (const lesson of catalog.lessons) {
+      const modRel = lesson.module.replace(/^\.\//, '');
+      assertExists(modRel);
+    }
+  } else {
+    fail('catalog.json missing non-empty lessons array');
+  }
+} catch (err) {
+  fail(`catalog.json parse error: ${err.message}`);
+}
+
+try {
+  const assetlinks = JSON.parse(readText('.well-known/assetlinks.json'));
+  if (Array.isArray(assetlinks)) ok('.well-known/assetlinks.json valid JSON array');
+  else fail('.well-known/assetlinks.json should be an array');
+} catch (err) {
+  fail(`.well-known/assetlinks.json parse error: ${err.message}`);
+}
+
+// 3. HTML checks (iOS standalone & Base64 apple-touch-icon)
+console.log('\n3) index.html PWA / iOS checks');
+const html = readText('index.html');
+if (html.includes('apple-mobile-web-app-status-bar-style" content="black"')) ok('iOS status-bar-style is "black"');
+else fail('iOS status-bar-style must be "black"');
+
+if (!html.includes('black-translucent')) ok('No black-translucent meta tag');
+else fail('Found forbidden black-translucent meta tag');
+
+if (html.includes('rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,')) {
+  ok('Inline Base64 180x180 apple-touch-icon present');
+} else {
+  fail('Missing inline Base64 180x180 apple-touch-icon');
+}
+
+// 4. Icon dimensions
+console.log('\n4) PNG dimensions');
+const expectedSizes = [
+  ['assets/icons/icon-192.png', 192, 192],
+  ['assets/icons/icon-512.png', 512, 512],
+  ['assets/icons/icon-maskable-192.png', 192, 192],
+  ['assets/icons/icon-maskable-512.png', 512, 512],
+  ['assets/icons/apple-touch-icon.png', 180, 180],
+  ['assets/screenshots/screenshot-wide.png', 1280, 720],
+  ['assets/screenshots/screenshot-narrow.png', 540, 960],
+];
+for (const [rel, ew, eh] of expectedSizes) {
+  const sz = readPngSize(rel);
+  if (sz && sz.w === ew && sz.h === eh) ok(`${rel}: ${sz.w}x${sz.h}`);
+  else fail(`${rel}: expected ${ew}x${eh}, got ${sz ? `${sz.w}x${sz.h}` : 'invalid PNG'}`);
+}
+
+// 5. JS syntax checks
+console.log('\n5) JavaScript syntax (node --check)');
+const jsFiles = [
+  'sw.js',
+  ...fs.readdirSync(path.join(ROOT, 'js')).filter((f) => f.endsWith('.js')).map((f) => `js/${f}`),
+  ...fs.readdirSync(path.join(ROOT, 'lessons')).filter((f) => f.endsWith('.js')).map((f) => `lessons/${f}`),
+];
+for (const rel of jsFiles) {
+  try {
+    execFileSync(process.execPath, ['--check', path.join(ROOT, rel)], { stdio: 'pipe' });
+    ok(`Syntax OK: ${rel}`);
+  } catch (err) {
+    fail(`Syntax ERROR in ${rel}: ${err.stderr?.toString() || err.message}`);
+  }
+}
+
+// 6. Version consistency
+console.log('\n6) Version consistency (0.1.0)');
+const versionChecks = [
+  ['js/config.js', /APP_VERSION\s*=\s*'0\.1\.0'/],
+  ['sw.js', /APP_VERSION\s*=\s*'0\.1\.0'/],
+  ['index.html', /v0\.1\.0/],
+  ['CHANGELOG.md', /\[0\.1\.0\]/],
+  ['README.md', /v0\.1\.0/],
+];
+for (const [rel, re] of versionChecks) {
+  if (re.test(readText(rel))) ok(`Version 0.1.0 found in ${rel}`);
+  else fail(`Version 0.1.0 missing or mismatched in ${rel}`);
+}
+
+// 7. Lesson module export smoke test
+console.log('\n7) Lesson module contract');
+const atomMod = await import(`file://${path.join(ROOT, 'lessons', 'struttura-atomo.js').replace(/\\/g, '/')}`);
+if (atomMod.manifest && atomMod.manifest.id === 'struttura-atomo' && typeof atomMod.createLesson === 'function') {
+  ok('lessons/struttura-atomo.js exports valid manifest + createLesson');
+  const chCount = (atomMod.manifest.chapters || []).length;
+  const subCount = (atomMod.manifest.subtitles || []).length;
+  const sfxCount = (atomMod.manifest.sfxCues || []).length;
+  const kfCount = (atomMod.manifest.cameraKeyframes || []).length;
+  if (chCount >= 3 && subCount >= 5 && sfxCount >= 4 && kfCount >= 4) {
+    ok(`Pilot lesson rich timeline: ${chCount} chapters, ${subCount} subtitles, ${sfxCount} SFX, ${kfCount} keyframes`);
+  } else {
+    fail('Pilot lesson timeline incomplete');
+  }
+} else {
+  fail('lessons/struttura-atomo.js missing manifest or createLesson');
+}
+
+// 8. Local HTTP smoke test
+console.log('\n8) Local HTTP serving check');
+const mimeMap = {
+  '.html': 'text/html',
+  '.css': 'text/css',
+  '.js': 'text/javascript',
+  '.json': 'application/json',
+  '.png': 'image/png',
+};
+
+const server = http.createServer((req, res) => {
+  const urlPath = (req.url || '/').split('?')[0];
+  const filePath = path.join(ROOT, urlPath === '/' ? 'index.html' : urlPath);
+  if (fs.existsSync(filePath) && fs.statSync(filePath).isFile()) {
+    res.writeHead(200, { 'Content-Type': mimeMap[path.extname(filePath)] || 'application/octet-stream' });
+    fs.createReadStream(filePath).pipe(res);
+  } else {
+    res.writeHead(404);
+    res.end('Not found');
+  }
+});
+
+await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+const { port } = server.address();
+for (const urlPath of ['/', '/manifest.json', '/catalog.json', '/sw.js', '/css/style.css', '/js/app.js', '/lessons/struttura-atomo.js', '/assets/icons/icon-192.png']) {
+  const res = await fetch(`http://127.0.0.1:${port}${urlPath}`);
+  if (res.status === 200) ok(`HTTP 200: ${urlPath}`);
+  else fail(`HTTP ${res.status}: ${urlPath}`);
+}
+server.close();
+
+console.log(`\n=== Summary: ${passed} passed, ${failed} failed ===`);
+if (failed > 0) process.exit(1);

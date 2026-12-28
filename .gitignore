@@ -1,0 +1,20 @@
+# OS & Editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+*.tmp
+.vscode/
+.idea/
+
+# Local secrets / env
+.env
+.env.*
+*.pem
+*.key
+
+# Temporary test outputs
+tests/output/
+
+# Temp base64 helper
+assets/icons/apple-touch-icon.b64.txt

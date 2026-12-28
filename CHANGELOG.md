@@ -1,0 +1,22 @@
+# Changelog
+
+All notable changes to **EduFlix** will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [0.1.0] - 2026-12-28
+
+### Added
+- Zero-build-step Vanilla HTML/CSS/ES6+ PWA architecture compatible with GitHub Pages and offline standalone installation.
+- Netflix-inspired dark UI palette (`#000000`, `#0E0E10`, `#1A1A1D`, `#E50914`, `#B20710`, `#FFFFFF`) with `Montserrat` 700/800 display headings and iOS Standalone safe-area handling.
+- Dynamic catalog powered by `catalog.json` with fixed header, live search, Subject & Age Group filters, animated Hero Banner, horizontal scrollable carousels, and hover zoom cards with animated micro-previews.
+- Fullscreen Three.js 3D Player (`OrbitControls`, automated `cameraKeyframes` cinematography, free orbit/zoom with **Riprendi Regia** button, keyboard shortcuts).
+- 3-row Studio HUD with Play/Pause, Restart, **SFX ON/OFF** (Web Audio API), **Voice ON/OFF** (Web Speech API), **Subtitles CC ON/OFF**, `IT / EN` toggle, voice/speed/preset selectors, live timecode/FPS telemetry, scrubber, and clickable chapter pills.
+- Local `.webm` video export pipeline (`MediaRecorder` + offscreen 2D compositing + WebGL warm-up + pre-roll/tail stabilization) with IndexedDB export history modal.
+- GitHub Releases upload integration (`localStorage` PAT, connection check, automatic release creation, XHR upload progress bar, explicit HTTP error diagnostics).
+- Screen Wake Lock support (user-configurable toggle in Settings, auto re-acquire on `visibilitychange`).
+- PWA Service Worker with Network-First strategy, controlled update banner (version comparison), PNG-only icons (including maskable & inline Base64 `apple-touch-icon`), and **Installa App** flow.
+- Pilot 3D lesson `lessons/struttura-atomo.js` (Carbon-12 atom with 6 protons, 6 neutrons, K/L shells, quantum jump, emitted photon, synced IT/EN subtitles, SFX cues, and camera keyframes).
+- Modular lesson standard documented in `LESSON_SPEC.md`.
+- Cross-platform local server launchers (`start.bat`, `start.sh`) and CLI validation suite (`tests/validate.mjs`, `tests/run_all.sh`).

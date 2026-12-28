@@ -1,0 +1,68 @@
+{
+  "schemaVersion": "1.0",
+  "platform": "EduFlix",
+  "updatedAt": "2026-12-28",
+  "subjects": [
+    {
+      "id": "fisica-chimica",
+      "label": "Fisica e Chimica",
+      "labelEn": "Physics & Chemistry"
+    },
+    {
+      "id": "astronomia",
+      "label": "Astronomia",
+      "labelEn": "Astronomy"
+    },
+    {
+      "id": "biologia",
+      "label": "Biologia",
+      "labelEn": "Biology"
+    },
+    {
+      "id": "matematica",
+      "label": "Matematica",
+      "labelEn": "Mathematics"
+    }
+  ],
+  "ageGroups": [
+    {
+      "id": "6-10",
+      "label": "6–10 anni",
+      "labelEn": "Ages 6–10"
+    },
+    {
+      "id": "11-13",
+      "label": "11–13 anni",
+      "labelEn": "Ages 11–13"
+    },
+    {
+      "id": "14-18",
+      "label": "14–18 anni",
+      "labelEn": "Ages 14–18"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "struttura-atomo",
+      "title": "La Struttura dell'Atomo",
+      "titleEn": "The Structure of the Atom",
+      "subject": "fisica-chimica",
+      "subjectLabel": "Fisica e Chimica",
+      "ageGroup": "11-13",
+      "ageLabel": "11–13 anni",
+      "durationSec": 62,
+      "durationLabel": "1:02",
+      "featured": true,
+      "level": "Base",
+      "previewTheme": "atom",
+      "accentColor": "#E50914",
+      "module": "./lessons/struttura-atomo.js",
+      "shortDescription": "Scopri come è fatto un atomo di Carbonio-12 in 3D: nucleo, protoni, neutroni, orbitali e salto quantico con emissione di un fotone.",
+      "shortDescriptionEn": "Explore a Carbon-12 atom in interactive 3D: nucleus, protons, neutrons, electron shells, and a quantum jump emitting a photon.",
+      "description": "Un viaggio guidato all'interno del Carbonio-12: osserva il nucleo compatto formato da 6 protoni e 6 neutroni, segui gli elettroni sui gusci energetici K ed L, assisti in diretta all'eccitazione elettronica con emissione di un fotone e manipola liberamente il modello 3D.",
+      "descriptionEn": "A guided journey inside Carbon-12: inspect the dense nucleus with 6 protons and 6 neutrons, track electrons along the K and L shells, watch an electron quantum jump emit a photon, and orbit the 3D model freely.",
+      "tags": ["atomo", "carbonio-12", "protoni", "elettroni", "fotoni", "quantistica"],
+      "chapterCount": 5
+    }
+  ]
+}

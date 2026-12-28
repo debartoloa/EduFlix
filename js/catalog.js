@@ -1,0 +1,611 @@
+function drawAtomGraphic(ctx, w, h, t, options = {}) {
+  const cx = options.cx ?? w * 0.5;
+  const cy = options.cy ?? h * 0.5;
+  const baseR = options.radius ?? Math.min(w, h) * 0.34;
+  const bg = options.background ?? true;
+
+  if (bg) {
+    const grad = ctx.createRadialGradient(cx, cy, baseR * 0.1, cx, cy, Math.max(w, h) * 0.72);
+    grad.addColorStop(0, 'rgba(229, 9, 20, 0.28)');
+    grad.addColorStop(0.45, 'rgba(26, 12, 18, 0.92)');
+    grad.addColorStop(1, '#070709');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, w, h);
+  } else {
+    ctx.clearRect(0, 0, w, h);
+  }
+
+  // Subtle starfield dots
+  ctx.fillStyle = 'rgba(255,255,255,0.45)';
+  for (let i = 0; i < 24; i += 1) {
+    const sx = ((i * 197 + 41) % 1000) / 1000 * w;
+    const sy = ((i * 313 + 79) % 1000) / 1000 * h;
+    const sr = (i % 3 === 0 ? 1.5 : 0.9) * (0.7 + 0.3 * Math.sin(t * 1.8 + i));
+    ctx.beginPath();
+    ctx.arc(sx, sy, sr, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Tilted electron shells
+  const shells = [
+    { rx: baseR * 1.12, ry: baseR * 0.42, rot: -0.42 + t * 0.08, speed: 1.45, count: 2, color: '#38BDF8' },
+    { rx: baseR * 1.28, ry: baseR * 0.48, rot: 0.56 - t * 0.06, speed: -1.1, count: 2, color: '#F43F5E' },
+    { rx: baseR * 1.24, ry: baseR * 0.56, rot: 1.52 + t * 0.05, speed: 0.95, count: 2, color: '#E2E8F0' },
+  ];
+
+  shells.forEach((shell, sIdx) => {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(shell.rot);
+
+    ctx.beginPath();
+    ctx.ellipse(0, 0, shell.rx, shell.ry, 0, 0, Math.PI * 2);
+    ctx.strokeStyle = sIdx === 0 ? 'rgba(56, 189, 248, 0.58)' : 'rgba(229, 9, 20, 0.55)';
+    ctx.lineWidth = options.lineWidth ?? 1.8;
+    ctx.stroke();
+
+    for (let e = 0; e < shell.count; e += 1) {
+      const ang = t * shell.speed + (e * Math.PI * 2) / shell.count + sIdx;
+      const ex = Math.cos(ang) * shell.rx;
+      const ey = Math.sin(ang) * shell.ry;
+
+      const eg = ctx.createRadialGradient(ex, ey, 0, ex, ey, baseR * 0.14);
+      eg.addColorStop(0, shell.color);
+      eg.addColorStop(1, 'rgba(56, 189, 248, 0)');
+      ctx.fillStyle = eg;
+      ctx.beginPath();
+      ctx.arc(ex, ey, baseR * 0.14, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.beginPath();
+      ctx.arc(ex, ey, Math.max(2.6, baseR * 0.045), 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  });
+
+  // Nucleus glow
+  const ng = ctx.createRadialGradient(cx, cy, 2, cx, cy, baseR * 0.42);
+  ng.addColorStop(0, 'rgba(255, 80, 90, 0.95)');
+  ng.addColorStop(0.5, 'rgba(229, 9, 20, 0.35)');
+  ng.addColorStop(1, 'rgba(229, 9, 20, 0)');
+  ctx.fillStyle = ng;
+  ctx.beginPath();
+  ctx.arc(cx, cy, baseR * 0.42, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Nucleons cluster
+  const nucleons = [
+    [-0.12, -0.06, '#E50914'],
+    [0.12, -0.04, '#94A3B8'],
+    [-0.02, 0.12, '#E50914'],
+    [-0.1, 0.08, '#94A3B8'],
+    [0.09, 0.1, '#E50914'],
+    [0.01, -0.11, '#94A3B8'],
+    [0, 0, '#FF4D58'],
+  ];
+  nucleons.forEach(([ox, oy, color], i) => {
+    const wob = Math.sin(t * 2.4 + i) * baseR * 0.012;
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.arc(cx + ox * baseR + wob, cy + oy * baseR - wob, baseR * 0.095, 0, Math.PI * 2);
+    ctx.fill();
+  });
+}
+
+export class CatalogManager {
+  constructor({ onPlayLesson, onOpenDetail }) {
+    this.onPlayLesson = onPlayLesson;
+    this.onOpenDetail = onOpenDetail;
+
+    this.catalog = null;
+    this.searchQuery = '';
+    this.selectedSubject = 'all';
+    this.selectedAge = 'all';
+
+    this._heroRafId = null;
+    this._previewRafs = new Map();
+
+    this.els = {
+      loading: document.getElementById('catalog-loading'),
+      error: document.getElementById('catalog-error'),
+      errorMsg: document.getElementById('catalog-error-msg'),
+      retryBtn: document.getElementById('catalog-retry-btn'),
+      heroSection: document.getElementById('hero-section'),
+      heroCanvas: document.getElementById('hero-canvas'),
+      heroTitle: document.getElementById('hero-title'),
+      heroMeta: document.getElementById('hero-meta'),
+      heroDesc: document.getElementById('hero-description'),
+      heroPlayBtn: document.getElementById('hero-play-btn'),
+      heroDetailBtn: document.getElementById('hero-detail-btn'),
+      filterBar: document.getElementById('filter-bar'),
+      subjectFilters: document.getElementById('subject-filters'),
+      ageFilters: document.getElementById('age-filters'),
+      rows: document.getElementById('catalog-rows'),
+      searchInput: document.getElementById('search-input'),
+      searchClear: document.getElementById('search-clear-btn'),
+    };
+
+    this._bindEvents();
+  }
+
+  _bindEvents() {
+    this.els.retryBtn?.addEventListener('click', () => this.load());
+
+    this.els.searchInput?.addEventListener('input', (e) => {
+      this.searchQuery = (e.target.value || '').trim().toLowerCase();
+      this.els.searchClear?.classList.toggle('hidden', !this.searchQuery);
+      this.renderRows();
+    });
+
+    this.els.searchClear?.addEventListener('click', () => {
+      this.searchQuery = '';
+      if (this.els.searchInput) this.els.searchInput.value = '';
+      this.els.searchClear?.classList.add('hidden');
+      this.renderRows();
+    });
+  }
+
+  async load() {
+    this.els.loading?.classList.remove('hidden');
+    this.els.error?.classList.add('hidden');
+    this.els.heroSection?.classList.add('hidden');
+    this.els.filterBar?.classList.add('hidden');
+    this.els.rows?.classList.add('hidden');
+
+    try {
+      const res = await fetch(`./catalog.json?t=${Date.now()}`, { cache: 'no-store' });
+      if (!res.ok) {
+        throw new Error(`HTTP ${res.status} — Impossibile leggere catalog.json.`);
+      }
+      const data = await res.json();
+      if (!data || !Array.isArray(data.lessons)) {
+        throw new Error('Formato catalog.json non valido: array "lessons" mancante.');
+      }
+
+      this.catalog = data;
+      this.els.loading?.classList.add('hidden');
+      this.els.heroSection?.classList.remove('hidden');
+      this.els.filterBar?.classList.remove('hidden');
+      this.els.rows?.classList.remove('hidden');
+
+      this.renderHero();
+      this.renderFilters();
+      this.renderRows();
+      return data;
+    } catch (err) {
+      this.els.loading?.classList.add('hidden');
+      this.els.error?.classList.remove('hidden');
+      if (this.els.errorMsg) {
+        this.els.errorMsg.textContent =
+          err.message || 'Errore sconosciuto durante il caricamento del catalogo.';
+      }
+      throw err;
+    }
+  }
+
+  resetFilters() {
+    this.searchQuery = '';
+    this.selectedSubject = 'all';
+    this.selectedAge = 'all';
+    if (this.els.searchInput) this.els.searchInput.value = '';
+    this.els.searchClear?.classList.add('hidden');
+    this.renderFilters();
+    this.renderRows();
+  }
+
+  getFeaturedLesson() {
+    const lessons = this.catalog?.lessons || [];
+    return lessons.find((l) => l.featured) || lessons[0] || null;
+  }
+
+  renderHero() {
+    const lesson = this.getFeaturedLesson();
+    if (!lesson) return;
+
+    if (this.els.heroTitle) this.els.heroTitle.textContent = lesson.title;
+    if (this.els.heroDesc) this.els.heroDesc.textContent = lesson.description || lesson.shortDescription;
+
+    if (this.els.heroMeta) {
+      this.els.heroMeta.innerHTML = '';
+      const badges = [
+        { text: lesson.subjectLabel, cls: 'badge red' },
+        { text: lesson.ageLabel, cls: 'badge' },
+        { text: `Durata ${lesson.durationLabel}`, cls: 'badge' },
+        { text: `${lesson.chapterCount || 5} capitoli • 3D`, cls: 'badge green' },
+      ];
+      badges.forEach((b) => {
+        const span = document.createElement('span');
+        span.className = b.cls;
+        span.textContent = b.text;
+        this.els.heroMeta.appendChild(span);
+      });
+    }
+
+    this.els.heroPlayBtn.onclick = () => this.onPlayLesson?.(lesson);
+    this.els.heroDetailBtn.onclick = () => this.onOpenDetail?.(lesson);
+
+    this._startHeroCanvas();
+  }
+
+  _startHeroCanvas() {
+    const canvas = this.els.heroCanvas;
+    if (!canvas) return;
+    if (this._heroRafId) cancelAnimationFrame(this._heroRafId);
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = Math.max(320, Math.floor(rect.width * dpr));
+      canvas.height = Math.max(200, Math.floor(rect.height * dpr));
+    };
+    resize();
+    window.addEventListener('resize', resize, { passive: true });
+
+    const start = performance.now();
+    const tick = (now) => {
+      const t = (now - start) / 1000;
+      const w = canvas.width;
+      const h = canvas.height;
+      const isNarrow = w < 900;
+      drawAtomGraphic(ctx, w, h, t, {
+        cx: isNarrow ? w * 0.52 : w * 0.72,
+        cy: isNarrow ? h * 0.36 : h * 0.5,
+        radius: isNarrow ? Math.min(w, h) * 0.28 : Math.min(w, h) * 0.38,
+        lineWidth: Math.max(1.5, w * 0.0018),
+        background: true,
+      });
+      this._heroRafId = requestAnimationFrame(tick);
+    };
+    this._heroRafId = requestAnimationFrame(tick);
+  }
+
+  renderFilters() {
+    const subjects = this.catalog?.subjects || [];
+    const ageGroups = this.catalog?.ageGroups || [];
+
+    if (this.els.subjectFilters) {
+      this.els.subjectFilters.innerHTML = '<span class="filter-label">Materia</span>';
+      const allBtn = this._makeFilterPill('Tutte', this.selectedSubject === 'all', () => {
+        this.selectedSubject = 'all';
+        this.renderFilters();
+        this.renderRows();
+      });
+      this.els.subjectFilters.appendChild(allBtn);
+
+      subjects.forEach((subj) => {
+        const pill = this._makeFilterPill(subj.label, this.selectedSubject === subj.id, () => {
+          this.selectedSubject = subj.id;
+          this.renderFilters();
+          this.renderRows();
+        });
+        this.els.subjectFilters.appendChild(pill);
+      });
+    }
+
+    if (this.els.ageFilters) {
+      this.els.ageFilters.innerHTML = '<span class="filter-label">Età</span>';
+      const allBtn = this._makeFilterPill('Tutte', this.selectedAge === 'all', () => {
+        this.selectedAge = 'all';
+        this.renderFilters();
+        this.renderRows();
+      });
+      this.els.ageFilters.appendChild(allBtn);
+
+      ageGroups.forEach((age) => {
+        const pill = this._makeFilterPill(age.label, this.selectedAge === age.id, () => {
+          this.selectedAge = age.id;
+          this.renderFilters();
+          this.renderRows();
+        });
+        this.els.ageFilters.appendChild(pill);
+      });
+    }
+  }
+
+  _makeFilterPill(label, selected, onClick) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = `filter-pill${selected ? ' selected' : ''}`;
+    btn.textContent = label;
+    btn.setAttribute('aria-pressed', String(selected));
+    btn.addEventListener('click', onClick);
+    return btn;
+  }
+
+  _getFilteredLessons() {
+    const lessons = this.catalog?.lessons || [];
+    return lessons.filter((lesson) => {
+      if (this.selectedSubject !== 'all' && lesson.subject !== this.selectedSubject) return false;
+      if (this.selectedAge !== 'all' && lesson.ageGroup !== this.selectedAge) return false;
+      if (this.searchQuery) {
+        const hay = [
+          lesson.title,
+          lesson.titleEn,
+          lesson.subjectLabel,
+          lesson.ageLabel,
+          lesson.shortDescription,
+          lesson.description,
+          ...(lesson.tags || []),
+        ]
+          .filter(Boolean)
+          .join(' ')
+          .toLowerCase();
+        if (!hay.includes(this.searchQuery)) return false;
+      }
+      return true;
+    });
+  }
+
+  _clearPreviewRafs() {
+    for (const raf of this._previewRafs.values()) {
+      cancelAnimationFrame(raf);
+    }
+    this._previewRafs.clear();
+  }
+
+  renderRows() {
+    if (!this.els.rows || !this.catalog) return;
+    this._clearPreviewRafs();
+    this.els.rows.innerHTML = '';
+
+    const isFiltered =
+      this.searchQuery.length > 0 ||
+      this.selectedSubject !== 'all' ||
+      this.selectedAge !== 'all';
+
+    const filtered = this._getFilteredLessons();
+
+    if (isFiltered) {
+      if (!filtered.length) {
+        const empty = document.createElement('div');
+        empty.className = 'empty-results';
+        empty.innerHTML = `
+          <h3>Nessuna lezione trovata</h3>
+          <p>Prova a rimuovere la ricerca o a cambiare i filtri per Materia ed Età.</p>
+          <button class="btn btn-primary" type="button" id="reset-filters-btn">Azzera filtri</button>
+        `;
+        this.els.rows.appendChild(empty);
+        empty.querySelector('#reset-filters-btn')?.addEventListener('click', () => this.resetFilters());
+        return;
+      }
+
+      const row = this._createRowSection(
+        'Risultati filtrati',
+        filtered,
+        { gridMode: true, includePlaceholders: false }
+      );
+      this.els.rows.appendChild(row);
+      return;
+    }
+
+    // Group 1: Featured / Continue learning
+    const lessons = this.catalog.lessons || [];
+    this.els.rows.appendChild(
+      this._createRowSection('Lezioni disponibili ora', lessons, { includePlaceholders: true })
+    );
+
+    // Group 2: By Subject (only populated subjects)
+    const subjects = this.catalog.subjects || [];
+    subjects.forEach((subj) => {
+      const items = lessons.filter((l) => l.subject === subj.id);
+      if (items.length) {
+        this.els.rows.appendChild(
+          this._createRowSection(`Materia: ${subj.label}`, items, { includePlaceholders: true })
+        );
+      }
+    });
+
+    // Group 3: By Age Group
+    const ageGroups = this.catalog.ageGroups || [];
+    ageGroups.forEach((age) => {
+      const items = lessons.filter((l) => l.ageGroup === age.id);
+      if (items.length) {
+        this.els.rows.appendChild(
+          this._createRowSection(`Fascia d'età: ${age.label}`, items, { includePlaceholders: false })
+        );
+      }
+    });
+  }
+
+  _createRowSection(title, items, { gridMode = false, includePlaceholders = false } = {}) {
+    const section = document.createElement('section');
+    section.className = 'catalog-row';
+
+    const header = document.createElement('div');
+    header.className = 'row-header';
+    const h2 = document.createElement('h2');
+    h2.className = 'row-title';
+    h2.textContent = title;
+    const count = document.createElement('span');
+    count.className = 'row-count';
+    count.textContent = items.length === 1 ? '1 lezione' : `${items.length} lezioni`;
+    header.append(h2, count);
+    section.appendChild(header);
+
+    const wrap = document.createElement('div');
+    wrap.className = 'carousel-wrap';
+
+    const track = document.createElement('div');
+    track.className = `carousel-track${gridMode ? ' grid-mode' : ''}`;
+
+    items.forEach((lesson) => {
+      track.appendChild(this._createLessonCard(lesson));
+    });
+
+    if (includePlaceholders && !gridMode) {
+      const placeholders = [
+        { title: 'Prossima lezione', sub: 'Aggiungi un modulo autonomo in lessons/ seguendo LESSON_SPEC.md' },
+        { title: 'Es: Il Sistema Solare', sub: 'Astronomia • 6–10 anni • 3D interattivo' },
+      ];
+      placeholders.forEach((ph) => {
+        const card = document.createElement('div');
+        card.className = 'lesson-card-placeholder';
+        card.innerHTML = `<strong>${ph.title}</strong><span>${ph.sub}</span>`;
+        track.appendChild(card);
+      });
+    }
+
+    wrap.appendChild(track);
+
+    if (!gridMode) {
+      const prevBtn = document.createElement('button');
+      prevBtn.type = 'button';
+      prevBtn.className = 'carousel-arrow prev';
+      prevBtn.setAttribute('aria-label', 'Scorri a sinistra');
+      prevBtn.innerHTML = `<svg class="icon-svg" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>`;
+      prevBtn.addEventListener('click', () => {
+        track.scrollBy({ left: -360, behavior: 'smooth' });
+      });
+
+      const nextBtn = document.createElement('button');
+      nextBtn.type = 'button';
+      nextBtn.className = 'carousel-arrow next';
+      nextBtn.setAttribute('aria-label', 'Scorri a destra');
+      nextBtn.innerHTML = `<svg class="icon-svg" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>`;
+      nextBtn.addEventListener('click', () => {
+        track.scrollBy({ left: 360, behavior: 'smooth' });
+      });
+
+      wrap.append(prevBtn, nextBtn);
+    }
+
+    section.appendChild(wrap);
+    return section;
+  }
+
+  _createLessonCard(lesson) {
+    const card = document.createElement('article');
+    card.className = 'lesson-card';
+    card.tabIndex = 0;
+
+    const media = document.createElement('div');
+    media.className = 'lesson-card-media';
+
+    const canvas = document.createElement('canvas');
+    canvas.width = 480;
+    canvas.height = 270;
+    media.appendChild(canvas);
+
+    const ctx = canvas.getContext('2d');
+    if (ctx) {
+      drawAtomGraphic(ctx, canvas.width, canvas.height, 0.8, {
+        radius: 78,
+        lineWidth: 2,
+        background: true,
+      });
+    }
+
+    const badge3d = document.createElement('span');
+    badge3d.className = 'card-3d-pill';
+    badge3d.textContent = '3D';
+    media.appendChild(badge3d);
+
+    const dur = document.createElement('span');
+    dur.className = 'card-duration-badge';
+    dur.textContent = lesson.durationLabel || `${lesson.durationSec}s`;
+    media.appendChild(dur);
+
+    const playOverlay = document.createElement('div');
+    playOverlay.className = 'card-play-overlay';
+    playOverlay.innerHTML = `
+      <div class="card-play-circle" aria-hidden="true">
+        <svg class="icon-svg filled" style="width:24px;height:24px;margin-left:2px;" viewBox="0 0 24 24">
+          <polygon points="5 3 19 12 5 21 5 3"></polygon>
+        </svg>
+      </div>
+    `;
+    media.appendChild(playOverlay);
+
+    // Animated micro-preview on hover
+    const startPreview = () => {
+      if (!ctx || this._previewRafs.has(card)) return;
+      const t0 = performance.now();
+      const animate = (now) => {
+        const t = 0.8 + (now - t0) / 1000;
+        drawAtomGraphic(ctx, canvas.width, canvas.height, t, {
+          radius: 78,
+          lineWidth: 2.2,
+          background: true,
+        });
+        this._previewRafs.set(card, requestAnimationFrame(animate));
+      };
+      this._previewRafs.set(card, requestAnimationFrame(animate));
+    };
+
+    const stopPreview = () => {
+      const raf = this._previewRafs.get(card);
+      if (raf) {
+        cancelAnimationFrame(raf);
+        this._previewRafs.delete(card);
+      }
+    };
+
+    card.addEventListener('mouseenter', startPreview);
+    card.addEventListener('mouseleave', stopPreview);
+    card.addEventListener('focusin', startPreview);
+    card.addEventListener('focusout', stopPreview);
+
+    const body = document.createElement('div');
+    body.className = 'lesson-card-body';
+
+    const title = document.createElement('h3');
+    title.className = 'lesson-card-title';
+    title.textContent = lesson.title;
+
+    const meta = document.createElement('div');
+    meta.className = 'lesson-card-meta';
+    meta.innerHTML = `
+      <span class="badge red">${lesson.subjectLabel}</span>
+      <span class="badge">${lesson.ageLabel}</span>
+    `;
+
+    const desc = document.createElement('p');
+    desc.className = 'lesson-card-desc';
+    desc.textContent = lesson.shortDescription || lesson.description;
+
+    const actions = document.createElement('div');
+    actions.className = 'lesson-card-actions';
+
+    const playBtn = document.createElement('button');
+    playBtn.type = 'button';
+    playBtn.className = 'btn btn-primary btn-sm';
+    playBtn.innerHTML = `
+      <svg class="icon-svg filled" style="width:15px;height:15px;" viewBox="0 0 24 24" aria-hidden="true">
+        <polygon points="5 3 19 12 5 21 5 3"></polygon>
+      </svg>
+      <span>Guarda</span>
+    `;
+    playBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      this.onPlayLesson?.(lesson);
+    });
+
+    const infoBtn = document.createElement('button');
+    infoBtn.type = 'button';
+    infoBtn.className = 'btn btn-secondary btn-sm';
+    infoBtn.textContent = 'Scheda';
+    infoBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      this.onOpenDetail?.(lesson);
+    });
+
+    actions.append(playBtn, infoBtn);
+    body.append(title, meta, desc, actions);
+    card.append(media, body);
+
+    card.addEventListener('click', () => this.onPlayLesson?.(lesson));
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        this.onPlayLesson?.(lesson);
+      }
+    });
+
+    return card;
+  }
+}
