@@ -5,6 +5,11 @@ All notable changes to **EduFlix** will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.8.4] - 2026-12-28
+
+### Fixed
+- **Definitive card hover & hero preview fix:** Removed the legacy hardcoded 2D canvas overlay (`card-preview-canvas` / `drawThemePreview` fallback to `'atom'`) from lesson cards in `js/catalog.js` and `css/style.css`. Lesson cards now always display their real thumbnail with a smooth Netflix-style zoom on hover/focus (`scale(1.07)`), and the Hero banner renders the featured lesson's real thumbnail with a slow cinematic Ken Burns zoom so future lessons can never display the wrong subject. Updated `viaggio-nel-cosmo` `previewTheme` to `"cosmos"` in `catalog.json`.
+
 ## [0.8.3] - 2026-12-28
 
 ### Changed

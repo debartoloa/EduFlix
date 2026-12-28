@@ -1,4 +1,4 @@
-﻿const APP_VERSION = '0.8.3';
+﻿const APP_VERSION = '0.8.4';
 const APP_CACHE_NAME = `eduflix-app-v${APP_VERSION}`;
 const CONTENT_CACHE_NAME = 'eduflix-content-v1';
 

@@ -1,4 +1,4 @@
-﻿import { getLessonRevision } from './config.js?v=0.8.3';
+﻿import { getLessonRevision } from './config.js?v=0.8.4';
 
 function drawAtomGraphic(ctx, w, h, t, options = {}) {
   const cx = options.cx ?? w * 0.5;
@@ -687,20 +687,53 @@ export class CatalogManager {
     window.addEventListener('resize', resize, { passive: true });
 
     const start = performance.now();
+    const featured = this.getFeaturedLesson();
+    const rev = featured ? getLessonRevision(featured, this.catalog) : '1';
+    const thumbSrc = featured
+      ? featured.thumbnail
+        ? `${featured.thumbnail}?rev=${rev}`
+        : `./assets/thumbnails/${featured.id}.png?rev=${rev}`
+      : '';
+    let heroImg = null;
+    if (thumbSrc) {
+      const img = new Image();
+      img.onload = () => {
+        heroImg = img;
+      };
+      img.src = thumbSrc;
+    }
+
     const tick = (now) => {
       const t = (now - start) / 1000;
       const w = canvas.width;
       const h = canvas.height;
-      const isNarrow = w < 900;
-      const featured = this.getFeaturedLesson();
-      const theme = featured?.previewTheme || 'atom';
-      drawThemePreview(ctx, w, h, t, theme, {
-        cx: isNarrow ? w * 0.52 : w * 0.72,
-        cy: isNarrow ? h * 0.36 : h * 0.5,
-        radius: isNarrow ? Math.min(w, h) * 0.28 : Math.min(w, h) * 0.38,
-        lineWidth: Math.max(1.5, w * 0.0018),
-        background: true,
-      });
+      if (heroImg && heroImg.naturalWidth > 0) {
+        // Cinematic slow Ken Burns zoom on the featured lesson's actual thumbnail
+        const zoom = 1.04 + Math.sin(t * 0.18) * 0.035;
+        const imgAspect = heroImg.naturalWidth / heroImg.naturalHeight;
+        const canAspect = w / h;
+        let dw = w * zoom;
+        let dh = h * zoom;
+        if (imgAspect > canAspect) {
+          dw = dh * imgAspect;
+        } else {
+          dh = dw / imgAspect;
+        }
+        const dx = (w - dw) * 0.5 + Math.sin(t * 0.12) * w * 0.015;
+        const dy = (h - dh) * 0.5;
+        ctx.clearRect(0, 0, w, h);
+        ctx.drawImage(heroImg, dx, dy, dw, dh);
+      } else {
+        const isNarrow = w < 900;
+        const theme = featured?.previewTheme || 'atom';
+        drawThemePreview(ctx, w, h, t, theme, {
+          cx: isNarrow ? w * 0.52 : w * 0.72,
+          cy: isNarrow ? h * 0.36 : h * 0.5,
+          radius: isNarrow ? Math.min(w, h) * 0.28 : Math.min(w, h) * 0.38,
+          lineWidth: Math.max(1.5, w * 0.0018),
+          background: true,
+        });
+      }
       this._heroRafId = requestAnimationFrame(tick);
     };
     this._heroRafId = requestAnimationFrame(tick);
@@ -928,7 +961,6 @@ export class CatalogManager {
     const media = document.createElement('div');
     media.className = 'lesson-card-media';
 
-    const theme = lesson.previewTheme || 'atom';
     const rev = getLessonRevision(lesson, this.catalog);
     const thumbImg = document.createElement('img');
     thumbImg.className = 'card-thumb';
@@ -940,21 +972,6 @@ export class CatalogManager {
     thumbImg.width = 640;
     thumbImg.height = 360;
     media.appendChild(thumbImg);
-
-    const canvas = document.createElement('canvas');
-    canvas.className = 'card-preview-canvas';
-    canvas.width = 480;
-    canvas.height = 270;
-    media.appendChild(canvas);
-
-    const ctx = canvas.getContext('2d');
-    if (ctx) {
-      drawThemePreview(ctx, canvas.width, canvas.height, 0.8, theme, {
-        radius: 78,
-        lineWidth: 2,
-        background: true,
-      });
-    }
 
     const badge3d = document.createElement('span');
     badge3d.className = 'card-3d-pill';
@@ -988,35 +1005,6 @@ export class CatalogManager {
       </div>
     `;
     media.appendChild(playOverlay);
-
-    // Animated micro-preview on hover
-    const startPreview = () => {
-      if (!ctx || this._previewRafs.has(card)) return;
-      const t0 = performance.now();
-      const animate = (now) => {
-        const t = 0.8 + (now - t0) / 1000;
-        drawThemePreview(ctx, canvas.width, canvas.height, t, theme, {
-          radius: 78,
-          lineWidth: 2.2,
-          background: true,
-        });
-        this._previewRafs.set(card, requestAnimationFrame(animate));
-      };
-      this._previewRafs.set(card, requestAnimationFrame(animate));
-    };
-
-    const stopPreview = () => {
-      const raf = this._previewRafs.get(card);
-      if (raf) {
-        cancelAnimationFrame(raf);
-        this._previewRafs.delete(card);
-      }
-    };
-
-    card.addEventListener('mouseenter', startPreview);
-    card.addEventListener('mouseleave', stopPreview);
-    card.addEventListener('focusin', startPreview);
-    card.addEventListener('focusout', stopPreview);
 
     const body = document.createElement('div');
     body.className = 'lesson-card-body';

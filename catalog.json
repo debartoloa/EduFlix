@@ -71,7 +71,7 @@
       "updatedAt": "2026-12-28",
       "featured": false,
       "level": "Medie",
-      "previewTheme": "atom",
+      "previewTheme": "cosmos",
       "thumbnail": "./assets/thumbnails/viaggio-nel-cosmo.png",
       "accentColor": "#E50914",
       "module": "./lessons/viaggio-nel-cosmo.js",

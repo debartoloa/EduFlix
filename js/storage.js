@@ -1,4 +1,4 @@
-﻿import { DEFAULT_GITHUB_CONFIG, DEFAULT_PREFS, STORAGE_KEYS } from './config.js?v=0.8.3';
+﻿import { DEFAULT_GITHUB_CONFIG, DEFAULT_PREFS, STORAGE_KEYS } from './config.js?v=0.8.4';
 
 const DB_NAME = 'eduflix-db';
 const DB_VERSION = 1;

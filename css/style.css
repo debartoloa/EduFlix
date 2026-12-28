@@ -845,21 +845,14 @@ a:hover {
   height: 100%;
   object-fit: cover;
   display: block;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+  will-change: transform;
 }
 
-.lesson-card-media .card-preview-canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
-  opacity: 0;
-  transition: opacity var(--transition-fast);
-}
-
-.lesson-card:hover .lesson-card-media .card-preview-canvas,
-.lesson-card:focus-within .lesson-card-media .card-preview-canvas {
-  opacity: 1;
+.lesson-card:hover .lesson-card-media .card-thumb,
+.lesson-card:focus-within .lesson-card-media .card-thumb {
+  transform: scale(1.07);
+  filter: brightness(1.08);
 }
 
 .card-duration-badge {

@@ -2,7 +2,7 @@
 
 **EduFlix** is a zero-build-step Progressive Web App (Vanilla HTML, CSS, ES6+ JavaScript, Three.js) designed as a modern streaming catalog and fullscreen 3D educational lesson player. It is fully compatible with GitHub Pages and offline standalone installation.
 
-> **Version:** `v0.8.3` (pre-release)
+> **Version:** `v0.8.4` (pre-release)
 
 ---
 

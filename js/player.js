@@ -1,9 +1,9 @@
 ﻿import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { APP_VERSION, EXPORT_PRESETS, getLessonRevision } from './config.js?v=0.8.3';
-import { PLAYER_STATES, PLAYER_TRANSITIONS, StateMachine } from './fsm.js?v=0.8.3';
-import { AudioEngine } from './audio-engine.js?v=0.8.3';
-import { VideoExporter } from './exporter.js?v=0.8.3';
+import { APP_VERSION, EXPORT_PRESETS, getLessonRevision } from './config.js?v=0.8.4';
+import { PLAYER_STATES, PLAYER_TRANSITIONS, StateMachine } from './fsm.js?v=0.8.4';
+import { AudioEngine } from './audio-engine.js?v=0.8.4';
+import { VideoExporter } from './exporter.js?v=0.8.4';
 
 function easeInOutCubic(t) {
   return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
