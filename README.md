@@ -2,7 +2,7 @@
 
 **EduFlix** is a zero-build-step Progressive Web App (Vanilla HTML, CSS, ES6+ JavaScript, Three.js) designed as a modern streaming catalog and fullscreen 3D educational lesson player. It is fully compatible with GitHub Pages and offline standalone installation.
 
-> **Version:** `v0.1.0` (pre-release)
+> **Version:** `v0.2.0` (pre-release)
 
 ---
 
@@ -12,7 +12,7 @@
 - **Dynamic Catalog (`catalog.json`):** Fixed header with logo, search bar, quick filters for Subject and Age Group, featured Hero Banner with animated backdrop, horizontal scrollable rows, and Netflix-style hover cards with live micro-previews.
 - **Fullscreen 3D Player (Three.js + OrbitControls):** Opens immediately with smooth automated cinematography (`cameraKeyframes`), pause/play, free mouse/touch orbit & zoom, and a one-click **"Riprendi Regia"** button.
 - **3-Row Studio HUD:**
-  - Row 1: Play/Pause, Restart, **SFX ON/OFF** (Web Audio API, default ON), **Voice ON/OFF** (Web Speech API, default ON), **Subtitles CC ON/OFF** (default ON), `IT / EN` language switch, voice selector, speed (`0.8×–1.5×`), export quality preset, and **Esporta Video**.
+  - Row 1: Play/Pause, Restart, **SFX ON/OFF** (Web Audio API, default ON), **Voice ON/OFF** (modern neural MP3 voiceovers `Isabella` / `Diego` IT & `Andrew` EN with smart TTS fallback, default ON), **Subtitles CC ON/OFF** (default ON), `IT / EN` language switch, voice selector, speed (`0.8×–1.5×`), export quality preset, and **Esporta Video**.
   - Row 2: Active chapter badge, live timecode, frame/FPS telemetry, version badge, and horizontal scrubber.
   - Row 3: Clickable chapter pills.
 - **Local Video Export & History (IndexedDB):** Records the full automated lesson into a downloadable `.webm` video (with WebGL warm-up, pre-roll/tail stabilization, burned-in optional subtitles, and captured Web Audio SFX) and stores export history in IndexedDB.

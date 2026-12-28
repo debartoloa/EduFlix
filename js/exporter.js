@@ -136,6 +136,8 @@ export class VideoExporter {
     webglCanvas,
     includeSubtitles,
     includeSfx,
+    includeVoice,
+    subtitles,
     onProgress,
   }) {
     this._cancelled = false;
@@ -197,7 +199,7 @@ export class VideoExporter {
     const videoStream = exportCanvas.captureStream(preset.fps);
     const tracks = [...videoStream.getVideoTracks()];
 
-    if (includeSfx && audioEngine) {
+    if ((includeSfx || includeVoice) && audioEngine) {
       const audioStream = audioEngine.getAudioStream();
       if (audioStream) {
         tracks.push(...audioStream.getAudioTracks());
@@ -241,6 +243,9 @@ export class VideoExporter {
     }
 
     if (audioEngine) audioEngine.resetCueState();
+    if (includeVoice && audioEngine && typeof audioEngine.scheduleExportVoice === 'function') {
+      audioEngine.scheduleExportVoice(subtitles || [], 0.05);
+    }
     let prevSec = 0;
     const timelineStart = performance.now();
 
@@ -273,6 +278,9 @@ export class VideoExporter {
 
     if (recorder.state === 'recording') {
       recorder.stop();
+    }
+    if (audioEngine && typeof audioEngine.stopExportScheduledVoice === 'function') {
+      audioEngine.stopExportScheduledVoice();
     }
     await stoppedPromise;
 

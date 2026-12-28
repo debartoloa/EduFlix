@@ -1,4 +1,4 @@
-export const APP_VERSION = '0.1.0';
+export const APP_VERSION = '0.2.0';
 export const APP_NAME = 'EduFlix';
 export const CACHE_NAME = `eduflix-v${APP_VERSION}`;
 

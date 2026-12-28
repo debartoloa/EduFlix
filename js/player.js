@@ -254,7 +254,7 @@ export class LessonPlayer {
       const opt = document.createElement('option');
       opt.value = v.voiceURI;
       const shortName = v.name.replace(/Microsoft |Google /g, '');
-      opt.textContent = `${shortName} (${v.lang})`;
+      opt.textContent = v.isNeural ? `★ ${shortName}` : `${shortName} (${v.lang})`;
       select.appendChild(opt);
     });
 
@@ -326,6 +326,12 @@ export class LessonPlayer {
       }
 
       this.lessonManifest = mod.manifest;
+      this.audio.setLessonAudioTracks(this.lessonManifest.audioTracks || []);
+      if (this.audio.hasNeuralVoices) {
+        if (this.els.loadingMsg) this.els.loadingMsg.textContent = 'Pre-caricamento voce neurale...';
+        await this.audio.preloadActiveTrack();
+      }
+      this._populateVoices();
       this.durationSec = Number(this.lessonManifest.durationSec) || Number(lessonMeta.durationSec) || 60;
       if (this.els.scrubber) {
         this.els.scrubber.max = String(this.durationSec);
@@ -651,6 +657,9 @@ export class LessonPlayer {
   toggleLanguage() {
     const next = this.audio.lang === 'it' ? 'en' : 'it';
     this.audio.setLanguage(next);
+    if (this.audio.hasNeuralVoices) {
+      this.audio.preloadActiveTrack();
+    }
     this.onSavePrefs?.({ lang: next });
     this._populateVoices();
     this._renderChapters();
@@ -689,9 +698,14 @@ export class LessonPlayer {
       getAudioStream: () => this.audio.getAudioStream(),
       resetCueState: () => this.audio.resetCueState(),
       syncExportCues: (prev, curr) => this.audio.syncSfxCues(prev, curr, this.lessonManifest?.sfxCues),
+      scheduleExportVoice: (subs, preroll) => this.audio.scheduleExportVoice(subs, preroll),
+      stopExportScheduledVoice: () => this.audio.stopExportScheduledVoice(),
     };
 
     try {
+      if (this.audio.voiceEnabled && this.audio.hasNeuralVoices) {
+        await this.audio.preloadActiveTrack();
+      }
       const result = await this.exporter.exportLesson({
         lessonId: this.lessonMeta.id,
         durationSec: this.durationSec,
@@ -699,6 +713,8 @@ export class LessonPlayer {
         audioEngine: sfxAdapter,
         includeSubtitles: this.subtitlesEnabled,
         includeSfx: this.audio.sfxEnabled,
+        includeVoice: this.audio.voiceEnabled && this.audio.hasNeuralVoices,
+        subtitles: this.lessonManifest?.subtitles || [],
         webglCanvas: this.renderer.domElement,
         getSubtitleText: (t) => this._getSubtitleText(t),
         renderFrame: (t) => {

@@ -2,6 +2,7 @@ export class AudioEngine {
   constructor() {
     this._ctx = null;
     this._masterGain = null;
+    this._voiceGain = null;
     this._streamDest = null;
 
     this.sfxEnabled = true;
@@ -15,6 +16,16 @@ export class AudioEngine {
     this._voices = [];
     this._voiceListeners = new Set();
 
+    // Neural audio tracks support
+    this._lessonAudioTracks = [];
+    this._audioBufferCache = new Map(); // url -> AudioBuffer
+    this._htmlAudioCache = new Map(); // url -> HTMLAudioElement
+    this._activeBufferSource = null;
+    this._activeHtmlAudio = null;
+    this._activeTrackId = '';
+    this._loadingTrackPromise = null;
+    this._exportScheduledNodes = [];
+
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
       this._refreshVoices();
       window.speechSynthesis.addEventListener('voiceschanged', () => this._refreshVoices());
@@ -23,6 +34,93 @@ export class AudioEngine {
 
   get speechSupported() {
     return typeof window !== 'undefined' && 'speechSynthesis' in window;
+  }
+
+  get hasNeuralVoices() {
+    return this.getNeuralVoicesForLang(this.lang).length > 0;
+  }
+
+  get activeTrack() {
+    const matching = this.getNeuralVoicesForLang(this.lang);
+    if (!matching.length) return null;
+    if (this._activeTrackId) {
+      const found = matching.find((t) => t.id === this._activeTrackId);
+      if (found) return found;
+    }
+    if (this.voiceURI) {
+      const found = matching.find((t) => t.id === this.voiceURI);
+      if (found) return found;
+    }
+    return matching[0];
+  }
+
+  getNeuralVoicesForLang(lang = this.lang) {
+    return this._lessonAudioTracks.filter((t) => t.lang === lang);
+  }
+
+  setLessonAudioTracks(tracks = []) {
+    this.stopSpeech();
+    this._lessonAudioTracks = Array.isArray(tracks) ? tracks : [];
+    const matching = this.getNeuralVoicesForLang(this.lang);
+    if (matching.length) {
+      const preferred = matching.find((t) => t.id === this.voiceURI) || matching[0];
+      this._activeTrackId = preferred.id;
+    } else {
+      this._activeTrackId = '';
+    }
+    this._emitVoices();
+  }
+
+  async preloadActiveTrack() {
+    const track = this.activeTrack;
+    if (!track || !Array.isArray(track.files) || !track.files.length) return false;
+    const ctx = this.ensureContext();
+    if (!ctx) return false;
+
+    const loads = track.files.map(async (relUrl) => {
+      const url = new URL(relUrl, document.baseURI).href;
+      if (this._audioBufferCache.has(url)) return;
+      try {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const arrayBuf = await res.arrayBuffer();
+        const decoded = await ctx.decodeAudioData(arrayBuf.slice(0));
+        this._audioBufferCache.set(url, decoded);
+      } catch (err) {
+        console.warn('[Audio] Pre-decodifica clip neurale fallita:', relUrl, err);
+      }
+    });
+
+    this._loadingTrackPromise = Promise.all(loads);
+    await this._loadingTrackPromise;
+    return true;
+  }
+
+  _scoreBrowserVoice(voice, targetLang) {
+    const name = (voice.name || '').toLowerCase();
+    const lang = (voice.lang || '').toLowerCase();
+    const exactLang = targetLang === 'en' ? 'en-us' : 'it-it';
+    let score = 0;
+
+    if (lang.startsWith(targetLang)) score += 100;
+    if (lang === exactLang) score += 25;
+
+    // Heavily favor modern neural/natural voices
+    if (name.includes('natural') || name.includes('online')) score += 90;
+    if (name.includes('neural') || name.includes('wavenet') || name.includes('studio')) score += 85;
+    if (name.includes('google italiano') || name.includes('google us english')) score += 70;
+    if (name.includes('premium') || name.includes('enhanced')) score += 65;
+    if (name.includes('isabella') || name.includes('diego') || name.includes('andrew') || name.includes('ava')) score += 45;
+    if (name.includes('federica') || name.includes('luca') || name.includes('paola')) score += 35;
+
+    // Deprioritize legacy 90s-sounding desktop SAPI voices
+    if (name.includes('espeak') || name.includes('festival')) score -= 60;
+    if (name.includes('cosimo') || name.includes('elsa desktop')) score -= 20;
+    if (voice.localService && !name.includes('enhanced') && !name.includes('premium') && !name.includes('natural')) {
+      score -= 10;
+    }
+
+    return score;
   }
 
   _refreshVoices() {
@@ -35,6 +133,10 @@ export class AudioEngine {
     } catch {
       this._voices = [];
     }
+    this._emitVoices();
+  }
+
+  _emitVoices() {
     for (const cb of this._voiceListeners) {
       try {
         cb(this.getVoicesForLang(this.lang));
@@ -50,16 +152,18 @@ export class AudioEngine {
   }
 
   getVoicesForLang(lang = this.lang) {
-    const prefix = lang === 'en' ? 'en' : 'it';
-    const matching = this._voices.filter((v) => v.lang && v.lang.toLowerCase().startsWith(prefix));
-    const others = this._voices.filter((v) => !matching.includes(v));
-    // Prefer local / natural Italian/English voices first
-    matching.sort((a, b) => {
-      const aExact = a.lang.toLowerCase() === (lang === 'en' ? 'en-us' : 'it-it') ? 1 : 0;
-      const bExact = b.lang.toLowerCase() === (lang === 'en' ? 'en-us' : 'it-it') ? 1 : 0;
-      return bExact - aExact || a.name.localeCompare(b.name);
-    });
-    return [...matching, ...others];
+    const neural = this.getNeuralVoicesForLang(lang).map((t) => ({
+      voiceURI: t.id,
+      name: t.label,
+      lang: lang === 'en' ? 'en-US' : 'it-IT',
+      isNeural: true,
+    }));
+
+    const browserVoices = [...this._voices].sort(
+      (a, b) => this._scoreBrowserVoice(b, lang) - this._scoreBrowserVoice(a, lang) || a.name.localeCompare(b.name)
+    );
+
+    return [...neural, ...browserVoices];
   }
 
   ensureContext() {
@@ -77,13 +181,19 @@ export class AudioEngine {
     }
 
     this._ctx = new AudioCtx();
+
     this._masterGain = this._ctx.createGain();
     this._masterGain.gain.value = this.sfxEnabled ? 0.55 : 0;
     this._masterGain.connect(this._ctx.destination);
 
+    this._voiceGain = this._ctx.createGain();
+    this._voiceGain.gain.value = this.voiceEnabled ? 0.96 : 0;
+    this._voiceGain.connect(this._ctx.destination);
+
     if (typeof this._ctx.createMediaStreamDestination === 'function') {
       this._streamDest = this._ctx.createMediaStreamDestination();
       this._masterGain.connect(this._streamDest);
+      this._voiceGain.connect(this._streamDest);
     }
 
     if (this._ctx.state === 'suspended') {
@@ -108,6 +218,11 @@ export class AudioEngine {
 
   setVoiceEnabled(enabled) {
     this.voiceEnabled = Boolean(enabled);
+    if (this._voiceGain && this._ctx) {
+      const now = this._ctx.currentTime;
+      this._voiceGain.gain.cancelScheduledValues(now);
+      this._voiceGain.gain.setTargetAtTime(this.voiceEnabled ? 0.96 : 0, now, 0.02);
+    }
     if (!this.voiceEnabled) {
       this.stopSpeech();
     }
@@ -115,17 +230,36 @@ export class AudioEngine {
 
   setLanguage(lang) {
     this.lang = lang === 'en' ? 'en' : 'it';
+    const neural = this.getNeuralVoicesForLang(this.lang);
+    this._activeTrackId = neural.length ? neural[0].id : '';
     this.resetCueState();
     this.stopSpeech();
+    this._emitVoices();
   }
 
   setSpeed(speed) {
     const val = Number(speed);
     this.speed = Number.isFinite(val) ? Math.min(2, Math.max(0.5, val)) : 1.0;
+    if (this._activeHtmlAudio) {
+      this._activeHtmlAudio.playbackRate = this.speed;
+      this._activeHtmlAudio.preservesPitch = true;
+    }
   }
 
   setVoiceURI(uri) {
     this.voiceURI = uri || '';
+    const foundNeural = this._lessonAudioTracks.find((t) => t.id === this.voiceURI);
+    if (foundNeural) {
+      this._activeTrackId = foundNeural.id;
+      this.preloadActiveTrack();
+    } else if (!this.voiceURI) {
+      const neural = this.getNeuralVoicesForLang(this.lang);
+      this._activeTrackId = neural.length ? neural[0].id : '';
+    } else {
+      this._activeTrackId = '';
+    }
+    this.stopSpeech();
+    this.resetCueState();
   }
 
   resetCueState() {
@@ -133,35 +267,185 @@ export class AudioEngine {
     this._firedCueKeys.clear();
   }
 
+  stopExportScheduledVoice() {
+    for (const node of this._exportScheduledNodes) {
+      try {
+        node.stop();
+      } catch {
+        // ignore
+      }
+    }
+    this._exportScheduledNodes = [];
+  }
+
+  scheduleExportVoice(subtitles, prerollSec = 0.18) {
+    this.stopExportScheduledVoice();
+    if (!this.voiceEnabled) return false;
+    const track = this.activeTrack;
+    if (!track || !Array.isArray(track.files)) return false;
+    const ctx = this.ensureContext();
+    if (!ctx || !this._voiceGain) return false;
+
+    const baseTime = ctx.currentTime + prerollSec;
+    subtitles.forEach((cue, idx) => {
+      const relUrl = track.files[idx];
+      if (!relUrl) return;
+      const url = new URL(relUrl, document.baseURI).href;
+      const buf = this._audioBufferCache.get(url);
+      if (!buf) return;
+
+      const src = ctx.createBufferSource();
+      src.buffer = buf;
+
+      const gain = ctx.createGain();
+      const startAt = baseTime + cue.startSec;
+      const endAt = startAt + buf.duration;
+
+      // Micro fade-in (14ms) and fade-out (20ms) to avoid zero-crossing clicks
+      gain.gain.setValueAtTime(0.0001, startAt);
+      gain.gain.linearRampToValueAtTime(1.0, startAt + 0.014);
+      gain.gain.setValueAtTime(1.0, Math.max(startAt + 0.02, endAt - 0.02));
+      gain.gain.linearRampToValueAtTime(0.0001, endAt);
+
+      src.connect(gain);
+      gain.connect(this._voiceGain);
+      src.start(startAt);
+      this._exportScheduledNodes.push(src);
+    });
+    return this._exportScheduledNodes.length > 0;
+  }
+
   stopSpeech() {
-    if (!this.speechSupported) return;
-    try {
-      window.speechSynthesis.cancel();
-    } catch {
-      // ignore
+    if (this._activeBufferSource) {
+      try {
+        this._activeBufferSource.stop();
+      } catch {
+        // ignore
+      }
+      this._activeBufferSource = null;
+    }
+    if (this._activeHtmlAudio) {
+      try {
+        this._activeHtmlAudio.pause();
+        this._activeHtmlAudio.currentTime = 0;
+      } catch {
+        // ignore
+      }
+      this._activeHtmlAudio = null;
+    }
+    if (this.speechSupported) {
+      try {
+        window.speechSynthesis.cancel();
+      } catch {
+        // ignore
+      }
     }
   }
 
   pauseSpeech() {
-    if (!this.speechSupported) return;
-    try {
-      if (window.speechSynthesis.speaking) {
-        window.speechSynthesis.pause();
+    if (this._activeHtmlAudio && !this._activeHtmlAudio.paused) {
+      this._activeHtmlAudio.pause();
+    }
+    if (this._activeBufferSource) {
+      this.stopSpeech();
+    }
+    if (this.speechSupported) {
+      try {
+        if (window.speechSynthesis.speaking) {
+          window.speechSynthesis.pause();
+        }
+      } catch {
+        // ignore
       }
-    } catch {
-      // ignore
     }
   }
 
   resumeSpeech() {
-    if (!this.speechSupported || !this.voiceEnabled) return;
-    try {
-      if (window.speechSynthesis.paused) {
-        window.speechSynthesis.resume();
-      }
-    } catch {
-      // ignore
+    if (!this.voiceEnabled) return;
+    if (this._activeHtmlAudio && this._activeHtmlAudio.paused) {
+      this._activeHtmlAudio.play().catch(() => {});
+      return;
     }
+    if (this.speechSupported) {
+      try {
+        if (window.speechSynthesis.paused) {
+          window.speechSynthesis.resume();
+        }
+      } catch {
+        // ignore
+      }
+    }
+  }
+
+  async _playNeuralCue(idx, fallbackText) {
+    const track = this.activeTrack;
+    if (!track || !track.files || !track.files[idx]) {
+      this.speakText(fallbackText);
+      return;
+    }
+    const url = new URL(track.files[idx], document.baseURI).href;
+
+    // For speed != 1.0x use HTMLAudioElement with preservesPitch
+    if (Math.abs(this.speed - 1.0) > 0.01) {
+      this.stopSpeech();
+      let audio = this._htmlAudioCache.get(url);
+      if (!audio) {
+        audio = new Audio(url);
+        audio.preload = 'auto';
+        this._htmlAudioCache.set(url, audio);
+      }
+      audio.currentTime = 0;
+      audio.playbackRate = this.speed;
+      audio.preservesPitch = true;
+      this._activeHtmlAudio = audio;
+      audio.play().catch((err) => {
+        console.warn('[Audio] Riproduzione MP3 neurale bloccata, fallback TTS:', err);
+        this.speakText(fallbackText);
+      });
+      return;
+    }
+
+    // At 1.0x use Web Audio AudioBuffer with micro fade-in/out
+    const ctx = this.ensureContext();
+    if (!ctx || !this._voiceGain) {
+      this.speakText(fallbackText);
+      return;
+    }
+
+    this.stopSpeech();
+    let buf = this._audioBufferCache.get(url);
+    if (!buf) {
+      try {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const arrayBuf = await res.arrayBuffer();
+        buf = await ctx.decodeAudioData(arrayBuf.slice(0));
+        this._audioBufferCache.set(url, buf);
+      } catch (err) {
+        console.warn('[Audio] Caricamento clip neurale fallito, fallback TTS:', err);
+        this.speakText(fallbackText);
+        return;
+      }
+    }
+
+    const src = ctx.createBufferSource();
+    src.buffer = buf;
+    const gain = ctx.createGain();
+    const now = ctx.currentTime;
+    const endAt = now + buf.duration;
+
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.linearRampToValueAtTime(1.0, now + 0.014);
+    gain.gain.setValueAtTime(1.0, Math.max(now + 0.02, endAt - 0.02));
+    gain.gain.linearRampToValueAtTime(0.0001, endAt);
+
+    src.connect(gain);
+    gain.connect(this._voiceGain);
+    src.onended = () => {
+      if (this._activeBufferSource === src) this._activeBufferSource = null;
+    };
+    this._activeBufferSource = src;
+    src.start(now);
   }
 
   speakText(text) {
@@ -173,11 +457,13 @@ export class AudioEngine {
       utterance.rate = this.speed;
       utterance.pitch = 1.0;
 
-      const available = this.getVoicesForLang(this.lang);
+      const browserVoices = [...this._voices].sort(
+        (a, b) => this._scoreBrowserVoice(b, this.lang) - this._scoreBrowserVoice(a, this.lang)
+      );
       const selected =
         (this.voiceURI && this._voices.find((v) => v.voiceURI === this.voiceURI)) ||
-        available.find((v) => v.lang && v.lang.toLowerCase().startsWith(this.lang)) ||
-        available[0];
+        browserVoices.find((v) => v.lang && v.lang.toLowerCase().startsWith(this.lang)) ||
+        browserVoices[0];
 
       if (selected) {
         utterance.voice = selected;
@@ -198,7 +484,11 @@ export class AudioEngine {
       this._lastSubtitleIndex = idx;
       if (isPlaying && this.voiceEnabled) {
         const text = this.lang === 'en' ? subtitles[idx].en || subtitles[idx].it : subtitles[idx].it;
-        this.speakText(text);
+        if (this.activeTrack) {
+          this._playNeuralCue(idx, text);
+        } else {
+          this.speakText(text);
+        }
       }
     } else if (idx === -1) {
       this._lastSubtitleIndex = -1;
@@ -271,7 +561,6 @@ export class AudioEngine {
     osc.frequency.setValueAtTime(Math.max(20, freqStart), startTime);
     osc.frequency.exponentialRampToValueAtTime(Math.max(20, freqEnd), startTime + duration);
 
-    // Anti-click 15ms fade-in & smooth exponential decay
     gain.gain.setValueAtTime(0.0001, startTime);
     gain.gain.linearRampToValueAtTime(peakGain, startTime + 0.015);
     gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
@@ -314,10 +603,12 @@ export class AudioEngine {
 
   dispose() {
     this.stopSpeech();
+    this.stopExportScheduledVoice();
     if (this._ctx) {
       this._ctx.close().catch(() => {});
       this._ctx = null;
       this._masterGain = null;
+      this._voiceGain = null;
       this._streamDest = null;
     }
   }

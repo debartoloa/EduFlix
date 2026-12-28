@@ -79,8 +79,18 @@ export const manifest = {
     { atSec: 0, position: [0, 5, 16], target: [0, 0, 0] },
     { atSec: 12, position: [6, 3, 10], target: [0, 0, 0] },
   ],
+  audioTracks: [
+    {
+      id: 'neural-it-isabella',
+      lang: 'it',
+      label: 'Isabella (IT • Neural)',
+      files: ['./lessons/audio/slug-univoco/it/isabella/cue-00.mp3'],
+    },
+  ],
 };
 ```
+
+> **Voci neurali consigliate:** dopo aver scritto `manifest.subtitles`, esegui `python tools/generate_voiceover.py --lesson <slug>` per generare automaticamente clip MP3 neurali moderne (`Isabella` e `Diego` in italiano, `Andrew` in inglese) senza dipendere dalle voci robotiche di sistema. Il player le decodifica in Web Audio `AudioBuffer` e le include direttamente nei video `.webm` esportati.
 
 #### Effetti sonori Web Audio (`sfxCues[].type`) supportati di serie
 | `type` | Carattere sonoro | Uso consigliato |

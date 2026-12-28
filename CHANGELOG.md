@@ -5,6 +5,18 @@ All notable changes to **EduFlix** will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.0] - 2026-12-28
+
+### Added
+- Pre-generated **modern neural voiceovers** (`edge-tts` MP3 clips) for `lessons/struttura-atomo.js`: **Isabella (IT • Neural)**, **Diego (IT • Neural)**, and **Andrew (EN • Neural)**.
+- Reusable voiceover generator script `tools/generate_voiceover.py`.
+- `AudioEngine` Web Audio `AudioBuffer` decoding & sample-accurate playback/export with micro fade-in (`14ms`) / fade-out (`20ms`), plus `HTMLAudioElement` `preservesPitch = true` for non-`1.0×` speeds.
+- Neural voiceover track muxing directly into exported `.webm` videos alongside Web Audio SFX.
+- Smart voice ranking for `speechSynthesis` fallback (prioritizes Natural/Online/Neural/Google voices over legacy desktop SAPI voices).
+
+### Fixed
+- Upgraded `lessons/struttura-atomo.js` `manifest` to include `audioTracks` for instant neural playback on desktop and mobile browsers.
+
 ## [0.1.0] - 2026-12-28
 
 ### Added

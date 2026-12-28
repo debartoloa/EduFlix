@@ -160,17 +160,17 @@ for (const rel of jsFiles) {
 }
 
 // 6. Version consistency
-console.log('\n6) Version consistency (0.1.0)');
+console.log('\n6) Version consistency (0.2.0)');
 const versionChecks = [
-  ['js/config.js', /APP_VERSION\s*=\s*'0\.1\.0'/],
-  ['sw.js', /APP_VERSION\s*=\s*'0\.1\.0'/],
-  ['index.html', /v0\.1\.0/],
-  ['CHANGELOG.md', /\[0\.1\.0\]/],
-  ['README.md', /v0\.1\.0/],
+  ['js/config.js', /APP_VERSION\s*=\s*'0\.2\.0'/],
+  ['sw.js', /APP_VERSION\s*=\s*'0\.2\.0'/],
+  ['index.html', /v0\.2\.0/],
+  ['CHANGELOG.md', /\[0\.2\.0\]/],
+  ['README.md', /v0\.2\.0/],
 ];
 for (const [rel, re] of versionChecks) {
-  if (re.test(readText(rel))) ok(`Version 0.1.0 found in ${rel}`);
-  else fail(`Version 0.1.0 missing or mismatched in ${rel}`);
+  if (re.test(readText(rel))) ok(`Version 0.2.0 found in ${rel}`);
+  else fail(`Version 0.2.0 missing or mismatched in ${rel}`);
 }
 
 // 7. Lesson module export smoke test

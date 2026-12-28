@@ -94,6 +94,26 @@ export const manifest = {
     { atSec: 54, position: [-2.0, 6.8, 15.6], target: [0, 0, 0] },
     { atSec: 62, position: [4.8, 4.0, 14.2], target: [0, 0, 0] },
   ],
+  audioTracks: [
+    {
+      id: 'neural-it-isabella',
+      lang: 'it',
+      label: 'Isabella (IT • Neural)',
+      files: Array.from({ length: 10 }, (_, i) => `./lessons/audio/struttura-atomo/it/isabella/cue-${String(i).padStart(2, '0')}.mp3`),
+    },
+    {
+      id: 'neural-it-diego',
+      lang: 'it',
+      label: 'Diego (IT • Neural)',
+      files: Array.from({ length: 10 }, (_, i) => `./lessons/audio/struttura-atomo/it/diego/cue-${String(i).padStart(2, '0')}.mp3`),
+    },
+    {
+      id: 'neural-en-andrew',
+      lang: 'en',
+      label: 'Andrew (EN • Neural)',
+      files: Array.from({ length: 10 }, (_, i) => `./lessons/audio/struttura-atomo/en/andrew/cue-${String(i).padStart(2, '0')}.mp3`),
+    },
+  ],
 };
 
 function makeLabelSprite(THREE, text, color = '#FFFFFF', bgColor = 'rgba(14,14,18,0.84)') {
