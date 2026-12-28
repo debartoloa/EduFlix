@@ -1,6 +1,10 @@
 # EduFlix — Specifica Standard delle Lezioni 3D (`LESSON_SPEC.md`)
 
-Ogni lezione EduFlix è un **modulo ES6 autonomo** salvato in `lessons/<slug>.js` e registrato nel catalogo centrale `catalog.json`. Questo documento definisce il contratto tecnico obbligatorio da seguire ogni volta che si aggiunge una nuova lezione 3D.
+> **REGOLA OBBLIGATORIA (FLUSSO RAPIDO):**
+> Per creare una nuova lezione, leggi **SOLO** questo file (`LESSON_SPEC.md`), `lessons/_template.js` e `catalog.json`.
+> **Non esplorare né modificare** `app.js`, `style.css`, `index.html` o le altre lezioni esistenti, a meno che non sia esplicitamente richiesto per risolvere un bug.
+
+Ogni lezione EduFlix è un **modulo ES6 autonomo** salvato in `lessons/<slug>.js` (partendo da `lessons/_template.js`) e registrato nel catalogo centrale `catalog.json`. Questo documento definisce il contratto tecnico obbligatorio da seguire ogni volta che si aggiunge una nuova lezione 3D.
 
 ---
 

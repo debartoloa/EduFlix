@@ -8,17 +8,16 @@ Usage:
 import argparse
 import asyncio
 import json
-import os
-import re
 import subprocess
-import sys
 from pathlib import Path
 
 import edge_tts
 
 DEFAULT_VOICES = [
-    ("it", "isabella", "it-IT-IsabellaNeural", "Isabella (IT • Neural)"),
-    ("it", "diego", "it-IT-DiegoNeural", "Diego (IT • Neural)"),
+    ("it", "giuseppe", "it-IT-GiuseppeMultilingualNeural", "Giuseppe (Calda IT)"),
+    ("it", "isabella", "it-IT-IsabellaNeural", "Isabella (Donna IT)"),
+    ("it", "william", "en-AU-WilliamMultilingualNeural", "William (Baritono Multi)"),
+    ("it", "brian", "en-US-BrianMultilingualNeural", "Brian (Spot Multi)"),
     ("en", "andrew", "en-US-AndrewNeural", "Andrew (EN • Neural)"),
 ]
 
@@ -31,7 +30,7 @@ def extract_subtitles_from_js(js_path: Path):
     return json.loads(out)
 
 
-async def synth_one(text: str, voice: str, out_path: Path, rate: str = "+0%", retries: int = 3):
+async def synth_one(text: str, voice: str, out_path: Path, rate: str = "+0%", retries: int = 4):
     out_path.parent.mkdir(parents=True, exist_ok=True)
     if out_path.exists() and out_path.stat().st_size > 1000:
         return

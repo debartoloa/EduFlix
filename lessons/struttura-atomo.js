@@ -96,16 +96,28 @@ export const manifest = {
   ],
   audioTracks: [
     {
+      id: 'neural-it-giuseppe',
+      lang: 'it',
+      label: 'Giuseppe (Calda IT)',
+      files: Array.from({ length: 10 }, (_, i) => `./lessons/audio/struttura-atomo/it/giuseppe/cue-${String(i).padStart(2, '0')}.mp3`),
+    },
+    {
       id: 'neural-it-isabella',
       lang: 'it',
-      label: 'Isabella (IT • Neural)',
+      label: 'Isabella (Donna IT)',
       files: Array.from({ length: 10 }, (_, i) => `./lessons/audio/struttura-atomo/it/isabella/cue-${String(i).padStart(2, '0')}.mp3`),
     },
     {
-      id: 'neural-it-diego',
+      id: 'neural-it-william',
       lang: 'it',
-      label: 'Diego (IT • Neural)',
-      files: Array.from({ length: 10 }, (_, i) => `./lessons/audio/struttura-atomo/it/diego/cue-${String(i).padStart(2, '0')}.mp3`),
+      label: 'William (Baritono Multi)',
+      files: Array.from({ length: 10 }, (_, i) => `./lessons/audio/struttura-atomo/it/william/cue-${String(i).padStart(2, '0')}.mp3`),
+    },
+    {
+      id: 'neural-it-brian',
+      lang: 'it',
+      label: 'Brian (Spot Multi)',
+      files: Array.from({ length: 10 }, (_, i) => `./lessons/audio/struttura-atomo/it/brian/cue-${String(i).padStart(2, '0')}.mp3`),
     },
     {
       id: 'neural-en-andrew',

@@ -5,6 +5,28 @@ All notable changes to **EduFlix** will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.6.0] - 2026-12-28
+
+### Added
+- 4 selectable modern neural Italian voices for `struttura-atomo` and `eruzione-pompei`:
+  - **Giuseppe (Calda IT)** (`it-IT-GiuseppeMultilingualNeural`)
+  - **Isabella (Donna IT)** (`it-IT-IsabellaNeural`)
+  - **William (Baritono Multi)** (`en-AU-WilliamMultilingualNeural`)
+  - **Brian (Spot Multi)** (`en-US-BrianMultilingualNeural`)
+  *(plus **Andrew (EN • Neural)** for English mode)*
+- Re-synced `timing.json` via `tools/sync_timings.py` across all 5 voices with zero audio overflows.
+- Added fast-path lesson authoring workflow: `AGENTS.md`, `lessons/_template.js`, and quick-read rule at the top of `LESSON_SPEC.md`.
+
+## [0.5.0] - 2026-12-28
+
+### Added
+- New high-school 3D Economia Aziendale lesson `lessons/partita-doppia.js` (**La Partita Doppia in Economia Aziendale** — 14–18 anni):
+  - **The Pacioli Observatory:** reflective marble compass floor, overhead glowing architectural halo rings, drifting golden dust motes, and a monumental animated 3D Golden Balance Scale with deterministic damped-oscillation physics, cyan `DARE` & amber `AVERE` pans, stacking euro coins, and emerald equilibrium lock pulses (`Σ DARE = Σ AVERE`).
+  - **6 structured high-school chapters:** Venezia 1494 (3D illuminated *Summa de Arithmetica* book), Il Mastrino a T (debunking the `"Dare = pagare?"` myth), I Due Mondi (Financial `VF+/VF−` vs Economic `VE−/VE+` mirror monoliths), live startup case study **NovaCaffè S.r.l.** (3D specialty coffee bar with steaming espresso machine, bank vault, coffee sacks, articulated founders, 5 dynamic live 3D Mastrini a T, parabolic value flow packets, and live **Libro Giornale** console), Vendita e Permutazione Finanziaria (`Debiti v/fornitori` closing to `€ 0`), and **Bilancio d'Esercizio** grand finale (3D **Conto Economico** bars showing `+€ 1.500` Utile Netto and **Stato Patrimoniale** equal-height crystal columns `€ 11.500 = € 11.500` joined by a golden laser level beam).
+  - 15 bilingual IT/EN subtitles with live 3D board translation, 22 synced Web Audio SFX cues, 19 automated camera keyframes, and 45 pre-generated neural voiceover clips (`Isabella`, `Diego` IT & `Andrew` EN) with exact `timing.json` audio sync.
+- Added `economia-aziendale` subject to `catalog.json`, animated `accounting` preview graphic in `js/catalog.js` (Hero Banner & hover card micro-preview), and 16:9 PNG poster generator in `tools/verify_thumbnails.py` (`assets/thumbnails/partita-doppia.png`).
+- Updated `tests/validate.mjs` to validate every lesson registered in `catalog.json` automatically.
+
 ## [0.4.0] - 2026-12-28
 
 ### Changed

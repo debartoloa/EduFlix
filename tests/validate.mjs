@@ -160,22 +160,23 @@ for (const rel of jsFiles) {
 }
 
 // 6. Version consistency
-console.log('\n6) Version consistency (0.4.0)');
+console.log('\n6) Version consistency (0.6.0)');
 const versionChecks = [
-  ['js/config.js', /APP_VERSION\s*=\s*'0\.4\.0'/],
-  ['sw.js', /APP_VERSION\s*=\s*'0\.4\.0'/],
-  ['index.html', /v0\.4\.0/],
-  ['CHANGELOG.md', /\[0\.4\.0\]/],
-  ['README.md', /v0\.4\.0/],
+  ['js/config.js', /APP_VERSION\s*=\s*'0\.6\.0'/],
+  ['sw.js', /APP_VERSION\s*=\s*'0\.6\.0'/],
+  ['index.html', /v0\.6\.0/],
+  ['CHANGELOG.md', /\[0\.6\.0\]/],
+  ['README.md', /v0\.6\.0/],
 ];
 for (const [rel, re] of versionChecks) {
-  if (re.test(readText(rel))) ok(`Version 0.4.0 found in ${rel}`);
-  else fail(`Version 0.4.0 missing or mismatched in ${rel}`);
+  if (re.test(readText(rel))) ok(`Version 0.6.0 found in ${rel}`);
+  else fail(`Version 0.6.0 missing or mismatched in ${rel}`);
 }
 
 // 7. Lesson module contracts & audio timing verification
 console.log('\n7) Lesson module contracts & audio timing sync');
-for (const slug of ['struttura-atomo', 'eruzione-pompei']) {
+const lessonSlugs = (catalog?.lessons || []).map((l) => l.id);
+for (const slug of lessonSlugs) {
   const mod = await import(`file://${path.join(ROOT, 'lessons', `${slug}.js`).replace(/\\/g, '/')}`);
   if (mod.manifest && mod.manifest.id === slug && typeof mod.createLesson === 'function') {
     ok(`lessons/${slug}.js exports valid manifest + createLesson`);

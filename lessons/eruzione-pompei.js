@@ -117,16 +117,28 @@ export const manifest = {
   ],
   audioTracks: [
     {
+      id: 'neural-it-giuseppe',
+      lang: 'it',
+      label: 'Giuseppe (Calda IT)',
+      files: Array.from({ length: 12 }, (_, i) => `./lessons/audio/eruzione-pompei/it/giuseppe/cue-${String(i).padStart(2, '0')}.mp3`),
+    },
+    {
       id: 'neural-it-isabella',
       lang: 'it',
-      label: 'Isabella (IT • Neural)',
+      label: 'Isabella (Donna IT)',
       files: Array.from({ length: 12 }, (_, i) => `./lessons/audio/eruzione-pompei/it/isabella/cue-${String(i).padStart(2, '0')}.mp3`),
     },
     {
-      id: 'neural-it-diego',
+      id: 'neural-it-william',
       lang: 'it',
-      label: 'Diego (IT • Neural)',
-      files: Array.from({ length: 12 }, (_, i) => `./lessons/audio/eruzione-pompei/it/diego/cue-${String(i).padStart(2, '0')}.mp3`),
+      label: 'William (Baritono Multi)',
+      files: Array.from({ length: 12 }, (_, i) => `./lessons/audio/eruzione-pompei/it/william/cue-${String(i).padStart(2, '0')}.mp3`),
+    },
+    {
+      id: 'neural-it-brian',
+      lang: 'it',
+      label: 'Brian (Spot Multi)',
+      files: Array.from({ length: 12 }, (_, i) => `./lessons/audio/eruzione-pompei/it/brian/cue-${String(i).padStart(2, '0')}.mp3`),
     },
     {
       id: 'neural-en-andrew',

@@ -1,0 +1,544 @@
+{
+  "lessonId": "partita-doppia",
+  "baseDurationSec": 120.0,
+  "durationSec": 163.1,
+  "timeAnchors": [
+    [
+      0.0,
+      0.0
+    ],
+    [
+      22.01,
+      18.0
+    ],
+    [
+      45.27,
+      36.0
+    ],
+    [
+      78.79,
+      59.0
+    ],
+    [
+      109.37,
+      82.0
+    ],
+    [
+      130.78,
+      99.0
+    ],
+    [
+      163.1,
+      120.0
+    ]
+  ],
+  "chapters": [
+    {
+      "id": "origini",
+      "startSec": 0.0,
+      "title": "Venezia 1494",
+      "titleEn": "Venice 1494"
+    },
+    {
+      "id": "mastrino",
+      "startSec": 22.01,
+      "title": "Il Mastrino a T",
+      "titleEn": "The T-Account"
+    },
+    {
+      "id": "due-mondi",
+      "startSec": 45.27,
+      "title": "I Due Mondi",
+      "titleEn": "Two Perspectives"
+    },
+    {
+      "id": "novacaffe",
+      "startSec": 78.79,
+      "title": "Nasce NovaCaffè",
+      "titleEn": "NovaCaffè Startup"
+    },
+    {
+      "id": "permutazione",
+      "startSec": 109.37,
+      "title": "Vendita e Permutazione",
+      "titleEn": "Sales & Swaps"
+    },
+    {
+      "id": "bilancio",
+      "startSec": 130.78,
+      "title": "Il Bilancio Quadra!",
+      "titleEn": "Perfect Balance"
+    }
+  ],
+  "subtitles": [
+    {
+      "startSec": 0.4,
+      "endSec": 10.99,
+      "it": "Venezia, 1494: il frate matematico Luca Pacioli codifica il metodo che ancora oggi regge l'economia mondiale: la Partita Doppia.",
+      "en": "Venice, 1494: mathematician friar Luca Pacioli codifies the method still powering global accounting today: Double-Entry Bookkeeping.",
+      "audioDurationSec": 10.44
+    },
+    {
+      "startSec": 11.54,
+      "endSec": 21.36,
+      "it": "Il suo segreto è elegante e potentissimo: ogni operazione aziendale viene osservata sotto due aspetti, mantenendo sempre la bilancia in perfetto equilibrio.",
+      "en": "Its secret is elegant and powerful: every business transaction is recorded from two sides, keeping the accounting scale in perfect balance.",
+      "audioDurationSec": 9.67
+    },
+    {
+      "startSec": 22.36,
+      "endSec": 34.08,
+      "it": "Primo passo fondamentale: dimentica il significato quotidiano delle parole! In contabilità, Dare indica solo la sezione sinistra del conto, e Avere la sezione destra.",
+      "en": "First key rule: forget the everyday meaning of the words! In Italian accounting, Dare simply means the left side of an account, and Avere the right side.",
+      "audioDurationSec": 11.57
+    },
+    {
+      "startSec": 34.63,
+      "endSec": 44.62,
+      "it": "Ogni conto ha la forma di un mastrino a T. La legge ferrea della Partita Doppia è una sola: il totale in Dare deve sempre eguagliare il totale in Avere.",
+      "en": "Every account is shaped like a T-account. The iron law of Double-Entry is simple: total debits on the left must always equal total credits on the right.",
+      "audioDurationSec": 9.84
+    },
+    {
+      "startSec": 45.62,
+      "endSec": 57.75,
+      "it": "Ma come decidiamo dove scrivere ogni importo? Osserviamo ogni fatto di gestione sotto due aspetti: quello Finanziario, originario, e quello Economico, derivato.",
+      "en": "How do we decide where to record each amount? We inspect every transaction through two lenses: the Financial aspect and the Economic aspect.",
+      "audioDurationSec": 11.98
+    },
+    {
+      "startSec": 58.3,
+      "endSec": 68.03,
+      "it": "Nei conti Finanziari, cioè cassa, banca, crediti e debiti, le variazioni positive entrano in Dare e le variazioni negative in Avere.",
+      "en": "In Financial accounts — cash, bank, receivables, and payables — positive changes enter on the left in Dare, and negative ones on the right in Avere.",
+      "audioDurationSec": 9.58
+    },
+    {
+      "startSec": 68.58,
+      "endSec": 78.14,
+      "it": "Nei conti Economici funziona esattamente a specchio: i costi vanno in Dare come variazioni negative, mentre ricavi e capitale proprio vanno in Avere.",
+      "en": "Economic accounts work like a mirror: costs go on the left as negative changes, while revenues and owner equity go on the right in Avere.",
+      "audioDurationSec": 9.41
+    },
+    {
+      "startSec": 79.14,
+      "endSec": 88.84,
+      "it": "Mettiamolo subito in pratica con un'azienda vera: nasce NovaCaffè! I soci versano diecimila euro sul conto corrente bancario aziendale.",
+      "en": "Let's put this into action with a real startup: NovaCaffè is born! The founders deposit ten thousand euros into the company bank account.",
+      "audioDurationSec": 9.55
+    },
+    {
+      "startSec": 89.39,
+      "endSec": 98.92,
+      "it": "Banca conto corrente registra diecimila euro in Dare come variazione finanziaria positiva; in contropartita, il Capitale Sociale sale in Avere.",
+      "en": "Bank Account records ten thousand euros in Dare as a positive financial flow; in return, Share Capital rises in Avere as owner equity.",
+      "audioDurationSec": 9.38
+    },
+    {
+      "startSec": 99.47,
+      "endSec": 108.72,
+      "it": "Ora compriamo duemila euro di caffè con pagamento a trenta giorni: un costo in Dare su Merci conto acquisti, e un debito in Avere verso i fornitori.",
+      "en": "Next we buy two thousand euros of coffee beans on thirty-day credit: a cost in Dare under Purchases, and a liability in Avere under Accounts Payable.",
+      "audioDurationSec": 9.1
+    },
+    {
+      "startSec": 109.72,
+      "endSec": 119.61,
+      "it": "Le vendite decollano! Incassiamo tremilacinquecento euro in banca: Banca sale in Dare e Merci conto vendite registra il ricavo in Avere.",
+      "en": "Sales take off! We collect three thousand five hundred euros in the bank: Bank rises in Dare, and Sales Revenue is credited in Avere.",
+      "audioDurationSec": 9.74
+    },
+    {
+      "startSec": 120.16,
+      "endSec": 130.13,
+      "it": "Alla scadenza paghiamo i duemila euro al fornitore: i Debiti si chiudono in Dare, la Banca scende in Avere. È una permutazione finanziaria!",
+      "en": "When the invoice falls due, we pay two thousand euros to our supplier: Payables close out in Dare, Bank decreases in Avere — a pure financial swap!",
+      "audioDurationSec": 9.82
+    },
+    {
+      "startSec": 131.13,
+      "endSec": 141.17,
+      "it": "A fine esercizio i mastrini confluiscono nei due prospetti del Bilancio: il Conto Economico calcola il risultato, millecinquecento euro di utile netto!",
+      "en": "At year-end, all T-accounts flow into two financial statements: the Income Statement reveals our result — fifteen hundred euros in net profit!",
+      "audioDurationSec": 9.89
+    },
+    {
+      "startSec": 141.72,
+      "endSec": 152.19,
+      "it": "Nello Stato Patrimoniale, la liquidità in banca di undicimilacinquecento euro eguaglia Capitale Sociale più Utile. Il bilancio quadra al centesimo!",
+      "en": "On the Balance Sheet, eleven thousand five hundred euros in bank cash exactly equals Share Capital plus Net Profit. Every cent balances!",
+      "audioDurationSec": 10.32
+    },
+    {
+      "startSec": 152.74,
+      "endSec": 161.94,
+      "it": "Metti in pausa ed esplora in 3D la bilancia, i mastrini e il bilancio di NovaCaffè: ora parli il linguaggio universale dell'economia aziendale.",
+      "en": "Pause and explore the 3D scale, T-accounts, and financial statements of NovaCaffè: you now speak the universal language of business economics.",
+      "audioDurationSec": 9.05
+    }
+  ],
+  "sfxCues": [
+    {
+      "atSec": 0.37,
+      "type": "chime",
+      "gain": 0.42
+    },
+    {
+      "atSec": 13.94,
+      "type": "nuclear_lock",
+      "gain": 0.48
+    },
+    {
+      "atSec": 22.01,
+      "type": "transition",
+      "gain": 0.45
+    },
+    {
+      "atSec": 37.26,
+      "type": "pulse",
+      "gain": 0.42
+    },
+    {
+      "atSec": 45.27,
+      "type": "transition",
+      "gain": 0.48
+    },
+    {
+      "atSec": 57.22,
+      "type": "pulse",
+      "gain": 0.38
+    },
+    {
+      "atSec": 68.3,
+      "type": "photon_emit",
+      "gain": 0.42
+    },
+    {
+      "atSec": 78.79,
+      "type": "transition",
+      "gain": 0.5
+    },
+    {
+      "atSec": 89.69,
+      "type": "whoosh",
+      "duration": 0.9,
+      "gain": 0.45
+    },
+    {
+      "atSec": 92.35,
+      "type": "nuclear_lock",
+      "gain": 0.52
+    },
+    {
+      "atSec": 100.59,
+      "type": "whoosh",
+      "duration": 0.9,
+      "gain": 0.45
+    },
+    {
+      "atSec": 103.25,
+      "type": "nuclear_lock",
+      "gain": 0.52
+    },
+    {
+      "atSec": 109.37,
+      "type": "transition",
+      "gain": 0.45
+    },
+    {
+      "atSec": 111.39,
+      "type": "photon_emit",
+      "gain": 0.45
+    },
+    {
+      "atSec": 113.9,
+      "type": "nuclear_lock",
+      "gain": 0.5
+    },
+    {
+      "atSec": 121.33,
+      "type": "whoosh",
+      "duration": 0.85,
+      "gain": 0.44
+    },
+    {
+      "atSec": 123.98,
+      "type": "chime",
+      "gain": 0.46
+    },
+    {
+      "atSec": 130.78,
+      "type": "transition",
+      "gain": 0.55
+    },
+    {
+      "atSec": 136.94,
+      "type": "photon_emit",
+      "gain": 0.5
+    },
+    {
+      "atSec": 146.94,
+      "type": "nuclear_lock",
+      "gain": 0.56
+    },
+    {
+      "atSec": 155.4,
+      "type": "orbit_hum",
+      "gain": 0.4
+    },
+    {
+      "atSec": 160.33,
+      "type": "chime",
+      "gain": 0.45
+    }
+  ],
+  "cameraKeyframes": [
+    {
+      "atSec": 0.0,
+      "position": [
+        7.5,
+        6.2,
+        16.5
+      ],
+      "target": [
+        0,
+        3.6,
+        2
+      ]
+    },
+    {
+      "atSec": 11.01,
+      "position": [
+        -5.5,
+        6.6,
+        15.8
+      ],
+      "target": [
+        0,
+        5.2,
+        -1
+      ]
+    },
+    {
+      "atSec": 21.4,
+      "position": [
+        0.5,
+        6,
+        17.5
+      ],
+      "target": [
+        0,
+        5.4,
+        -1.5
+      ]
+    },
+    {
+      "atSec": 23.95,
+      "position": [
+        0,
+        4.9,
+        14.8
+      ],
+      "target": [
+        0,
+        4.5,
+        4
+      ]
+    },
+    {
+      "atSec": 34.93,
+      "position": [
+        -3.2,
+        5.4,
+        15.6
+      ],
+      "target": [
+        0,
+        4.8,
+        2
+      ]
+    },
+    {
+      "atSec": 44.62,
+      "position": [
+        2.5,
+        5.8,
+        17.2
+      ],
+      "target": [
+        0,
+        4.8,
+        2
+      ]
+    },
+    {
+      "atSec": 48.18,
+      "position": [
+        0,
+        6,
+        19.2
+      ],
+      "target": [
+        0,
+        4.8,
+        2.6
+      ]
+    },
+    {
+      "atSec": 59.12,
+      "position": [
+        -6.6,
+        5.3,
+        14.2
+      ],
+      "target": [
+        -5.6,
+        4.7,
+        4.2
+      ]
+    },
+    {
+      "atSec": 70.77,
+      "position": [
+        6.6,
+        5.3,
+        14.2
+      ],
+      "target": [
+        5.6,
+        4.7,
+        4.2
+      ]
+    },
+    {
+      "atSec": 78.06,
+      "position": [
+        0,
+        6.8,
+        20.5
+      ],
+      "target": [
+        0,
+        4.4,
+        3.5
+      ]
+    },
+    {
+      "atSec": 82.11,
+      "position": [
+        3.2,
+        5.4,
+        17.2
+      ],
+      "target": [
+        0,
+        2.6,
+        6.2
+      ]
+    },
+    {
+      "atSec": 91.42,
+      "position": [
+        -4.8,
+        6.8,
+        20.8
+      ],
+      "target": [
+        -2.4,
+        4.2,
+        3.2
+      ]
+    },
+    {
+      "atSec": 102.06,
+      "position": [
+        4.8,
+        6.8,
+        20.8
+      ],
+      "target": [
+        2.4,
+        4.2,
+        3.2
+      ]
+    },
+    {
+      "atSec": 112.52,
+      "position": [
+        6.5,
+        6.6,
+        21.2
+      ],
+      "target": [
+        3.2,
+        4.2,
+        3.6
+      ]
+    },
+    {
+      "atSec": 123.85,
+      "position": [
+        2.2,
+        6.9,
+        21.8
+      ],
+      "target": [
+        0.6,
+        4.2,
+        2.8
+      ]
+    },
+    {
+      "atSec": 133.86,
+      "position": [
+        -5.4,
+        5.6,
+        16.5
+      ],
+      "target": [
+        -4.8,
+        4.4,
+        3
+      ]
+    },
+    {
+      "atSec": 146.94,
+      "position": [
+        5.4,
+        5.6,
+        16.5
+      ],
+      "target": [
+        4.8,
+        4.4,
+        3
+      ]
+    },
+    {
+      "atSec": 156.17,
+      "position": [
+        0,
+        7.6,
+        22.8
+      ],
+      "target": [
+        0,
+        4.6,
+        1.5
+      ]
+    },
+    {
+      "atSec": 163.1,
+      "position": [
+        7.2,
+        8.2,
+        21.5
+      ],
+      "target": [
+        0,
+        4.8,
+        1.2
+      ]
+    }
+  ]
+}

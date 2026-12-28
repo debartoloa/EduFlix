@@ -1,30 +1,30 @@
 {
   "lessonId": "struttura-atomo",
   "baseDurationSec": 62.0,
-  "durationSec": 77.5,
+  "durationSec": 78.1,
   "timeAnchors": [
     [
       0.0,
       0.0
     ],
     [
-      15.12,
+      15.19,
       12.0
     ],
     [
-      31.99,
+      32.11,
       26.0
     ],
     [
-      47.6,
+      48.22,
       40.0
     ],
     [
-      61.62,
+      62.24,
       52.0
     ],
     [
-      77.5,
+      78.1,
       62.0
     ]
   ],
@@ -37,25 +37,25 @@
     },
     {
       "id": "nucleus",
-      "startSec": 15.12,
+      "startSec": 15.19,
       "title": "Il Nucleo",
       "titleEn": "The Nucleus"
     },
     {
       "id": "shells",
-      "startSec": 31.99,
+      "startSec": 32.11,
       "title": "Gusci K ed L",
       "titleEn": "K & L Shells"
     },
     {
       "id": "quantum",
-      "startSec": 47.6,
+      "startSec": 48.22,
       "title": "Salto Quantico",
       "titleEn": "Quantum Jump"
     },
     {
       "id": "summary",
-      "startSec": 61.62,
+      "startSec": 62.24,
       "title": "Riepilogo 3D",
       "titleEn": "3D Recap"
     }
@@ -70,63 +70,63 @@
     },
     {
       "startSec": 8.85,
-      "endSec": 14.47,
+      "endSec": 14.54,
       "it": "Anche se la materia sembra solida, quasi tutto il volume dell'atomo è spazio vuoto.",
       "en": "Although matter feels solid, nearly all of the volume inside an atom is empty space.",
-      "audioDurationSec": 5.47
+      "audioDurationSec": 5.54
     },
     {
-      "startSec": 15.47,
-      "endSec": 23.66,
+      "startSec": 15.54,
+      "endSec": 23.73,
       "it": "Al centro troviamo il nucleo: compatto e densissimo, contiene oltre il 99,9% della massa atomica.",
       "en": "At the center lies the nucleus: dense and compact, holding over 99.9% of the atomic mass.",
       "audioDurationSec": 8.04
     },
     {
-      "startSec": 24.21,
-      "endSec": 31.34,
+      "startSec": 24.28,
+      "endSec": 31.46,
       "it": "Le sfere rosse sono i 6 protoni con carica positiva; quelle grigie sono i 6 neutroni, privi di carica.",
       "en": "The crimson spheres are 6 positively charged protons; the slate ones are 6 neutral neutrons.",
-      "audioDurationSec": 6.98
+      "audioDurationSec": 7.03
     },
     {
-      "startSec": 32.34,
-      "endSec": 39.19,
+      "startSec": 32.46,
+      "endSec": 39.67,
       "it": "Intorno al nucleo sfrecciano gli elettroni, con carica negativa, organizzati in gusci energetici.",
       "en": "Around the nucleus orbit negatively charged electrons, organized into energy shells.",
-      "audioDurationSec": 6.7
-    },
-    {
-      "startSec": 39.74,
-      "endSec": 46.95,
-      "it": "Il guscio interno K ospita 2 elettroni; il guscio esterno L ospita gli altri 4 elettroni di valenza.",
-      "en": "The inner K shell holds 2 electrons; the outer L shell holds the 4 valence electrons.",
       "audioDurationSec": 7.06
     },
     {
-      "startSec": 47.95,
-      "endSec": 54.41,
+      "startSec": 40.22,
+      "endSec": 47.57,
+      "it": "Il guscio interno K ospita 2 elettroni; il guscio esterno L ospita gli altri 4 elettroni di valenza.",
+      "en": "The inner K shell holds 2 electrons; the outer L shell holds the 4 valence electrons.",
+      "audioDurationSec": 7.2
+    },
+    {
+      "startSec": 48.57,
+      "endSec": 55.03,
       "it": "Quando l'atomo assorbe energia, un elettrone compie un salto quantico verso un livello più esterno.",
       "en": "When the atom absorbs energy, an electron makes a quantum jump to a higher energy level.",
       "audioDurationSec": 6.31
     },
     {
-      "startSec": 54.96,
-      "endSec": 60.97,
+      "startSec": 55.58,
+      "endSec": 61.59,
       "it": "Tornando allo stato stabile, rilascia l'energia in eccesso sotto forma di un fotone di luce!",
       "en": "Returning to its stable state, it emits the excess energy as a photon of light!",
       "audioDurationSec": 5.86
     },
     {
-      "startSec": 61.97,
-      "endSec": 69.22,
+      "startSec": 62.59,
+      "endSec": 69.84,
       "it": "6 protoni, 6 neutroni e 6 elettroni: un equilibrio perfetto tra forza nucleare ed elettromagnetica.",
       "en": "6 protons, 6 neutrons, and 6 electrons: a perfect balance of nuclear and electromagnetic forces.",
       "audioDurationSec": 7.1
     },
     {
-      "startSec": 69.77,
-      "endSec": 76.28,
+      "startSec": 70.39,
+      "endSec": 76.9,
       "it": "Ora metti in pausa o trascina la scena con mouse o touch per esplorare il Carbonio-12 da vicino.",
       "en": "Now pause or drag with mouse or touch to freely inspect Carbon-12 up close.",
       "audioDurationSec": 6.36
@@ -139,37 +139,37 @@
       "gain": 0.45
     },
     {
-      "atSec": 15.12,
+      "atSec": 15.19,
       "type": "transition",
       "gain": 0.5
     },
     {
-      "atSec": 17.77,
+      "atSec": 17.85,
       "type": "nuclear_lock",
       "gain": 0.55
     },
     {
-      "atSec": 31.99,
+      "atSec": 32.11,
       "type": "orbit_hum",
       "gain": 0.42
     },
     {
-      "atSec": 47.83,
+      "atSec": 48.45,
       "type": "pulse",
       "gain": 0.55
     },
     {
-      "atSec": 55.31,
+      "atSec": 55.93,
       "type": "photon_emit",
       "gain": 0.65
     },
     {
-      "atSec": 61.62,
+      "atSec": 62.24,
       "type": "whoosh",
       "gain": 0.45
     },
     {
-      "atSec": 73.53,
+      "atSec": 74.13,
       "type": "chime",
       "gain": 0.35
     }
@@ -189,7 +189,7 @@
       ]
     },
     {
-      "atSec": 12.6,
+      "atSec": 12.66,
       "position": [
         9.2,
         3.6,
@@ -202,7 +202,7 @@
       ]
     },
     {
-      "atSec": 16.93,
+      "atSec": 17.0,
       "position": [
         3.2,
         1.8,
@@ -215,7 +215,7 @@
       ]
     },
     {
-      "atSec": 29.58,
+      "atSec": 29.69,
       "position": [
         -4.2,
         2.2,
@@ -228,7 +228,7 @@
       ]
     },
     {
-      "atSec": 34.22,
+      "atSec": 34.41,
       "position": [
         -9.8,
         6.2,
@@ -241,7 +241,7 @@
       ]
     },
     {
-      "atSec": 46.48,
+      "atSec": 47.07,
       "position": [
         8.4,
         7.6,
@@ -254,7 +254,7 @@
       ]
     },
     {
-      "atSec": 50.52,
+      "atSec": 51.14,
       "position": [
         9.6,
         2.8,
@@ -267,7 +267,7 @@
       ]
     },
     {
-      "atSec": 58.11,
+      "atSec": 58.73,
       "position": [
         12.5,
         4.4,
@@ -280,7 +280,7 @@
       ]
     },
     {
-      "atSec": 64.8,
+      "atSec": 65.41,
       "position": [
         -2,
         6.8,
@@ -293,7 +293,7 @@
       ]
     },
     {
-      "atSec": 77.5,
+      "atSec": 78.1,
       "position": [
         4.8,
         4,

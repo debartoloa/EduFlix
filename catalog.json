@@ -4,6 +4,11 @@
   "updatedAt": "2026-12-28",
   "subjects": [
     {
+      "id": "economia-aziendale",
+      "label": "Economia Aziendale",
+      "labelEn": "Business Economics"
+    },
+    {
       "id": "storia-geologia",
       "label": "Storia e Geologia",
       "labelEn": "History & Geology"
@@ -48,6 +53,29 @@
   ],
   "lessons": [
     {
+      "id": "partita-doppia",
+      "title": "La Partita Doppia in Economia Aziendale",
+      "titleEn": "Double-Entry Bookkeeping in Accounting",
+      "subject": "economia-aziendale",
+      "subjectLabel": "Economia Aziendale",
+      "ageGroup": "14-18",
+      "ageLabel": "14–18 anni",
+      "durationSec": 163,
+      "durationLabel": "2:43",
+      "featured": true,
+      "level": "Superiori",
+      "previewTheme": "accounting",
+      "thumbnail": "./assets/thumbnails/partita-doppia.png",
+      "accentColor": "#E50914",
+      "module": "./lessons/partita-doppia.js",
+      "shortDescription": "Scopri in 3D il segreto di Luca Pacioli: Dare e Avere, conti Finanziari ed Economici, la startup NovaCaffè S.r.l., Libro Giornale e Bilancio in pareggio!",
+      "shortDescriptionEn": "Master double-entry bookkeeping in 3D: Dare & Avere, Financial vs Economic accounts, live NovaCaffè startup entries, General Journal, and a perfectly balanced sheet!",
+      "description": "Una lezione 3D cinematografica pensata per le scuole superiori: parti da Venezia nel 1494 con Luca Pacioli, sfata il mito di Dare e Avere sul Mastrino a T, visualizza lo specchio tra conti Finanziari (VF+/VF−) ed Economici (VE−/VE+), segui passo passo 4 scritture reali della startup NovaCaffè S.r.l. tra bilancia animata e Libro Giornale, e guarda il Conto Economico e lo Stato Patrimoniale quadrare al centesimo!",
+      "descriptionEn": "A cinematic 3D high-school lesson: travel to Venice in 1494 with Luca Pacioli, demystify Dare and Avere on a giant T-account, visualize the mirror symmetry between Financial (VF+/VF−) and Economic (VE−/VE+) accounts, follow four real transactions of startup NovaCaffè S.r.l. across a live animated scale and General Journal, and watch the Income Statement and Balance Sheet balance to the cent!",
+      "tags": ["partita-doppia", "economia-aziendale", "ragioneria", "dare-avere", "bilancio", "mastrini", "luca-pacioli", "conto-economico", "stato-patrimoniale"],
+      "chapterCount": 6
+    },
+    {
       "id": "eruzione-pompei",
       "title": "L'Eruzione del Vesuvio (Pompei, 79 d.C.)",
       "titleEn": "The Eruption of Vesuvius (Pompeii, 79 AD)",
@@ -57,7 +85,7 @@
       "ageLabel": "14–18 anni",
       "durationSec": 101,
       "durationLabel": "1:41",
-      "featured": true,
+      "featured": false,
       "level": "Superiori",
       "previewTheme": "volcano",
       "thumbnail": "./assets/thumbnails/eruzione-pompei.png",

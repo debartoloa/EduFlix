@@ -2,7 +2,7 @@
 
 **EduFlix** is a zero-build-step Progressive Web App (Vanilla HTML, CSS, ES6+ JavaScript, Three.js) designed as a modern streaming catalog and fullscreen 3D educational lesson player. It is fully compatible with GitHub Pages and offline standalone installation.
 
-> **Version:** `v0.4.0` (pre-release)
+> **Version:** `v0.6.0` (pre-release)
 
 ---
 
@@ -39,6 +39,7 @@ AGY-EDUFLIX/
 ├── assets/
 │   ├── icons/          # PNG icons (192, 512, maskable, apple-touch-icon)
 │   ├── img/            # EduFlix logo
+│   ├── thumbnails/     # 16:9 PNG lesson poster thumbnails (640x360)
 │   └── screenshots/    # Wide & narrow PWA manifest screenshots
 ├── css/style.css
 ├── js/
@@ -54,10 +55,12 @@ AGY-EDUFLIX/
 │   └── app.js          # App orchestrator & modals
 ├── lessons/
 │   ├── struttura-atomo.js  # Pilot 3D lesson: Carbon-12 Atom (11–13 anni)
-│   └── eruzione-pompei.js  # High-school 3D documentary: Vesuvius & Pompeii 79 AD (14–18 anni)
+│   ├── eruzione-pompei.js  # High-school 3D documentary: Vesuvius & Pompeii 79 AD (14–18 anni)
+│   └── partita-doppia.js   # High-school 3D lesson: Double-Entry Bookkeeping (Economia Aziendale, 14–18 anni)
 ├── tools/
 │   ├── generate_voiceover.py # Neural MP3 voiceover generator (edge-tts)
-│   └── sync_timings.py       # Exact ffprobe audio-timeline sync (zero overflow)
+│   ├── sync_timings.py       # Exact ffprobe audio-timeline sync (zero overflow)
+│   └── verify_thumbnails.py  # 16:9 PNG lesson poster verifier & generator
 └── tests/
     ├── README.md
     ├── validate.mjs

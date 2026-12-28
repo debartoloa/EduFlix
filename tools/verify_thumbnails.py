@@ -167,87 +167,91 @@ def draw_atom_poster() -> Image.Image:
 
 
 def draw_accounting_poster() -> Image.Image:
-    img = Image.new("RGB", (W, H), (7, 10, 20))
+    # Render at 2x resolution and LANCZOS-downsample for razor-sharp anti-aliased edges
+    sw, sh = W * 2, H * 2
+    img = Image.new("RGB", (sw, sh), (7, 10, 20))
     draw = ImageDraw.Draw(img)
 
-    # Rich midnight-navy to dark-indigo radial backdrop
-    for y in range(H):
-        t = y / H
-        r = int(7 + t * 14)
-        g = int(11 + t * 18)
+    # Rich midnight-navy to deep-indigo backdrop
+    for y in range(sh):
+        t = y / sh
+        r = int(7 + t * 13)
+        g = int(11 + t * 17)
         b = int(22 + t * 24)
-        draw.line([(0, y), (W, y)], fill=(r, g, b))
+        draw.line([(0, y), (sw, y)], fill=(r, g, b))
 
-    cx, cy = W // 2, int(H * 0.48)
+    cx, cy = sw // 2, int(sh * 0.48)
 
-    # Warm gold & emerald ambient halos
-    glow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    # Warm gold, cyan, and emerald ambient halos
+    glow = Image.new("RGBA", (sw, sh), (0, 0, 0, 0))
     gd = ImageDraw.Draw(glow)
-    gd.ellipse([cx - 220, cy - 155, cx + 220, cy + 145], fill=(245, 158, 11, 85))
-    gd.ellipse([cx - 190, cy - 20, cx - 30, cy + 120], fill=(56, 189, 248, 120))
-    gd.ellipse([cx + 30, cy - 20, cx + 190, cy + 120], fill=(245, 158, 11, 120))
-    gd.ellipse([cx - 65, cy - 115, cx + 65, cy + 15], fill=(16, 185, 129, 155))
-    glow = glow.filter(ImageFilter.GaussianBlur(30))
+    gd.ellipse([cx - 440, cy - 310, cx + 440, cy + 290], fill=(245, 158, 11, 88))
+    gd.ellipse([cx - 340, cy - 20, cx - 50, cy + 240], fill=(56, 189, 248, 128))
+    gd.ellipse([cx + 50, cy - 20, cx + 340, cy + 240], fill=(245, 158, 11, 128))
+    gd.ellipse([cx - 130, cy - 230, cx + 130, cy + 30], fill=(16, 185, 129, 165))
+    glow = glow.filter(ImageFilter.GaussianBlur(56))
     img = Image.alpha_composite(img.convert("RGBA"), glow).convert("RGB")
     draw = ImageDraw.Draw(img)
 
     # Concentric floor compass rings
-    draw.ellipse([cx - 260, H - 105, cx + 260, H + 55], outline=(90, 72, 36), width=2)
-    draw.ellipse([cx - 175, H - 82, cx + 175, H + 32], outline=(38, 86, 115), width=2)
+    draw.ellipse([cx - 520, sh - 210, cx + 520, sh + 110], outline=(105, 82, 40), width=4)
+    draw.ellipse([cx - 350, sh - 164, cx + 350, sh + 64], outline=(42, 96, 128), width=4)
 
-    # Left translucent T-account hologram hint
-    draw.rounded_rectangle([38, 84, 174, 246], radius=14, fill=(13, 22, 38), outline=(56, 189, 248), width=3)
-    draw.line([(54, 124), (158, 124)], fill=(241, 245, 249), width=4)
-    draw.line([(106, 124), (106, 228)], fill=(241, 245, 249), width=4)
-    draw.rounded_rectangle([60, 144, 96, 162], radius=4, fill=(56, 189, 248))
-    draw.rounded_rectangle([60, 174, 92, 192], radius=4, fill=(16, 185, 129))
-    draw.rounded_rectangle([116, 144, 152, 162], radius=4, fill=(245, 158, 11))
-    draw.rounded_rectangle([116, 174, 148, 192], radius=4, fill=(168, 85, 247))
+    # Left translucent T-account card (clean breathing room from left pan)
+    draw.rounded_rectangle([44, 156, 304, 494], radius=28, fill=(12, 20, 36), outline=(56, 189, 248), width=6)
+    draw.line([(74, 240), (274, 240)], fill=(241, 245, 249), width=8)
+    draw.line([(174, 240), (174, 454)], fill=(241, 245, 249), width=8)
+    draw.rounded_rectangle([88, 280, 154, 316], radius=8, fill=(56, 189, 248))
+    draw.rounded_rectangle([88, 340, 146, 376], radius=8, fill=(16, 185, 129))
+    draw.rounded_rectangle([194, 280, 260, 316], radius=8, fill=(245, 158, 11))
+    draw.rounded_rectangle([194, 340, 252, 376], radius=8, fill=(168, 85, 247))
+    draw.rounded_rectangle([88, 412, 260, 442], radius=10, fill=(16, 185, 129))
 
-    # Right translucent Bilancio crystal columns hint
-    draw.rounded_rectangle([466, 84, 602, 246], radius=14, fill=(13, 22, 38), outline=(16, 185, 129), width=3)
-    draw.rounded_rectangle([488, 164, 518, 228], radius=4, fill=(244, 63, 94))
-    draw.rounded_rectangle([524, 118, 554, 228], radius=4, fill=(245, 158, 11))
-    draw.rounded_rectangle([560, 142, 590, 228], radius=4, fill=(16, 185, 129))
-    draw.line([(484, 110), (592, 110)], fill=(253, 224, 71), width=3)
+    # Right translucent Bilancio crystal columns card (clean breathing room from right pan)
+    draw.rounded_rectangle([sw - 304, 156, sw - 44, 494], radius=28, fill=(12, 20, 36), outline=(16, 185, 129), width=6)
+    rx0 = sw - 266
+    draw.rounded_rectangle([rx0, 326, rx0 + 56, 456], radius=8, fill=(244, 63, 94))
+    draw.rounded_rectangle([rx0 + 70, 232, rx0 + 126, 456], radius=8, fill=(245, 158, 11))
+    draw.rounded_rectangle([rx0 + 140, 282, rx0 + 196, 456], radius=8, fill=(16, 185, 129))
+    draw.line([(rx0 - 6, 214), (rx0 + 202, 214)], fill=(253, 224, 71), width=6)
 
     # Central Monumental Golden Balance Scale
-    base_y = H - 52
-    top_y = 94
-    draw.ellipse([cx - 66, base_y - 16, cx + 66, base_y + 18], fill=(180, 120, 24), outline=(253, 230, 138), width=3)
-    draw.rectangle([cx - 10, top_y, cx + 10, base_y - 6], fill=(217, 155, 38))
-    draw.ellipse([cx - 16, top_y - 24, cx + 16, top_y + 8], fill=(253, 224, 71))
+    base_y = sh - 102
+    top_y = 186
+    draw.ellipse([cx - 134, base_y - 34, cx + 134, base_y + 38], fill=(180, 120, 24), outline=(253, 230, 138), width=6)
+    draw.rectangle([cx - 20, top_y, cx + 20, base_y - 12], fill=(217, 155, 38))
+    draw.ellipse([cx - 32, top_y - 48, cx + 32, top_y + 16], fill=(253, 224, 71))
 
     # Level golden beam (perfect equilibrium!)
-    lx, rx = cx - 122, cx + 122
-    by = top_y + 18
-    draw.line([(lx, by), (rx, by)], fill=(253, 224, 71), width=9)
+    lx, rx = cx - 210, cx + 210
+    by = top_y + 36
+    draw.line([(lx, by), (rx, by)], fill=(253, 224, 71), width=18)
 
     # Suspended DARE (left Cyan) & AVERE (right Gold) pans
-    pan_y = by + 114
+    pan_y = by + 230
     for px, rim_col, coin_col in ((lx, (56, 189, 248), (125, 211, 252)), (rx, (245, 158, 11), (253, 224, 71))):
-        draw.line([(px, by), (px - 42, pan_y)], fill=(235, 195, 95), width=2)
-        draw.line([(px, by), (px + 42, pan_y)], fill=(235, 195, 95), width=2)
-        draw.line([(px, by), (px, pan_y)], fill=(235, 195, 95), width=2)
+        draw.line([(px, by), (px - 78, pan_y)], fill=(235, 195, 95), width=4)
+        draw.line([(px, by), (px + 78, pan_y)], fill=(235, 195, 95), width=4)
+        draw.line([(px, by), (px, pan_y)], fill=(235, 195, 95), width=4)
         # Stacked glowing coins
         for c in range(4):
-            cy_c = pan_y - 8 - c * 11
-            draw.ellipse([px - 22, cy_c - 7, px + 22, cy_c + 7], fill=coin_col, outline=(255, 255, 255), width=1)
+            cy_c = pan_y - 16 - c * 22
+            draw.ellipse([px - 42, cy_c - 14, px + 42, cy_c + 14], fill=coin_col, outline=(255, 255, 255), width=2)
         # Pan bowl
-        draw.ellipse([px - 48, pan_y - 12, px + 48, pan_y + 16], fill=(26, 36, 56), outline=rim_col, width=4)
+        draw.ellipse([px - 90, pan_y - 24, px + 90, pan_y + 32], fill=(22, 32, 52), outline=rim_col, width=8)
 
     # Fulcrum emerald equilibrium diamond
-    draw.polygon([(cx, by - 18), (cx + 16, by), (cx, by + 18), (cx - 16, by)], fill=(52, 211, 153), outline=(255, 255, 255))
+    draw.polygon([(cx, by - 36), (cx + 32, by), (cx, by + 36), (cx - 32, by)], fill=(52, 211, 153), outline=(255, 255, 255), width=3)
 
     # Golden dust motes
-    for i in range(40):
-        sx = (i * 179 + 37) % W
-        sy = (i * 113 + 29) % H
-        rad = 2 if i % 4 == 0 else 1
+    for i in range(44):
+        sx = (i * 359 + 73) % sw
+        sy = (i * 227 + 59) % sh
+        rad = 4 if i % 4 == 0 else 2
         col = (253, 230, 138) if i % 2 == 0 else (125, 211, 252)
         draw.ellipse([sx - rad, sy - rad, sx + rad, sy + rad], fill=col)
 
-    return img
+    return img.resize((W, H), Image.Resampling.LANCZOS)
 
 
 RENDERERS = {

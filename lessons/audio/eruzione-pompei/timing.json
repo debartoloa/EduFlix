@@ -1,34 +1,34 @@
 {
   "lessonId": "eruzione-pompei",
   "baseDurationSec": 90.0,
-  "durationSec": 100.9,
+  "durationSec": 101.2,
   "timeAnchors": [
     [
       0.0,
       0.0
     ],
     [
-      17.18,
+      17.23,
       16.0
     ],
     [
-      34.08,
+      34.2,
       31.0
     ],
     [
-      51.63,
+      51.75,
       48.0
     ],
     [
-      67.08,
+      67.25,
       64.0
     ],
     [
-      83.11,
+      83.4,
       79.0
     ],
     [
-      100.9,
+      101.2,
       90.0
     ]
   ],
@@ -41,31 +41,31 @@
     },
     {
       "id": "magma",
-      "startSec": 17.18,
+      "startSec": 17.23,
       "title": "Segnali Precursori",
       "titleEn": "Precursor Signs"
     },
     {
       "id": "pliniana",
-      "startSec": 34.08,
+      "startSec": 34.2,
       "title": "Fase Pliniana",
       "titleEn": "Plinian Phase"
     },
     {
       "id": "lapilli",
-      "startSec": 51.63,
+      "startSec": 51.75,
       "title": "Pioggia di Lapilli",
       "titleEn": "Pumice Fallout"
     },
     {
       "id": "piroclastico",
-      "startSec": 67.08,
+      "startSec": 67.25,
       "title": "Flusso Piroclastico",
       "titleEn": "Pyroclastic Surge"
     },
     {
       "id": "memoria",
-      "startSec": 83.11,
+      "startSec": 83.4,
       "title": "La Memoria",
       "titleEn": "Frozen in Time"
     }
@@ -73,84 +73,84 @@
   "subtitles": [
     {
       "startSec": 0.4,
-      "endSec": 8.61,
+      "endSec": 8.66,
       "it": "Autunno del 79 dopo Cristo. Pompei è una città romana fiorente, viva e animata ai piedi del Vesuvio.",
       "en": "Autumn, 79 AD. Pompeii is a thriving, bustling Roman city at the foot of Mount Vesuvius.",
-      "audioDurationSec": 8.06
+      "audioDurationSec": 8.11
     },
     {
-      "startSec": 9.16,
-      "endSec": 16.53,
+      "startSec": 9.21,
+      "endSec": 16.58,
       "it": "Tra il Foro, i templi e le botteghe, gli abitanti non sanno che la montagna verde è in realtà un vulcano quiescente.",
       "en": "Among the Forum, temples, and shops, citizens do not realize the green mountain is a dormant volcano.",
       "audioDurationSec": 7.22
     },
     {
-      "startSec": 17.53,
-      "endSec": 25.65,
+      "startSec": 17.58,
+      "endSec": 25.77,
       "it": "In profondità la camera magmatica si pressurizza: gas intrappolati e terremoti scuotono il suolo e mettono in allarme la folla.",
       "en": "Deep underground the magma chamber builds pressure: trapped gases and tremors shake the ground and alarm the crowd.",
-      "audioDurationSec": 7.97
+      "audioDurationSec": 8.04
     },
     {
-      "startSec": 26.2,
-      "endSec": 33.43,
+      "startSec": 26.32,
+      "endSec": 33.55,
       "it": "I cittadini si fermano e alzano lo sguardo verso la cima, mentre i primi sbuffi di vapore rompono la quiete.",
       "en": "Citizens stop and look up at the summit as the first plumes of steam shatter the calm.",
       "audioDurationSec": 7.08
     },
     {
-      "startSec": 34.43,
-      "endSec": 41.78,
+      "startSec": 34.55,
+      "endSec": 41.9,
       "it": "All'improvviso esplode la fase pliniana: una colonna di cenere e gas schizza fino a trenta chilometri di altezza.",
       "en": "Suddenly the Plinian phase erupts: a column of ash and gas blasts thirty kilometers into the sky.",
       "audioDurationSec": 7.2
     },
     {
-      "startSec": 42.33,
-      "endSec": 50.98,
+      "startSec": 42.45,
+      "endSec": 51.1,
       "it": "Plinio il Giovane la descrisse simile a un pino mediterraneo; all'interno scoppiano fulmini vulcanici e la folla fugge in preda al panico.",
       "en": "Pliny the Younger compared it to a Mediterranean pine tree; volcanic lightning cracks inside as crowds flee in panic.",
       "audioDurationSec": 8.5
     },
     {
-      "startSec": 51.98,
-      "endSec": 59.11,
+      "startSec": 52.1,
+      "endSec": 59.23,
       "it": "La pressione oscura il cielo e scatena una pioggia incessante di pomice e lapilli incandescenti sui tetti della città.",
       "en": "The plume blots out the sun and unleashes a relentless hail of pumice and glowing lapilli over the rooftops.",
       "audioDurationSec": 6.98
     },
     {
-      "startSec": 59.66,
-      "endSec": 66.43,
+      "startSec": 59.78,
+      "endSec": 66.6,
       "it": "Molti cercano riparo sotto i portici del Foro, mentre il peso dei detriti fa crollare travi e solai.",
       "en": "Many rush beneath the Forum porticoes for shelter as accumulating debris crushes roofs and beams.",
-      "audioDurationSec": 6.62
+      "audioDurationSec": 6.67
     },
     {
-      "startSec": 67.43,
-      "endSec": 75.28,
+      "startSec": 67.6,
+      "endSec": 75.45,
       "it": "All'alba la colonna collassa: si genera il devastante flusso piroclastico, una nube ardente a centinaia di gradi.",
       "en": "At dawn the column collapses, unleashing a devastating pyroclastic surge hundreds of degrees hot.",
       "audioDurationSec": 7.7
     },
     {
-      "startSec": 75.83,
-      "endSec": 82.46,
+      "startSec": 76.0,
+      "endSec": 82.75,
       "it": "Corre lungo i fianchi del Vesuvio a oltre cento chilometri orari, avvolgendo Pompei in pochi istanti.",
       "en": "It races down the slopes of Vesuvius at over 100 km/h, engulfing Pompeii within moments.",
-      "audioDurationSec": 6.48
+      "audioDurationSec": 6.6
     },
     {
-      "startSec": 83.46,
-      "endSec": 91.72,
+      "startSec": 83.75,
+      "endSec": 92.01,
       "it": "La cenere vulcanica sigilla strade, templi e vite, trasformando la tragedia in una fotografia unica della storia romana.",
       "en": "Volcanic ash seals streets, temples, and lives, turning tragedy into a timeless snapshot of Roman history.",
       "audioDurationSec": 8.11
     },
     {
-      "startSec": 92.27,
-      "endSec": 99.67,
+      "startSec": 92.56,
+      "endSec": 99.96,
       "it": "Metti in pausa o muoviti liberamente in 3D per osservare il Foro, i cittadini e il cratere da ogni angolazione.",
       "en": "Pause or orbit freely in 3D to inspect the Forum, citizens, and crater from every angle.",
       "audioDurationSec": 7.25
@@ -163,65 +163,65 @@
       "gain": 0.38
     },
     {
-      "atSec": 17.18,
+      "atSec": 17.23,
       "type": "nuclear_lock",
       "gain": 0.55
     },
     {
-      "atSec": 23.38,
+      "atSec": 23.45,
       "type": "pulse",
       "gain": 0.5
     },
     {
-      "atSec": 34.08,
+      "atSec": 34.2,
       "type": "nuclear_lock",
       "gain": 0.85
     },
     {
-      "atSec": 34.39,
+      "atSec": 34.51,
       "type": "whoosh",
       "duration": 1.6,
       "gain": 0.78
     },
     {
-      "atSec": 43.16,
+      "atSec": 43.28,
       "type": "photon_emit",
       "gain": 0.55
     },
     {
-      "atSec": 48.02,
+      "atSec": 48.14,
       "type": "photon_emit",
       "gain": 0.45
     },
     {
-      "atSec": 51.63,
+      "atSec": 51.75,
       "type": "transition",
       "gain": 0.55
     },
     {
-      "atSec": 56.46,
+      "atSec": 56.59,
       "type": "whoosh",
       "duration": 1.1,
       "gain": 0.52
     },
     {
-      "atSec": 67.08,
+      "atSec": 67.25,
       "type": "nuclear_lock",
       "gain": 0.88
     },
     {
-      "atSec": 67.51,
+      "atSec": 67.68,
       "type": "whoosh",
       "duration": 2.2,
       "gain": 0.85
     },
     {
-      "atSec": 83.11,
+      "atSec": 83.4,
       "type": "orbit_hum",
       "gain": 0.48
     },
     {
-      "atSec": 96.05,
+      "atSec": 96.35,
       "type": "chime",
       "gain": 0.32
     }
@@ -241,7 +241,7 @@
       ]
     },
     {
-      "atSec": 8.59,
+      "atSec": 8.62,
       "position": [
         -4.4,
         2.5,
@@ -254,7 +254,7 @@
       ]
     },
     {
-      "atSec": 16.11,
+      "atSec": 16.15,
       "position": [
         5.4,
         3.3,
@@ -267,7 +267,7 @@
       ]
     },
     {
-      "atSec": 23.94,
+      "atSec": 24.02,
       "position": [
         -11.5,
         7.2,
@@ -280,7 +280,7 @@
       ]
     },
     {
-      "atSec": 32.95,
+      "atSec": 33.07,
       "position": [
         2.4,
         2.3,
@@ -293,7 +293,7 @@
       ]
     },
     {
-      "atSec": 38.21,
+      "atSec": 38.33,
       "position": [
         -18.5,
         12.2,
@@ -306,7 +306,7 @@
       ]
     },
     {
-      "atSec": 46.47,
+      "atSec": 46.59,
       "position": [
         3.2,
         3,
@@ -319,7 +319,7 @@
       ]
     },
     {
-      "atSec": 53.56,
+      "atSec": 53.69,
       "position": [
         -4.4,
         3.1,
@@ -332,7 +332,7 @@
       ]
     },
     {
-      "atSec": 64.18,
+      "atSec": 64.34,
       "position": [
         4.8,
         2.9,
@@ -345,7 +345,7 @@
       ]
     },
     {
-      "atSec": 70.29,
+      "atSec": 70.48,
       "position": [
         -16.5,
         10.6,
@@ -358,7 +358,7 @@
       ]
     },
     {
-      "atSec": 79.9,
+      "atSec": 80.17,
       "position": [
         7.5,
         4,
@@ -371,7 +371,7 @@
       ]
     },
     {
-      "atSec": 89.58,
+      "atSec": 89.87,
       "position": [
         -14.5,
         11.5,
@@ -384,7 +384,7 @@
       ]
     },
     {
-      "atSec": 100.9,
+      "atSec": 101.2,
       "position": [
         12.5,
         11.2,
