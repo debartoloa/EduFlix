@@ -526,6 +526,59 @@ def draw_articles_poster() -> Image.Image:
     return img.resize((W, H), Image.Resampling.LANCZOS)
 
 
+def draw_cosmos_poster() -> Image.Image:
+    # 2x supersampled CGI deep-space poster: Milky Way + Saturn + Interstellar Black Hole
+    sw, sh = W * 2, H * 2
+    img = Image.new("RGB", (sw, sh), (6, 10, 24))
+    draw = ImageDraw.Draw(img)
+
+    # Deep cosmos indigo-violet gradient
+    for y in range(sh):
+        t = y / sh
+        r = int(8 + 26 * math.sin(t * math.pi))
+        g = int(12 + 22 * math.sin(t * math.pi))
+        b = int(32 + 44 * math.sin(t * math.pi))
+        draw.line([(0, y), (sw, y)], fill=(r, g, b))
+
+    cx, cy = sw // 2, sh // 2
+    glow = Image.new("RGBA", (sw, sh), (0, 0, 0, 0))
+    gd = ImageDraw.Draw(glow)
+    # Galactic nebula diagonal wash + fiery black hole glow
+    gd.ellipse([cx - 460, cy - 160, cx + 460, cy + 160], fill=(56, 189, 248, 70))
+    gd.ellipse([cx - 260, cy - 220, cx + 260, cy + 220], fill=(245, 158, 11, 150))
+    gd.ellipse([120, 140, 440, 460], fill=(251, 191, 36, 120))
+    glow = glow.filter(ImageFilter.GaussianBlur(46))
+    img = Image.alpha_composite(img.convert("RGBA"), glow).convert("RGB")
+    draw = ImageDraw.Draw(img)
+
+    # Starfield + Milky Way band dots
+    for i in range(180):
+        sx = (i * 293 + 71) % sw
+        sy = (i * 179 + 37) % sh
+        rad = 4 if i % 9 == 0 else 2
+        col = (255, 255, 255) if i % 3 else (186, 230, 253)
+        draw.ellipse([sx - rad, sy - rad, sx + rad, sy + rad], fill=col)
+
+    # Centerpiece: Interstellar-style Black Hole + Accretion Disk + Lensing Halo
+    draw.ellipse([cx - 190, cy - 190, cx + 190, cy + 190], outline=(251, 146, 60), width=18)
+    draw.ellipse([cx - 166, cy - 166, cx + 166, cy + 166], outline=(254, 240, 138), width=8)
+    draw.ellipse([cx - 340, cy - 58, cx + 340, cy + 58], fill=(245, 158, 11), outline=(254, 240, 138), width=8)
+    draw.ellipse([cx - 152, cy - 152, cx + 152, cy + 152], fill=(4, 5, 10), outline=(255, 247, 237), width=6)
+
+    # Left foreground: Ringed Saturn
+    sx, sy = 250, 430
+    draw.ellipse([sx - 155, sy - 42, sx + 155, sy + 42], outline=(238, 220, 176), width=16)
+    draw.ellipse([sx - 78, sy - 78, sx + 78, sy + 78], fill=(220, 195, 140), outline=(180, 145, 90), width=5)
+
+    # Right foreground: Blue Earth
+    ex, ey = sw - 230, 260
+    draw.ellipse([ex - 72, ey - 72, ex + 72, ey + 72], fill=(29, 110, 194), outline=(125, 211, 252), width=6)
+    draw.ellipse([ex - 36, ey - 32, ex + 18, ey + 14], fill=(59, 161, 88))
+    draw.ellipse([ex + 4, ey + 8, ex + 44, ey + 42], fill=(59, 161, 88))
+
+    return img.resize((W, H), Image.Resampling.LANCZOS)
+
+
 RENDERERS = {
     "volcano": draw_volcano_poster,
     "atom": draw_atom_poster,
@@ -534,6 +587,8 @@ RENDERERS = {
     "nouns": draw_nouns_poster,
     "gli-articoli": draw_articles_poster,
     "articles": draw_articles_poster,
+    "viaggio-nel-cosmo": draw_cosmos_poster,
+    "cosmos": draw_cosmos_poster,
 }
 
 
