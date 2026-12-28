@@ -1,0 +1,426 @@
+{
+  "lessonId": "i-nomi",
+  "baseDurationSec": 122.0,
+  "durationSec": 138.8,
+  "timeAnchors": [
+    [
+      0.0,
+      0.0
+    ],
+    [
+      20.62,
+      18.0
+    ],
+    [
+      43.92,
+      39.0
+    ],
+    [
+      64.97,
+      59.0
+    ],
+    [
+      88.7,
+      80.0
+    ],
+    [
+      112.32,
+      101.0
+    ],
+    [
+      138.8,
+      122.0
+    ]
+  ],
+  "chapters": [
+    {
+      "id": "atelier",
+      "startSec": 0.0,
+      "title": "Cos'è il Nome",
+      "titleEn": "What Is a Noun"
+    },
+    {
+      "id": "comuni-propri",
+      "startSec": 20.62,
+      "title": "Comuni e Propri",
+      "titleEn": "Common & Proper"
+    },
+    {
+      "id": "genere-numero",
+      "startSec": 43.92,
+      "title": "Genere e Numero",
+      "titleEn": "Gender & Number"
+    },
+    {
+      "id": "concreti-astratti",
+      "startSec": 64.97,
+      "title": "Concreti e Astratti",
+      "titleEn": "Concrete & Abstract"
+    },
+    {
+      "id": "struttura",
+      "startSec": 88.7,
+      "title": "Forma dei Nomi",
+      "titleEn": "Word Structure"
+    },
+    {
+      "id": "analisi",
+      "startSec": 112.32,
+      "title": "Analisi e Sfida!",
+      "titleEn": "Analysis & Quiz!"
+    }
+  ],
+  "subtitles": [
+    {
+      "startSec": 0.4,
+      "endSec": 8.47,
+      "it": "Benvenuti nel Grande Atelier delle Parole! Oggi scopriamo la prima grande famiglia della grammatica italiana: i nomi.",
+      "en": "Welcome to the Grand Word Atelier! Today we explore the first great family of grammar: nouns.",
+      "audioDurationSec": 7.87
+    },
+    {
+      "startSec": 9.02,
+      "endSec": 19.87,
+      "it": "Il nome è la parola che dà un’identità a tutto ciò che esiste o che immaginiamo: persone, come una bambina; animali, come un gatto; e cose, come una mela o un libro.",
+      "en": "A noun is the word that names everything around us or in our imagination: people like a girl, animals like a cat, and things like an apple or a book.",
+      "audioDurationSec": 10.65
+    },
+    {
+      "startSec": 20.87,
+      "endSec": 31.67,
+      "it": "Prima regola fondamentale: il nome comune indica in modo generico persone, animali o cose, come bambina, gatto o città, e si scrive con la lettera minuscola.",
+      "en": "First golden rule: a common noun names any person, animal, or thing in general—like girl, cat, or city—and starts with a lowercase letter.",
+      "audioDurationSec": 10.6
+    },
+    {
+      "startSec": 32.22,
+      "endSec": 43.17,
+      "it": "Il nome proprio invece indica qualcuno o qualcosa di unico, come Elena, Milo oppure Roma: ricordalo sempre, il nome proprio vuole la lettera maiuscola!",
+      "en": "A proper noun names someone or something unique—like Elena, Milo, or Rome—and remember this golden rule: proper nouns always take a capital letter!",
+      "audioDurationSec": 10.75
+    },
+    {
+      "startSec": 44.17,
+      "endSec": 54.23,
+      "it": "Il nome è una parte variabile della frase: cambia nel genere, maschile o femminile, come il gatto e la gatta, e si accorda sempre con il suo articolo.",
+      "en": "Nouns change their form: in Italian they have masculine or feminine gender, like il gatto and la gatta, and always agree with their article.",
+      "audioDurationSec": 9.86
+    },
+    {
+      "startSec": 54.78,
+      "endSec": 64.22,
+      "it": "Cambia anche nel numero: al singolare indica un solo elemento, come un libro; al plurale indica tanti elementi, come i libri sullo scaffale.",
+      "en": "Nouns also change in number: singular means just one item, like one book; plural means more than one, like many books on the shelf.",
+      "audioDurationSec": 9.24
+    },
+    {
+      "startSec": 65.22,
+      "endSec": 77.32,
+      "it": "I nomi concreti indicano ciò che possiamo toccare o vedere con i cinque sensi, come una mela. I nomi astratti indicano idee ed emozioni del cuore, come amicizia, gioia e coraggio.",
+      "en": "Concrete nouns name things we experience with our five senses, like an apple. Abstract nouns name ideas and feelings, like friendship, joy, and courage.",
+      "audioDurationSec": 11.9
+    },
+    {
+      "startSec": 77.87,
+      "endSec": 87.95,
+      "it": "Esistono poi i nomi collettivi: sembrano singolari, ma indicano un intero gruppo! Proprio come uno stormo di uccelli in volo o una classe di alunni.",
+      "en": "There are also collective nouns: singular in form, yet naming a whole group! Just like a flock of birds flying together or a class of students.",
+      "audioDurationSec": 9.88
+    },
+    {
+      "startSec": 88.95,
+      "endSec": 98.96,
+      "it": "Osserviamo la forma dei nomi! Da un nome primitivo come casa nascono gli alterati: casetta se è piccola e graziosa, casona se è grandissima.",
+      "en": "Let us look at noun structure! From a root noun like house we can form altered words for size or affection, like little cottage or huge mansion.",
+      "audioDurationSec": 9.81
+    },
+    {
+      "startSec": 99.51,
+      "endSec": 111.57,
+      "it": "Dai nomi primitivi nascono anche i derivati con un nuovo significato, come libreria da libro, e i nomi composti, unendo due parole come porta più penne: portapenne!",
+      "en": "From root nouns we also build derived words with new meanings—like bookstore from book—and compound nouns by snapping two words together, like notebook or pencil case!",
+      "audioDurationSec": 11.86
+    },
+    {
+      "startSec": 112.57,
+      "endSec": 124.27,
+      "it": "Ora facciamo una vera analisi grammaticale! Guarda la parola Milo: è un nome comune o proprio? Di persona, animale o cosa? Maschile o femminile? Pensaci un secondo!",
+      "en": "Now let us do a real grammar analysis! Look at the word Milo: is it common or proper? Person, animal, or thing? Masculine or feminine? Think for a second!",
+      "audioDurationSec": 11.5
+    },
+    {
+      "startSec": 124.82,
+      "endSec": 137.59,
+      "it": "Esatto! Milo è nome proprio di animale, maschile, singolare, concreto, con la maiuscola! Metti in pausa ed esplora l’Atelier in 3D: ora sei un vero maestro dei nomi!",
+      "en": "Spot on! Milo is a proper animal noun, masculine, singular, concrete, with a capital letter! Pause and explore the 3D Atelier: you are now a true master of nouns!",
+      "audioDurationSec": 12.57
+    }
+  ],
+  "sfxCues": [
+    {
+      "atSec": 0.34,
+      "type": "chime",
+      "gain": 0.44
+    },
+    {
+      "atSec": 10.77,
+      "type": "pulse",
+      "gain": 0.36
+    },
+    {
+      "atSec": 20.62,
+      "type": "transition",
+      "gain": 0.45
+    },
+    {
+      "atSec": 32.82,
+      "type": "photon_emit",
+      "gain": 0.48
+    },
+    {
+      "atSec": 43.92,
+      "type": "transition",
+      "gain": 0.45
+    },
+    {
+      "atSec": 55.71,
+      "type": "pulse",
+      "gain": 0.42
+    },
+    {
+      "atSec": 64.97,
+      "type": "transition",
+      "gain": 0.46
+    },
+    {
+      "atSec": 71.75,
+      "type": "orbit_hum",
+      "gain": 0.38
+    },
+    {
+      "atSec": 77.97,
+      "type": "whoosh",
+      "duration": 1,
+      "gain": 0.42
+    },
+    {
+      "atSec": 88.7,
+      "type": "transition",
+      "gain": 0.45
+    },
+    {
+      "atSec": 94.32,
+      "type": "pulse",
+      "gain": 0.4
+    },
+    {
+      "atSec": 106.47,
+      "type": "nuclear_lock",
+      "gain": 0.52
+    },
+    {
+      "atSec": 112.32,
+      "type": "transition",
+      "gain": 0.48
+    },
+    {
+      "atSec": 125.18,
+      "type": "nuclear_lock",
+      "gain": 0.5
+    },
+    {
+      "atSec": 125.69,
+      "type": "chime",
+      "gain": 0.52
+    },
+    {
+      "atSec": 135.65,
+      "type": "chime",
+      "gain": 0.38
+    }
+  ],
+  "cameraKeyframes": [
+    {
+      "atSec": 0.0,
+      "position": [
+        6.4,
+        6.2,
+        23.6
+      ],
+      "target": [
+        0,
+        3.8,
+        1.8
+      ]
+    },
+    {
+      "atSec": 11.46,
+      "position": [
+        -4.2,
+        5.4,
+        21.8
+      ],
+      "target": [
+        -0.6,
+        3.6,
+        2
+      ]
+    },
+    {
+      "atSec": 20.05,
+      "position": [
+        0,
+        5.6,
+        22.8
+      ],
+      "target": [
+        0,
+        3.9,
+        1.8
+      ]
+    },
+    {
+      "atSec": 22.28,
+      "position": [
+        -2.2,
+        5.6,
+        22.4
+      ],
+      "target": [
+        0,
+        4,
+        1.8
+      ]
+    },
+    {
+      "atSec": 33.93,
+      "position": [
+        2.8,
+        5.8,
+        22.2
+      ],
+      "target": [
+        0.2,
+        4,
+        1.8
+      ]
+    },
+    {
+      "atSec": 46.02,
+      "position": [
+        -3.2,
+        5.5,
+        22.6
+      ],
+      "target": [
+        0,
+        3.9,
+        1.8
+      ]
+    },
+    {
+      "atSec": 56.55,
+      "position": [
+        3.2,
+        5.5,
+        22.6
+      ],
+      "target": [
+        0,
+        3.9,
+        1.8
+      ]
+    },
+    {
+      "atSec": 67.23,
+      "position": [
+        0,
+        5.7,
+        23
+      ],
+      "target": [
+        0,
+        4,
+        1.8
+      ]
+    },
+    {
+      "atSec": 79.09,
+      "position": [
+        -3.6,
+        6.1,
+        23.4
+      ],
+      "target": [
+        0,
+        4.2,
+        1.5
+      ]
+    },
+    {
+      "atSec": 90.95,
+      "position": [
+        -2.6,
+        5.5,
+        22.4
+      ],
+      "target": [
+        0,
+        3.9,
+        1.8
+      ]
+    },
+    {
+      "atSec": 103.32,
+      "position": [
+        2.8,
+        5.5,
+        22.4
+      ],
+      "target": [
+        0,
+        3.9,
+        1.8
+      ]
+    },
+    {
+      "atSec": 114.84,
+      "position": [
+        0,
+        5.6,
+        22.6
+      ],
+      "target": [
+        0,
+        3.9,
+        1.8
+      ]
+    },
+    {
+      "atSec": 126.82,
+      "position": [
+        -3.8,
+        6,
+        23.2
+      ],
+      "target": [
+        0,
+        3.9,
+        1.8
+      ]
+    },
+    {
+      "atSec": 138.8,
+      "position": [
+        5.4,
+        6.5,
+        23.8
+      ],
+      "target": [
+        0,
+        3.9,
+        1.8
+      ]
+    }
+  ]
+}

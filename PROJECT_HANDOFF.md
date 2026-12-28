@@ -1,34 +1,36 @@
-# PROJECT_HANDOFF.md — EduFlix
+# PROJECT_HANDOFF.md — EduFlix 3D
 
-## Stato attuale & Versione
-- **Versione pubblicata:** `v0.6.0` (tag `v0.6.0`, commit `9826b0a` su branch `main`)
-- **Repository:** https://github.com/debartoloa/EduFlix (`PUBLIC`)
-- **Deploy GitHub Pages:** https://debartoloa.github.io/EduFlix/ (impostato in `homepage` About, branch `main` / `/`, HTTPS attivo)
-- **Architettura:** PWA zero-build-step (Vanilla HTML5, CSS3, ES6+ Modules, Three.js via importmap CDN, Service Worker Network-First con cache-busting `?v=0.6.0`, IndexedDB per storico export `.webm`, upload diretto GitHub Releases con PAT locale).
-- **Lezioni in catalogo (`catalog.json`):**
-  1. `eruzione-pompei` — *L'Eruzione del Vesuvio (Pompei, 79 d.C.)* (`101.2s`, 6 capitoli, `14–18 anni`)
-  2. `struttura-atomo` — *La Struttura dell'Atomo* (`78.1s`, 5 capitoli, `11–13 anni`)
-  3. `partita-doppia` — *La Partita Doppia in Economia Aziendale* (`163.1s`, 6 capitoli, `14–18 anni`)
+## 1. Stato attuale & Versione
+- **Versione App:** `v0.8.1` (pre-release, non promossa a `v1.0.0`).
+- **Branch / Remote:** `main` → `origin` (`https://debartoloa.github.io/EduFlix/`).
+- **Architettura:** Zero-Build-Step PWA in Vanilla HTML/CSS/ES6+ JS e Three.js (`r170`), Service Worker con cache separata App/Contenuti (`eduflix-content-v1`), sincronizzazione automatica lezioni via `catalog.json` (`contentVersion` / `updatedAt`).
+- **Catalogo attivo (5 lezioni 3D):**
+  1. `i-nomi` — *I Nomi: Comuni, Propri e Analisi Grammaticale* (`Italiano`, `6–10 anni`, `2:19`, featured, `contentVersion: "2"`)
+  2. `discorso-diretto-indiretto` — *Discorso Diretto e Discorso Indiretto* (`Italiano`, `6–10 anni`, `1:58`, `contentVersion: "2"`)
+  3. `partita-doppia` — *La Partita Doppia in Economia Aziendale* (`Economia Aziendale`, `14–18 anni`, `2:44`)
+  4. `eruzione-pompei` — *L'Eruzione del Vesuvio (Pompei, 79 d.C.)* (`Storia e Geologia`, `14–18 anni`, `1:42`)
+  5. `struttura-atomo` — *La Struttura dell'Atomo* (`Fisica e Chimica`, `11–13 anni`, `1:19`)
 
-## Completato nell'ultima sessione
-- Creata da zero la PWA **EduFlix** (`v0.1.0` → `v0.6.0`): catalogo stile Netflix (header fisso, Hero animato, ricerca, filtri Materia/Età, caroselli e hover card), Player 3D a tutto schermo con **Studio HUD a 3 righe**, **Screen Wake Lock**, **Installa App**, export `.webm` in IndexedDB e upload su GitHub Releases.
-- Aggiunto **auto-hide fluido della barra Studio HUD** (`2.5s` di inattività, ricomparsa al movimento mouse/touch nel canvas) e discesa cinematografica dei sottotitoli.
-- Creata e **ricostruita graficamente in alta qualità** la lezione 3D **`lessons/eruzione-pompei.js`**: ombre `PCFSoftShadowMap`, cielo GLSL, Golfo di Napoli, Vesuvio + Monte Somma `128×110` con cratere lavico GLSL, Foro di Pompei (Tempio di Giove, Arco di Trionfo, portico est, *Thermopolium*, fontana, acquedotto), **26 cittadini romani multi-articolati**, 266 nuvole volumetriche, fulmini ramificati e flusso piroclastico (verificata in browser con 0 errori console e 0 warning WebGL).
-- Risolte definitivamente le **tempistiche audio** con `tools/sync_timings.py` (`ffprobe` → `timing.json` con `timeAnchors`, 0 overflow audio verificati in `tests/validate.mjs`).
-- Integrate **4 voci neurali italiane selezionabili** (`Giuseppe (Calda IT)`, `Isabella (Donna IT)`, `William (Baritono Multi)`, `Brian (Spot Multi)`) + `Andrew (EN • Neural)` per `struttura-atomo` e `eruzione-pompei`, e aggiornati `tools/generate_voiceover.py` e `lessons/_template.js`.
-- Risolte definitivamente le **anteprime card** con poster PNG 16:9 (`640×360`), script `tools/verify_thumbnails.py` e cache-busting `?v=` sugli ES module import.
-- Creato il **flusso rapido per nuove lezioni**: `AGENTS.md`, `lessons/_template.js` e regola rapida in cima a `LESSON_SPEC.md`.
-- Aggiornata anche la skill globale `pwa/SKILL.md` con la regola di chiedere sempre l'abilitazione di GitHub Pages e compilare `--homepage` nell'About.
-- Test CLI: `node tests/validate.mjs` **78/78 passed** (ultima release pushata `v0.6.0`).
+## 2. Completato nell'ultima sessione
+- **Nuova lezione 3D `lessons/i-nomi.js` (Scuola Primaria, Nuove Indicazioni Nazionali):**
+  - Ambientazione CGI **Grande Atelier delle Parole** al tramonto dorato (cielo GLSL, lanterne in ottone, pavimento intarsiato PBR, rim light, lucciole dorate).
+  - 6 capitoli completi: *Cos'è il Nome*, *Comuni e Propri* (regola della Maiuscola + Corona Dorata su Milo + mini-Colosseo di Roma), *Genere e Numero* (concordanza articolo-nome, gatto/gatta, 1 vs 3 libri), *Concreti e Astratti* (+ nomi collettivi con stormo di 7 uccellini in volo), *Forma dei Nomi* (primitivi, alterati *casetta/casona*, derivati, composti *PORTA+PENNE*), *Analisi e Sfida!* (analisi grammaticale guidata su *Milo* + esempio bonus *i libri* + coriandoli).
+  - 12 sottotitoli bilingui IT/EN con aggiornamento istantaneo di lavagne e targhette 3D anche in pausa, 16 cue SFX Web Audio e 14 keyframe camera.
+- **Audio neurale locale Kokoro + sync esatto:**
+  - Generati 36 clip MP3 masterizzati (`-16 LUFS`) per `Sara (Kokoro IT • Maestra)`, `Nicola (Kokoro IT • Maestro)` e `Michael (Kokoro EN)`.
+  - Generato `lessons/audio/i-nomi/timing.json` (`138.8s`, `0` overflow audio, `0` sovrapposizioni capitolo/voce).
+- **Catalogo, preview & poster:**
+  - Aggiornati `catalog.json`, `js/catalog.js` (animazione `nouns` nell'Hero e nelle card), `tools/verify_thumbnails.py` (poster supersampled `assets/thumbnails/i-nomi.png` 640×360) e `README.md`.
+- **Nessuna modifica a `APP_VERSION`, `sw.js`, `index.html`, `js/app.js` o `css/style.css`** (nel rispetto di `AGENTS.md`).
+- **Verifiche superate:**
+  - `node tests/validate.mjs`: **102 passed, 0 failed**.
+  - Verifica visiva browser `1280×800`: Hero Banner, card poster, tutti i 6 capitoli 3D, cambio lingua IT/EN in pausa e banner automatico *"Nuove lezioni disponibili!"* — **0 errori console, 0 richieste HTTP fallite**.
 
-## Problemi noti / Attenzioni operative
-- Nel working tree risultano **3 file modificati non committati** (da lavorazione parallela su `partita-doppia`):
-  - `js/player.js`
-  - `lessons/partita-doppia.js`
-  - `lessons/audio/partita-doppia/timing.json`
-- Per `partita-doppia`, generare/completare le tracce audio `brian` e `william` (se ancora mancanti) e poi eseguire `python tools/sync_timings.py --lesson partita-doppia`.
+## 3. Problemi noti / Attenzioni operative
+- Nel player a risoluzione `1280×800` la parte destra della riga 1 (`Esporta Video`) e della 6ª pill capitolo nello Studio HUD risultano leggermente tagliate per larghezza viewport (comportamento preesistente dello Studio HUD, non toccato per rispettare il vincolo `AGENTS.md`).
+- Le voci locali Kokoro in `generate_voiceover.py` girano su CPU in modo offline (~5 min per 3 voci × 12 cue); per voci Gemini TTS è necessaria `GEMINI_API_KEY` in `.env.local`.
 
-## Prossimi passi prioritari
-1. Verificare, validare (`node tests/validate.mjs`) e committare le modifiche pendenti in `js/player.js`, `lessons/partita-doppia.js` e `lessons/audio/partita-doppia/timing.json`.
-2. Completare le 4 voci neurali italiane (`Giuseppe`, `Isabella`, `William`, `Brian`) su `partita-doppia` lanciando `python tools/generate_voiceover.py --lesson partita-doppia` e `python tools/sync_timings.py --lesson partita-doppia`.
-3. Per ogni nuova lezione 3D, aprire una chat dedicata e leggere **solo** `LESSON_SPEC.md`, `lessons/_template.js` e `catalog.json` (come indicato in `AGENTS.md`).
+## 4. Prossimi passi prioritari
+1. Proseguire il percorso di grammatica per la scuola primaria (`6–10 anni`) con nuove lezioni 3D (es. **Gli Articoli** oppure **Gli Aggettivi**).
+2. Opzionale: ottimizzare la compattezza/scroll orizzontale dello Studio HUD a `1280px` affinché il pulsante `Esporta Video` e l'ultima pill capitolo siano sempre completamente visibili.
+3. Solo su conferma esplicita dopo test completi su dispositivi mobili/desktop, valutare il passaggio da `v0.x.x` a `v1.0.0`.

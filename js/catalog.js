@@ -411,6 +411,77 @@ function drawDialogueGraphic(ctx, w, h, t, options = {}) {
   }
 }
 
+function drawNounsGraphic(ctx, w, h, t, options = {}) {
+  const cx = options.cx ?? w * 0.52;
+  const cy = options.cy ?? h * 0.52;
+  const baseR = options.radius ?? Math.min(w, h) * 0.34;
+
+  // Golden-hour Atelier radial backdrop
+  const sky = ctx.createRadialGradient(cx, cy * 0.8, baseR * 0.12, cx, cy, Math.max(w, h) * 0.78);
+  sky.addColorStop(0, 'rgba(251, 191, 36, 0.36)');
+  sky.addColorStop(0.42, 'rgba(124, 58, 237, 0.18)');
+  sky.addColorStop(0.75, '#141B30');
+  sky.addColorStop(1, '#090D18');
+  ctx.fillStyle = sky;
+  ctx.fillRect(0, 0, w, h);
+
+  // Subtle brass compass ring
+  ctx.strokeStyle = 'rgba(251, 191, 36, 0.24)';
+  ctx.lineWidth = Math.max(1.5, baseR * 0.018);
+  ctx.beginPath();
+  ctx.ellipse(cx, cy + baseR * 0.28, baseR * 1.25, baseR * 0.42, 0, 0, Math.PI * 2);
+  ctx.stroke();
+
+  // Floating Golden Crown above center
+  const crownBob = Math.sin(t * 2.4) * baseR * 0.06;
+  const cyC = cy - baseR * 0.44 + crownBob;
+  ctx.fillStyle = '#FBBF24';
+  ctx.strokeStyle = '#B45309';
+  ctx.lineWidth = Math.max(2, baseR * 0.025);
+  ctx.beginPath();
+  ctx.moveTo(cx - baseR * 0.34, cyC + baseR * 0.14);
+  ctx.lineTo(cx - baseR * 0.4, cyC - baseR * 0.2);
+  ctx.lineTo(cx - baseR * 0.16, cyC - baseR * 0.02);
+  ctx.lineTo(cx, cyC - baseR * 0.28);
+  ctx.lineTo(cx + baseR * 0.16, cyC - baseR * 0.02);
+  ctx.lineTo(cx + baseR * 0.4, cyC - baseR * 0.2);
+  ctx.lineTo(cx + baseR * 0.34, cyC + baseR * 0.14);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  // Two clean compact floating pill cards (COMUNI left, PROPRI right — zero edge clipping!)
+  const bw = baseR * 0.82;
+  const bh = baseR * 0.44;
+  const drawCard = (px, py, bg, stroke, title, tc) => {
+    ctx.fillStyle = bg;
+    ctx.strokeStyle = stroke;
+    ctx.lineWidth = Math.max(2, baseR * 0.026);
+    ctx.beginPath();
+    ctx.roundRect(px - bw / 2, py - bh / 2, bw, bh, baseR * 0.12);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = tc;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.font = `800 ${Math.max(10, Math.round(baseR * 0.15))}px Montserrat, sans-serif`;
+    ctx.fillText(title, px, py + 1);
+  };
+
+  drawCard(cx - baseR * 0.62, cy + baseR * 0.18 + Math.sin(t * 2.0) * baseR * 0.04, 'rgba(236, 253, 245, 0.94)', '#10B981', 'comuni', '#065F46');
+  drawCard(cx + baseR * 0.62, cy + baseR * 0.18 + Math.cos(t * 2.0) * baseR * 0.04, 'rgba(255, 251, 235, 0.94)', '#F59E0B', 'Propri!', '#B45309');
+
+  // Floating golden fireflies
+  for (let i = 0; i < 24; i += 1) {
+    const sx = (((i * 191 + t * (10 + (i % 4) * 4)) % w) + w) % w;
+    const sy = (((i * 137 - t * (12 + (i % 5) * 4)) % h) + h) % h;
+    ctx.fillStyle = i % 2 === 0 ? 'rgba(254, 240, 138, 0.8)' : 'rgba(196, 181, 253, 0.72)';
+    ctx.beginPath();
+    ctx.arc(sx, sy, i % 3 === 0 ? 2.6 : 1.5, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
+
 function drawThemePreview(ctx, w, h, t, theme, options = {}) {
   if (theme === 'volcano') {
     drawVolcanoGraphic(ctx, w, h, t, options);
@@ -418,6 +489,8 @@ function drawThemePreview(ctx, w, h, t, theme, options = {}) {
     drawAccountingGraphic(ctx, w, h, t, options);
   } else if (theme === 'dialogue') {
     drawDialogueGraphic(ctx, w, h, t, options);
+  } else if (theme === 'nouns') {
+    drawNounsGraphic(ctx, w, h, t, options);
   } else {
     drawAtomGraphic(ctx, w, h, t, options);
   }

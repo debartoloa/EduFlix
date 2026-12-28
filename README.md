@@ -58,7 +58,8 @@ AGY-EDUFLIX/
 │   ├── struttura-atomo.js            # Pilot 3D lesson: Carbon-12 Atom (11–13 anni)
 │   ├── eruzione-pompei.js            # High-school 3D documentary: Vesuvius & Pompeii 79 AD (14–18 anni)
 │   ├── partita-doppia.js             # High-school 3D lesson: Double-Entry Bookkeeping (Economia Aziendale, 14–18 anni)
-│   └── discorso-diretto-indiretto.js # Primary-school 3D lesson: Direct & Indirect Speech (Italiano, 6–10 anni)
+│   ├── discorso-diretto-indiretto.js # Primary-school 3D lesson: Direct & Indirect Speech (Italiano, 6–10 anni)
+│   └── i-nomi.js                     # Primary-school 3D CGI lesson: Nouns & Grammar Analysis (Italiano, 6–10 anni)
 ├── tools/
 │   ├── generate_voiceover.py # Multi-engine voiceover generator (Gemini TTS / Kokoro ONNX / edge-tts + FFmpeg mastering)
 │   ├── voice_audition.py     # Side-by-side teacher voice comparison + HTML player

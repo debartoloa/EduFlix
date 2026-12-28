@@ -358,11 +358,106 @@ def draw_dialogue_poster() -> Image.Image:
     return img.resize((W, H), Image.Resampling.LANCZOS)
 
 
+def draw_nouns_poster() -> Image.Image:
+    # 2x supersampled golden-hour storybook atelier poster for "I Nomi"
+    sw, sh = W * 2, H * 2
+    img = Image.new("RGB", (sw, sh), (30, 78, 140))
+    draw = ImageDraw.Draw(img)
+
+    # Golden-hour sky gradient (sapphire top -> warm peach horizon)
+    for y in range(sh):
+        t = y / sh
+        if t < 0.72:
+            u = t / 0.72
+            r = int(28 + u * 218)
+            g = int(76 + u * 134)
+            b = int(146 + u * 28)
+        else:
+            r, g, b = 59, 122, 71
+        draw.line([(0, y), (sw, y)], fill=(r, g, b))
+
+    # Warm sun & crown golden halo
+    cx = sw // 2
+    glow = Image.new("RGBA", (sw, sh), (0, 0, 0, 0))
+    gd = ImageDraw.Draw(glow)
+    gd.ellipse([cx - 320, 40, cx + 320, 560], fill=(253, 224, 71, 130))
+    gd.ellipse([cx - 170, 110, cx + 170, 390], fill=(245, 158, 11, 150))
+    gd.ellipse([90, 260, 400, 560], fill=(168, 85, 247, 105))
+    glow = glow.filter(ImageFilter.GaussianBlur(48))
+    img = Image.alpha_composite(img.convert("RGBA"), glow).convert("RGB")
+    draw = ImageDraw.Draw(img)
+
+    # Rolling hills + circular golden-rimmed Atelier terrace
+    draw.ellipse([-180, sh - 270, 740, sh + 220], fill=(47, 107, 62))
+    draw.ellipse([540, sh - 260, sw + 180, sh + 240], fill=(37, 94, 52))
+    draw.ellipse([140, sh - 205, sw - 140, sh + 165], fill=(214, 174, 122), outline=(217, 155, 38), width=10)
+
+    # Left card: NOMI COMUNI (Emerald — apple & book icons)
+    draw.rounded_rectangle([68, 154, 412, 476], radius=34, fill=(236, 253, 245), outline=(5, 150, 105), width=9)
+    draw.rounded_rectangle([108, 184, 372, 248], radius=18, fill=(5, 150, 105))
+    # Organic red apple icon inside left card
+    draw.ellipse([172, 286, 308, 418], fill=(220, 38, 38), outline=(153, 27, 27), width=4)
+    draw.ellipse([204, 308, 242, 344], fill=(252, 165, 165))
+    draw.rectangle([234, 258, 248, 294], fill=(120, 53, 15))
+    draw.ellipse([246, 262, 294, 292], fill=(34, 197, 94))
+
+    # Right card: NOMI ASTRATTI & COLLETTIVI (Violet translucent orb + golden sparkles)
+    draw.rounded_rectangle([sw - 412, 154, sw - 68, 476], radius=34, fill=(245, 243, 255), outline=(124, 58, 237), width=9)
+    draw.rounded_rectangle([sw - 372, 184, sw - 108, 248], radius=18, fill=(124, 58, 237))
+    # Crystal sphere with glowing ruby heart/diamond
+    ox, oy = sw - 240, 356
+    draw.ellipse([ox - 78, oy - 78, ox + 78, oy + 78], fill=(196, 181, 253), outline=(139, 92, 246), width=6)
+    draw.polygon([(ox, oy - 42), (ox + 36, oy), (ox, oy + 42), (ox - 36, oy)], fill=(244, 63, 94), outline=(255, 255, 255), width=3)
+
+    # Centerpiece: Cute Ginger Tabby Cat "MILO" + Floating Golden Capital Crown!
+    # Golden Crown above Milo
+    draw.polygon(
+        [
+            (cx - 88, 210), (cx - 102, 122), (cx - 44, 168), (cx, 102),
+            (cx + 44, 168), (cx + 102, 122), (cx + 88, 210),
+        ],
+        fill=(251, 191, 36),
+        outline=(180, 83, 9),
+        width=7,
+    )
+    for gx, gy in ((cx - 102, 118), (cx, 98), (cx + 102, 118)):
+        draw.ellipse([gx - 12, gy - 12, gx + 12, gy + 12], fill=(225, 29, 72), outline=(255, 255, 255), width=2)
+
+    # Milo body & head
+    my = sh - 175
+    draw.ellipse([cx - 86, my - 26, cx + 86, my + 106], fill=(234, 140, 26), outline=(154, 52, 18), width=5)
+    # Ears
+    draw.polygon([(cx - 84, my - 110), (cx - 98, my - 196), (cx - 28, my - 146)], fill=(245, 158, 11), outline=(154, 52, 18), width=5)
+    draw.polygon([(cx + 84, my - 110), (cx + 98, my - 196), (cx + 28, my - 146)], fill=(245, 158, 11), outline=(154, 52, 18), width=5)
+    # Head
+    draw.ellipse([cx - 96, my - 166, cx + 96, my - 4], fill=(245, 158, 11), outline=(154, 52, 18), width=5)
+    # Emerald eyes & cute pink nose
+    draw.ellipse([cx - 46, my - 104, cx - 18, my - 76], fill=(5, 150, 105))
+    draw.ellipse([cx + 18, my - 104, cx + 46, my - 76], fill=(5, 150, 105))
+    draw.ellipse([cx - 36, my - 98, cx - 26, my - 88], fill=(17, 24, 39))
+    draw.ellipse([cx + 28, my - 98, cx + 38, my - 88], fill=(17, 24, 39))
+    draw.polygon([(cx - 14, my - 66), (cx + 14, my - 66), (cx, my - 50)], fill=(244, 114, 182))
+    # Red collar + gold medal
+    draw.rounded_rectangle([cx - 64, my - 14, cx + 64, my + 12], radius=12, fill=(220, 38, 38))
+    draw.ellipse([cx - 22, my + 2, cx + 22, my + 46], fill=(251, 191, 36), outline=(180, 83, 9), width=4)
+
+    # Floating golden fireflies
+    for i in range(34):
+        sx = (i * 317 + 67) % sw
+        sy = (i * 193 + 51) % int(sh * 0.8)
+        rad = 6 if i % 4 == 0 else 4
+        col = (254, 240, 138) if i % 2 == 0 else (255, 255, 255)
+        draw.ellipse([sx - rad, sy - rad, sx + rad, sy + rad], fill=col)
+
+    return img.resize((W, H), Image.Resampling.LANCZOS)
+
+
 RENDERERS = {
     "volcano": draw_volcano_poster,
     "atom": draw_atom_poster,
     "accounting": draw_accounting_poster,
     "dialogue": draw_dialogue_poster,
+    "nouns": draw_nouns_poster,
 }
 
 
