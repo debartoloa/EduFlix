@@ -1,7 +1,7 @@
 # AGENTS.md — EduFlix Workspace Rules
 
 > **Per creare una nuova lezione 3D**, leggi **SOLO**:
-> 1. `LESSON_SPEC.md`
+> 1. `LESSON_SPEC.md` (segui rigorosamente la **Pipeline a 4 Fasi**: Piano e Storyboard `lessons/<slug>_plan.md` → Auto-revisione → Costruzione 3D senza personaggi umani complessi → Polish mirato)
 > 2. `lessons/_template.js`
 > 3. `catalog.json`
 >

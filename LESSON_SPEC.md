@@ -4,7 +4,48 @@
 > Per creare una nuova lezione, leggi **SOLO** questo file (`LESSON_SPEC.md`), `lessons/_template.js` e `catalog.json`.
 > **Non esplorare né modificare** `app.js`, `style.css`, `index.html` o le altre lezioni esistenti, a meno che non sia esplicitamente richiesto per risolvere un bug.
 
-Ogni lezione EduFlix è un **modulo ES6 autonomo** salvato in `lessons/<slug>.js` (partendo da `lessons/_template.js`) e registrato nel catalogo centrale `catalog.json`. Questo documento definisce il contratto tecnico obbligatorio da seguire ogni volta che si aggiunge una nuova lezione 3D.
+Ogni lezione EduFlix è un **modulo ES6 autonomo** salvato in `lessons/<slug>.js` (partendo da `lessons/_template.js`), progettato tramite un piano dedicato `lessons/<slug>_plan.md` e registrato nel catalogo centrale `catalog.json`. Questo documento definisce la pipeline operativa e il contratto tecnico obbligatorio da seguire ogni volta che si aggiunge una nuova lezione 3D.
+
+---
+
+## 0. Pipeline Obbligatoria a 4 Fasi
+
+Per ogni nuova lezione 3D segui rigorosamente queste **4 fasi in sequenza** (senza saltare direttamente al codice):
+
+### Fase 1 — Piano e Storyboard (`lessons/<slug>_plan.md`)
+**Non scrivere ancora alcun codice 3D in questa fase.** Crea il file `lessons/<slug>_plan.md` includendo:
+1. **Verifica dei fatti:** fonti, dati numerici, date, terminologia corretta e adattamento alla fascia d'età.
+2. **Script completo:** divisione in capitoli con testo esatto per voce narrante e sottotitoli (IT + EN).
+3. **Storyboard per ogni inquadratura:**
+   - Ambiente, profondità, atmosfera (nebbia, particelle, sfondo/shader).
+   - Soggetti 3D, sezioni e meccanismi chiave.
+   - Materiali procedurali, trasparenze e dettagli visivi.
+   - Luci cinematografiche (luce chiave, rim light, luci d'accento colorate, ombre morbide).
+   - Movimenti di camera (`cameraKeyframes` con inquadrature d'insieme e passaggi ravvicinati).
+   - Effetti sonori (`sfxCues`) sincronizzati ai momenti visivi chiave.
+
+### Fase 2 — Auto-revisione editoriale
+Rileggi criticamente `lessons/<slug>_plan.md` prima di costruire e correggi eventuali punti deboli su:
+- **Correttezza didattica:** chiarezza espositiva, progressione logica, assenza di semplificazioni fuorvianti o errori fattuali.
+- **Ritmo:** durata equilibrata delle battute vocali, pause naturali tra concetti e capitoli, coerenza con la fascia d'età.
+- **Varietà visiva delle inquadrature:** evita campi fissi o ripetitivi; alterna totali, movimenti laterali, dettagli ravvicinati e transizioni fluide.
+
+Registra brevemente le correzioni apportate in fondo a `lessons/<slug>_plan.md` (sezione *Esito auto-revisione*).
+
+### Fase 3 — Costruzione 3D (solo dopo il piano approvato/revisionato)
+1. Realizza `lessons/<slug>.js` rispettando fedelmente il piano e curando:
+   - Atmosfera viva e contestualizzata (profondità, particelle fluttuanti, nebbia leggera o bagliore di sfondo).
+   - Shader e materiali procedurali (`CanvasTexture`, trasparenze, riflessi metallici/vetrosi o superfici organiche credibili).
+   - Illuminazione cinematografica a più punti (chiave, rim light, luci d'accento colorate) con ombre morbide.
+   - Micro-animazioni continue ed elementi secondari per tenere viva la scena.
+   - **Divieto di modellazione umana complessa in codice:** *non tentare di modellare personaggi umani complessi tramite primitive JS*; concentrati su meccanismi, ambienti, sezioni, architetture e concetti 3D dove il codice eccelle (eventuali figure secondarie devono restare assenti o puramente schematiche/iconiche se indispensabili).
+2. Genera le voci (`python tools/generate_voiceover.py --lesson <slug>`) e sincronizza le tempistiche (`python tools/sync_timings.py --lesson <slug>`).
+3. Registra la lezione in `catalog.json` (`updatedAt` / `contentVersion`, **senza** toccare `APP_VERSION` né `sw.js`).
+
+### Fase 4 — Polish mirato
+Quando l'utente segnala un difetto visivo, tecnico o di regia:
+- Intervieni **esclusivamente su quell'aspetto** (singolo shader, luce, camera keyframe, materiale, ritmo o cue).
+- **Lascia intatto tutto il resto** della scena, dello script e del catalogo per evitare regressioni.
 
 ---
 
@@ -123,10 +164,12 @@ export const manifest = {
 
 ## 4. Checklist Pre-Consegna di una Nuova Lezione
 
-1. `node --check lessons/<slug>.js` passa senza errori.
-2. Tutte le geometrie, materiali e `CanvasTexture` sono tracciati e liberati in `dispose()`.
-3. `cameraKeyframes` coprono da `0` a `durationSec` senza tagli bruschi.
-4. `subtitles` sono presenti in italiano (e idealmente inglese) senza sovrapposizioni temporali.
-5. `sfxCues` sono allineati ai momenti visivi chiave della lezione.
-6. La voce corrispondente è registrata in `catalog.json` con `durationSec`, `chapterCount` e `updatedAt` (e opzionalmente `contentVersion` quando aggiorni una lezione esistente).
-7. **NON incrementare `APP_VERSION` e NON modificare `sw.js`** quando aggiungi o aggiorni solo una lezione: EduFlix rileva automaticamente le modifiche in `catalog.json` e scarica i nuovi contenuti nella cache dedicata `eduflix-content-v1`.
+1. `lessons/<slug>_plan.md` è completo (verifica fatti, script, storyboard inquadrature) e contiene la sezione *Esito auto-revisione* (Fasi 1 e 2 completate prima del codice).
+2. `node --check lessons/<slug>.js` passa senza errori.
+3. La scena rispetta la qualità CGI (atmosfera, materiali/shader procedurali, luci a più punti con ombre morbide, micro-animazioni) senza personaggi umani complessi modellati in codice.
+4. Tutte le geometrie, materiali e `CanvasTexture` sono tracciati e liberati in `dispose()`.
+5. `cameraKeyframes` coprono da `0` a `durationSec` senza tagli bruschi e con buona varietà di inquadrature.
+6. `subtitles` sono presenti in italiano (e idealmente inglese) senza sovrapposizioni temporali.
+7. `sfxCues` sono allineati ai momenti visivi chiave della lezione.
+8. La voce corrispondente è registrata in `catalog.json` con `durationSec`, `chapterCount` e `updatedAt` (e opzionalmente `contentVersion` quando aggiorni una lezione esistente).
+9. **NON incrementare `APP_VERSION` e NON modificare `sw.js`** quando aggiungi o aggiorni solo una lezione: EduFlix rileva automaticamente le modifiche in `catalog.json` e scarica i nuovi contenuti nella cache dedicata `eduflix-content-v1`.
