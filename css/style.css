@@ -818,10 +818,28 @@ a:hover {
   overflow: hidden;
 }
 
-.lesson-card-media canvas {
+.lesson-card-media .card-thumb {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.lesson-card-media .card-preview-canvas {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   display: block;
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.lesson-card:hover .lesson-card-media .card-preview-canvas,
+.lesson-card:focus-within .lesson-card-media .card-preview-canvas {
+  opacity: 1;
 }
 
 .card-duration-badge {

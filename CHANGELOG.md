@@ -5,6 +5,16 @@ All notable changes to **EduFlix** will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.1] - 2026-12-28
+
+### Fixed
+- Fixed stale cached `js/catalog.js` causing wrong card preview (atom shown on Pompeii card) by adding explicit `?v=0.3.1` cache-busting on ES module imports across `js/app.js`, `js/player.js`, and `js/catalog.js`.
+
+### Added
+- Static 16:9 PNG poster thumbnails (`assets/thumbnails/eruzione-pompei.png`, `assets/thumbnails/struttura-atomo.png`) rendered immediately in catalog cards with smooth hover canvas micro-preview overlay.
+- Reusable pre-publish script `tools/verify_thumbnails.py` that verifies and auto-regenerates missing or invalid lesson thumbnails.
+- Automated thumbnail integrity checks in `tests/validate.mjs`.
+
 ## [0.3.0] - 2026-12-28
 
 ### Added

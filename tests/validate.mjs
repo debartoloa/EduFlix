@@ -160,17 +160,17 @@ for (const rel of jsFiles) {
 }
 
 // 6. Version consistency
-console.log('\n6) Version consistency (0.3.0)');
+console.log('\n6) Version consistency (0.3.1)');
 const versionChecks = [
-  ['js/config.js', /APP_VERSION\s*=\s*'0\.3\.0'/],
-  ['sw.js', /APP_VERSION\s*=\s*'0\.3\.0'/],
-  ['index.html', /v0\.3\.0/],
-  ['CHANGELOG.md', /\[0\.3\.0\]/],
-  ['README.md', /v0\.3\.0/],
+  ['js/config.js', /APP_VERSION\s*=\s*'0\.3\.1'/],
+  ['sw.js', /APP_VERSION\s*=\s*'0\.3\.1'/],
+  ['index.html', /v0\.3\.1/],
+  ['CHANGELOG.md', /\[0\.3\.1\]/],
+  ['README.md', /v0\.3\.1/],
 ];
 for (const [rel, re] of versionChecks) {
-  if (re.test(readText(rel))) ok(`Version 0.3.0 found in ${rel}`);
-  else fail(`Version 0.3.0 missing or mismatched in ${rel}`);
+  if (re.test(readText(rel))) ok(`Version 0.3.1 found in ${rel}`);
+  else fail(`Version 0.3.1 missing or mismatched in ${rel}`);
 }
 
 // 7. Lesson module contracts & audio timing verification
@@ -190,6 +190,13 @@ for (const slug of ['struttura-atomo', 'eruzione-pompei']) {
     else fail(`${timingRel}: ${overflows.length} cue(s) overflow their subtitle window!`);
   } else {
     fail(`Missing ${timingRel} (run python tools/sync_timings.py --lesson ${slug})`);
+  }
+  const thumbRel = `assets/thumbnails/${slug}.png`;
+  const thumbSize = fs.existsSync(path.join(ROOT, thumbRel)) ? readPngSize(thumbRel) : null;
+  if (thumbSize && thumbSize.w === 640 && thumbSize.h === 360) {
+    ok(`${thumbRel}: valid 16:9 poster (${thumbSize.w}x${thumbSize.h})`);
+  } else {
+    fail(`Missing or invalid ${thumbRel} (run python tools/verify_thumbnails.py)`);
   }
 }
 

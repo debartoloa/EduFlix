@@ -1,4 +1,4 @@
-const APP_VERSION = '0.3.0';
+const APP_VERSION = '0.3.1';
 const CACHE_NAME = `eduflix-v${APP_VERSION}`;
 
 const PRECACHE_URLS = [
@@ -20,6 +20,8 @@ const PRECACHE_URLS = [
   './lessons/struttura-atomo.js',
   './lessons/eruzione-pompei.js',
   './assets/img/logo.png',
+  './assets/thumbnails/eruzione-pompei.png',
+  './assets/thumbnails/struttura-atomo.png',
   './assets/icons/icon-192.png',
   './assets/icons/icon-512.png',
   './assets/icons/icon-maskable-192.png',

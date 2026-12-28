@@ -1,3 +1,5 @@
+import { APP_VERSION } from './config.js?v=0.3.1';
+
 function drawAtomGraphic(ctx, w, h, t, options = {}) {
   const cx = options.cx ?? w * 0.5;
   const cy = options.cy ?? h * 0.5;
@@ -570,13 +572,25 @@ export class CatalogManager {
     const media = document.createElement('div');
     media.className = 'lesson-card-media';
 
+    const theme = lesson.previewTheme || 'atom';
+    const thumbImg = document.createElement('img');
+    thumbImg.className = 'card-thumb';
+    thumbImg.src = lesson.thumbnail
+      ? `${lesson.thumbnail}?v=${APP_VERSION}`
+      : `./assets/thumbnails/${lesson.id}.png?v=${APP_VERSION}`;
+    thumbImg.alt = lesson.title;
+    thumbImg.loading = 'lazy';
+    thumbImg.width = 640;
+    thumbImg.height = 360;
+    media.appendChild(thumbImg);
+
     const canvas = document.createElement('canvas');
+    canvas.className = 'card-preview-canvas';
     canvas.width = 480;
     canvas.height = 270;
     media.appendChild(canvas);
 
     const ctx = canvas.getContext('2d');
-    const theme = lesson.previewTheme || 'atom';
     if (ctx) {
       drawThemePreview(ctx, canvas.width, canvas.height, 0.8, theme, {
         radius: 78,
