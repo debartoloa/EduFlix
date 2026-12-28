@@ -1,6 +1,6 @@
 {
   "id": "./",
-  "name": "EduFlix — Lezioni 3D Interattive",
+  "name": "EduFlix",
   "short_name": "EduFlix",
   "description": "Interactive 3D school video-lesson streaming platform powered by Three.js.",
   "start_url": "./",

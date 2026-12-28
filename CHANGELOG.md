@@ -5,6 +5,15 @@ All notable changes to **EduFlix** will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.8.3] - 2026-12-28
+
+### Changed
+- **Shortened PWA app name:** Set `manifest.json` `name` and `index.html` `<title>` / `application-name` to `"EduFlix"` so installed shortcuts stay concise.
+- **Updated `viaggio-nel-cosmo` thumbnail (`contentVersion: 3`):** Replaced the flat vector placeholder with a photorealistic 16:9 CGI space poster (`640×360`).
+
+### Fixed
+- **Voice selector filtered to available voices only:** When a lesson has recorded neural audio tracks (`audioTracks`) for the active language, `#hud-voice-select` now shows only those real tracks (no `"Voce auto"` and no unrecorded browser Web Speech API voices). When falling back to browser TTS (no recorded track for that language), voices are now filtered to match the active language (`it` / `en`) instead of listing every system language.
+
 ## [0.8.2] - 2026-12-28
 
 ### Fixed

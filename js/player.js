@@ -1,9 +1,9 @@
-import * as THREE from 'three';
+﻿import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { APP_VERSION, EXPORT_PRESETS, getLessonRevision } from './config.js?v=0.8.2';
-import { PLAYER_STATES, PLAYER_TRANSITIONS, StateMachine } from './fsm.js?v=0.8.2';
-import { AudioEngine } from './audio-engine.js?v=0.8.2';
-import { VideoExporter } from './exporter.js?v=0.8.2';
+import { APP_VERSION, EXPORT_PRESETS, getLessonRevision } from './config.js?v=0.8.3';
+import { PLAYER_STATES, PLAYER_TRANSITIONS, StateMachine } from './fsm.js?v=0.8.3';
+import { AudioEngine } from './audio-engine.js?v=0.8.3';
+import { VideoExporter } from './exporter.js?v=0.8.3';
 
 function easeInOutCubic(t) {
   return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
@@ -313,12 +313,16 @@ export class LessonPlayer {
     const prev = this.audio.voiceURI;
     select.innerHTML = '';
 
-    const defaultOpt = document.createElement('option');
-    defaultOpt.value = '';
-    defaultOpt.textContent = this.audio.speechSupported ? 'Voce auto' : 'Sintesi non disp.';
-    select.appendChild(defaultOpt);
-
     const voices = this.audio.getVoicesForLang(this.audio.lang);
+    const onlyNeural = voices.length > 0 && voices.every((v) => v.isNeural);
+
+    if (!onlyNeural) {
+      const defaultOpt = document.createElement('option');
+      defaultOpt.value = '';
+      defaultOpt.textContent = this.audio.speechSupported ? 'Voce auto' : 'Sintesi non disp.';
+      select.appendChild(defaultOpt);
+    }
+
     voices.slice(0, 24).forEach((v) => {
       const opt = document.createElement('option');
       opt.value = v.voiceURI;
@@ -329,6 +333,10 @@ export class LessonPlayer {
 
     if (prev && [...select.options].some((o) => o.value === prev)) {
       select.value = prev;
+    } else if (onlyNeural && this.audio._activeTrackId && [...select.options].some((o) => o.value === this.audio._activeTrackId)) {
+      select.value = this.audio._activeTrackId;
+    } else if (onlyNeural) {
+      select.value = voices[0].voiceURI;
     }
   }
 

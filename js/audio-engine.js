@@ -189,11 +189,20 @@ export class AudioEngine {
       isNeural: true,
     }));
 
-    const browserVoices = [...this._voices].sort(
+    // When recorded neural tracks exist for this lesson/language, expose only those.
+    if (neural.length > 0) {
+      return neural;
+    }
+
+    const langPrefix = lang === 'en' ? 'en' : 'it';
+    const matchingBrowserVoices = this._voices.filter((v) =>
+      String(v.lang || '').toLowerCase().startsWith(langPrefix)
+    );
+    const pool = matchingBrowserVoices.length > 0 ? matchingBrowserVoices : this._voices;
+
+    return [...pool].sort(
       (a, b) => this._scoreBrowserVoice(b, lang) - this._scoreBrowserVoice(a, lang) || a.name.localeCompare(b.name)
     );
-
-    return [...neural, ...browserVoices];
   }
 
   ensureContext() {

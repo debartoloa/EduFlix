@@ -1,4 +1,4 @@
-import { getLessonRevision } from './config.js?v=0.8.2';
+﻿import { getLessonRevision } from './config.js?v=0.8.3';
 
 function drawAtomGraphic(ctx, w, h, t, options = {}) {
   const cx = options.cx ?? w * 0.5;

@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="it">
 <head>
   <meta charset="UTF-8">
@@ -11,10 +11,11 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <meta name="apple-mobile-web-app-title" content="EduFlix">
+  <meta name="application-name" content="EduFlix">
   <meta name="theme-color" content="#0E0E10">
   <meta name="description" content="EduFlix — Piattaforma streaming PWA di video-lezioni scolastiche 3D interattive realizzate con Three.js.">
 
-  <title>EduFlix — Lezioni 3D Interattive</title>
+  <title>EduFlix</title>
 
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/icon-192.png">
@@ -24,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="./css/style.css?v=0.8.2">
+  <link rel="stylesheet" href="./css/style.css?v=0.8.3">
 
   <script type="importmap">
   {
@@ -44,7 +45,7 @@
           <img class="brand-logo" src="./assets/img/logo.png" alt="EduFlix logo" width="38" height="38">
           <span class="brand-text">
             <span class="brand-name">Edu<span>Flix</span></span>
-            <span class="version-pill accent" id="header-version-badge">v0.8.2</span>
+            <span class="version-pill accent" id="header-version-badge">v0.8.3</span>
           </span>
         </button>
 
@@ -175,7 +176,7 @@
     <footer class="app-footer">
       <div class="footer-inner">
         <div>
-          <strong>EduFlix</strong> <span class="version-pill" id="footer-version-badge">v0.8.2</span>
+          <strong>EduFlix</strong> <span class="version-pill" id="footer-version-badge">v0.8.3</span>
           <span> — Lezioni scolastiche 3D interattive • Zero Build Step PWA</span>
         </div>
         <div class="footer-links">
@@ -379,7 +380,7 @@
           <span id="hud-chapter-badge" class="hud-chapter-badge">Capitolo 1</span>
           <span id="hud-timecode" class="hud-mono">0.00s / 62.0s</span>
           <span id="hud-frame" class="hud-mono">F0000 • 30fps</span>
-          <span id="hud-version" class="version-pill">v0.8.2</span>
+          <span id="hud-version" class="version-pill">v0.8.3</span>
         </div>
         <div class="hud-scrubber-wrap">
           <label for="hud-scrubber" class="sr-only">Posizione timeline</label>
@@ -549,7 +550,7 @@
         <section class="settings-section" id="about-section">
           <h3>About EduFlix</h3>
           <p class="settings-hint" lang="en">
-            <strong>EduFlix v0.8.2</strong> is a zero-build-step Progressive Web App built with Vanilla HTML, CSS, ES6+ Modules, and Three.js. It delivers interactive 3D educational lessons with automated cinematography, neural voiceovers (Italian &amp; English), Web Audio API sound effects, synced subtitles, local WebM video export (IndexedDB), and GitHub Releases upload support.
+            <strong>EduFlix v0.8.3</strong> is a zero-build-step Progressive Web App built with Vanilla HTML, CSS, ES6+ Modules, and Three.js. It delivers interactive 3D educational lessons with automated cinematography, neural voiceovers (Italian &amp; English), Web Audio API sound effects, synced subtitles, local WebM video export (IndexedDB), and GitHub Releases upload support.
           </p>
           <p class="settings-hint" lang="en" style="font-size:0.78rem;color:var(--text-muted);">
             Open-source stack: Three.js (MIT), Montserrat &amp; Inter fonts (SIL OFL 1.1). Compatible with GitHub Pages and offline standalone installation.
@@ -676,6 +677,6 @@
   <!-- Toast Container -->
   <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
-  <script type="module" src="./js/app.js?v=0.8.2"></script>
+  <script type="module" src="./js/app.js?v=0.8.3"></script>
 </body>
 </html>
