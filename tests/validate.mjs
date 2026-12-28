@@ -161,17 +161,17 @@ for (const rel of jsFiles) {
 }
 
 // 6. Version consistency
-console.log('\n6) Version consistency (0.8.1)');
+console.log('\n6) Version consistency (0.8.2)');
 const versionChecks = [
-  ['js/config.js', /APP_VERSION\s*=\s*'0\.8\.1'/],
-  ['sw.js', /APP_VERSION\s*=\s*'0\.8\.1'/],
-  ['index.html', /v0\.8\.1/],
-  ['CHANGELOG.md', /\[0\.8\.1\]/],
-  ['README.md', /v0\.8\.1/],
+  ['js/config.js', /APP_VERSION\s*=\s*'0\.8\.2'/],
+  ['sw.js', /APP_VERSION\s*=\s*'0\.8\.2'/],
+  ['index.html', /v0\.8\.2/],
+  ['CHANGELOG.md', /\[0\.8\.2\]/],
+  ['README.md', /v0\.8\.2/],
 ];
 for (const [rel, re] of versionChecks) {
-  if (re.test(readText(rel))) ok(`Version 0.8.1 found in ${rel}`);
-  else fail(`Version 0.8.1 missing or mismatched in ${rel}`);
+  if (re.test(readText(rel))) ok(`Version 0.8.2 found in ${rel}`);
+  else fail(`Version 0.8.2 missing or mismatched in ${rel}`);
 }
 
 // 6b. Content sync & app/content separation checks

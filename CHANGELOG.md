@@ -5,6 +5,11 @@ All notable changes to **EduFlix** will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.8.2] - 2026-12-28
+
+### Fixed
+- **Player Topbar auto-hide:** `.player-topbar` now hides and reveals smoothly together with `.studio-hud` after `2.5s` of inactivity (slides upward with opacity fade, stays visible on hover/focus/pause, reappears on pointer or touch movement inside the canvas).
+
 ## [0.8.1] - 2026-12-28
 
 ### Fixed

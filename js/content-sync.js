@@ -2,17 +2,17 @@ import {
   CONTENT_CACHE_NAME,
   CONTENT_SYNC_CONFIG,
   getLessonRevision,
-} from './config.js?v=0.8.1';
+} from './config.js?v=0.8.2';
 import {
   CONTENT_SYNC_STATES,
   CONTENT_SYNC_TRANSITIONS,
   StateMachine,
-} from './fsm.js?v=0.8.1';
+} from './fsm.js?v=0.8.2';
 import {
   getContentSyncState,
   getPrefs,
   saveContentSyncState,
-} from './storage.js?v=0.8.1';
+} from './storage.js?v=0.8.2';
 
 export function computeLessonFingerprint(lesson) {
   if (!lesson || typeof lesson !== 'object') return '';

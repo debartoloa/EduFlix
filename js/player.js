@@ -1,9 +1,9 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { APP_VERSION, EXPORT_PRESETS, getLessonRevision } from './config.js?v=0.8.1';
-import { PLAYER_STATES, PLAYER_TRANSITIONS, StateMachine } from './fsm.js?v=0.8.1';
-import { AudioEngine } from './audio-engine.js?v=0.8.1';
-import { VideoExporter } from './exporter.js?v=0.8.1';
+import { APP_VERSION, EXPORT_PRESETS, getLessonRevision } from './config.js?v=0.8.2';
+import { PLAYER_STATES, PLAYER_TRANSITIONS, StateMachine } from './fsm.js?v=0.8.2';
+import { AudioEngine } from './audio-engine.js?v=0.8.2';
+import { VideoExporter } from './exporter.js?v=0.8.2';
 
 function easeInOutCubic(t) {
   return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
@@ -219,18 +219,23 @@ export class LessonPlayer {
 
     window.addEventListener('keydown', (e) => this._handleKeydown(e));
 
-    // Auto-hide Studio HUD after 2.5s of inactivity, reappear on mouse move inside canvas
-    const hudEl = this.els.view?.querySelector('.studio-hud');
-    hudEl?.addEventListener('pointerenter', () => {
-      this._hudHovered = true;
-      this._showHud();
+    // Auto-hide Studio HUD & Player Topbar after 2.5s of inactivity, reappear on mouse move inside canvas
+    const chromeBars = [
+      this.els.view?.querySelector('.studio-hud'),
+      this.els.view?.querySelector('.player-topbar'),
+    ].filter(Boolean);
+    chromeBars.forEach((barEl) => {
+      barEl.addEventListener('pointerenter', () => {
+        this._hudHovered = true;
+        this._showHud();
+      });
+      barEl.addEventListener('pointerleave', () => {
+        this._hudHovered = false;
+        this._scheduleHudHide();
+      });
+      barEl.addEventListener('focusin', () => this._showHud());
+      barEl.addEventListener('focusout', () => this._scheduleHudHide());
     });
-    hudEl?.addEventListener('pointerleave', () => {
-      this._hudHovered = false;
-      this._scheduleHudHide();
-    });
-    hudEl?.addEventListener('focusin', () => this._showHud());
-    hudEl?.addEventListener('focusout', () => this._scheduleHudHide());
 
     const wakeHud = () => {
       if (!this._isOpen) return;

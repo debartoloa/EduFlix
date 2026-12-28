@@ -1107,6 +1107,19 @@ a:hover {
   padding: calc(12px + env(safe-area-inset-top, 0px)) clamp(12px, 2.5vw, 24px) 12px;
   background: linear-gradient(180deg, rgba(0, 0, 0, 0.84) 0%, rgba(0, 0, 0, 0) 100%);
   pointer-events: none;
+  transform: translateY(0);
+  opacity: 1;
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1), opacity 360ms ease;
+  will-change: transform, opacity;
+}
+
+.player-view.hud-hidden .player-topbar {
+  transform: translateY(calc(-100% - 16px));
+  opacity: 0;
+}
+
+.player-view.hud-hidden .player-topbar > * {
+  pointer-events: none;
 }
 
 .player-topbar > * {
