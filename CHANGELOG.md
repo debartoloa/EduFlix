@@ -5,6 +5,21 @@ All notable changes to **EduFlix** will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.8.0] - 2026-12-28
+
+### Added
+- **Auto-prune & clean replacement in `js/content-sync.js`:**
+  - Lessons removed from `catalog.json` on GitHub are now automatically detected (`removedLessonIds`), purged from `eduflix-content-v1` cache and `localStorage`, and removed live from the PWA catalog.
+  - Updated lessons purge stale cached assets (old modules, thumbnails, audio clips) before downloading the new version so only the latest revision is visible.
+- **Multi-engine expressive voiceover pipeline (`tools/generate_voiceover.py` & `tools/voice_audition.py`):**
+  - Supports **Gemini TTS API** (style-directed teacher personas by age group), local CPU **Kokoro-82M ONNX** (Apache 2.0, `im_nicola`, `if_sara`, `am_michael`), and **edge-tts** fallback.
+  - Automatic FFmpeg broadcast vocal mastering chain (`80 Hz` high-pass, warmth/presence EQ, soft compression, `-16 LUFS` loudnorm).
+  - Side-by-side HTML audition generator in `tools/audition_output/index.html`.
+- **Default artistic direction template** saved in `AGENTS.md` for all future 3D lessons (CGI / 3D game quality).
+
+### Changed
+- Rebuilt `lessons/discorso-diretto-indiretto.js` (`contentVersion: "2"`, `1:57`) with golden-hour GLSL Sky Dome, GLSL brook shader, `96×96` procedural park terrain, PBR props, 20 dynamic camera keyframes, and **Kokoro Sara (Mastered)** as default Italian voice (plus **Kokoro Nicola** and **Kokoro Michael** EN).
+
 ## [0.7.0] - 2026-12-28
 
 ### Added
