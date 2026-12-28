@@ -38,6 +38,20 @@ function interpolateCamera(keyframes, timeSec) {
   return last;
 }
 
+function mapAnchoredTime(anchors, realTimeSec) {
+  if (!Array.isArray(anchors) || anchors.length < 2) return realTimeSec;
+  for (let i = 0; i < anchors.length - 1; i += 1) {
+    const [r0, v0] = anchors[i];
+    const [r1, v1] = anchors[i + 1];
+    if (realTimeSec <= r1 || i === anchors.length - 2) {
+      const span = Math.max(0.001, r1 - r0);
+      const u = Math.max(0, Math.min(1, (realTimeSec - r0) / span));
+      return v0 + u * (v1 - v0);
+    }
+  }
+  return anchors[anchors.length - 1][1];
+}
+
 export class LessonPlayer {
   constructor({ prefs, onSavePrefs, onClose, onExportSaved, onOpenHistory, onWakeLockRequest, onWakeLockRelease, onToast }) {
     this.prefs = prefs;
@@ -325,7 +339,30 @@ export class LessonPlayer {
         throw new Error('Modulo lezione non conforme a LESSON_SPEC.md (manca manifest o createLesson).');
       }
 
-      this.lessonManifest = mod.manifest;
+      this.lessonManifest = { ...mod.manifest };
+      this._timeAnchors = null;
+
+      // Auto-load exact audio-synced timing map (prevents scenes changing before voice ends)
+      if (Array.isArray(this.lessonManifest.audioTracks) && this.lessonManifest.audioTracks.length) {
+        try {
+          const timingUrl = new URL(`./lessons/audio/${this.lessonManifest.id}/timing.json?v=${APP_VERSION}`, document.baseURI).href;
+          const timingRes = await fetch(timingUrl, { cache: 'no-store' });
+          if (timingRes.ok) {
+            const timing = await timingRes.json();
+            if (timing && timing.durationSec && Array.isArray(timing.subtitles)) {
+              this.lessonManifest.durationSec = timing.durationSec;
+              if (Array.isArray(timing.chapters)) this.lessonManifest.chapters = timing.chapters;
+              this.lessonManifest.subtitles = timing.subtitles;
+              if (Array.isArray(timing.sfxCues)) this.lessonManifest.sfxCues = timing.sfxCues;
+              if (Array.isArray(timing.cameraKeyframes)) this.lessonManifest.cameraKeyframes = timing.cameraKeyframes;
+              if (Array.isArray(timing.timeAnchors)) this._timeAnchors = timing.timeAnchors;
+            }
+          }
+        } catch (err) {
+          console.warn('[Player] timing.json non caricato, uso tempistiche del manifest:', err);
+        }
+      }
+
       this.audio.setLessonAudioTracks(this.lessonManifest.audioTracks || []);
       if (this.audio.hasNeuralVoices) {
         if (this.els.loadingMsg) this.els.loadingMsg.textContent = 'Pre-caricamento voce neurale...';
@@ -498,7 +535,8 @@ export class LessonPlayer {
     this.controls?.update();
 
     if (this.lessonInstance && typeof this.lessonInstance.update === 'function') {
-      this.lessonInstance.update(timeSec, dt, {
+      const visualTimeSec = this._timeAnchors ? mapAnchoredTime(this._timeAnchors, timeSec) : timeSec;
+      this.lessonInstance.update(visualTimeSec, dt, {
         lang: this.audio.lang,
         chapterIndex: Math.max(0, chIdx),
         isPlaying: this.fsm.state === PLAYER_STATES.PLAYING || this.fsm.state === PLAYER_STATES.EXPORTING,

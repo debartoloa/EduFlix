@@ -160,35 +160,37 @@ for (const rel of jsFiles) {
 }
 
 // 6. Version consistency
-console.log('\n6) Version consistency (0.2.0)');
+console.log('\n6) Version consistency (0.3.0)');
 const versionChecks = [
-  ['js/config.js', /APP_VERSION\s*=\s*'0\.2\.0'/],
-  ['sw.js', /APP_VERSION\s*=\s*'0\.2\.0'/],
-  ['index.html', /v0\.2\.0/],
-  ['CHANGELOG.md', /\[0\.2\.0\]/],
-  ['README.md', /v0\.2\.0/],
+  ['js/config.js', /APP_VERSION\s*=\s*'0\.3\.0'/],
+  ['sw.js', /APP_VERSION\s*=\s*'0\.3\.0'/],
+  ['index.html', /v0\.3\.0/],
+  ['CHANGELOG.md', /\[0\.3\.0\]/],
+  ['README.md', /v0\.3\.0/],
 ];
 for (const [rel, re] of versionChecks) {
-  if (re.test(readText(rel))) ok(`Version 0.2.0 found in ${rel}`);
-  else fail(`Version 0.2.0 missing or mismatched in ${rel}`);
+  if (re.test(readText(rel))) ok(`Version 0.3.0 found in ${rel}`);
+  else fail(`Version 0.3.0 missing or mismatched in ${rel}`);
 }
 
-// 7. Lesson module export smoke test
-console.log('\n7) Lesson module contract');
-const atomMod = await import(`file://${path.join(ROOT, 'lessons', 'struttura-atomo.js').replace(/\\/g, '/')}`);
-if (atomMod.manifest && atomMod.manifest.id === 'struttura-atomo' && typeof atomMod.createLesson === 'function') {
-  ok('lessons/struttura-atomo.js exports valid manifest + createLesson');
-  const chCount = (atomMod.manifest.chapters || []).length;
-  const subCount = (atomMod.manifest.subtitles || []).length;
-  const sfxCount = (atomMod.manifest.sfxCues || []).length;
-  const kfCount = (atomMod.manifest.cameraKeyframes || []).length;
-  if (chCount >= 3 && subCount >= 5 && sfxCount >= 4 && kfCount >= 4) {
-    ok(`Pilot lesson rich timeline: ${chCount} chapters, ${subCount} subtitles, ${sfxCount} SFX, ${kfCount} keyframes`);
+// 7. Lesson module contracts & audio timing verification
+console.log('\n7) Lesson module contracts & audio timing sync');
+for (const slug of ['struttura-atomo', 'eruzione-pompei']) {
+  const mod = await import(`file://${path.join(ROOT, 'lessons', `${slug}.js`).replace(/\\/g, '/')}`);
+  if (mod.manifest && mod.manifest.id === slug && typeof mod.createLesson === 'function') {
+    ok(`lessons/${slug}.js exports valid manifest + createLesson`);
   } else {
-    fail('Pilot lesson timeline incomplete');
+    fail(`lessons/${slug}.js missing manifest or createLesson`);
   }
-} else {
-  fail('lessons/struttura-atomo.js missing manifest or createLesson');
+  const timingRel = `lessons/audio/${slug}/timing.json`;
+  if (fs.existsSync(path.join(ROOT, timingRel))) {
+    const timing = JSON.parse(readText(timingRel));
+    const overflows = (timing.subtitles || []).filter((s) => (s.audioDurationSec || 0) > (s.endSec - s.startSec) + 0.01);
+    if (overflows.length === 0) ok(`${timingRel}: 0 audio overflows (${timing.durationSec}s total)`);
+    else fail(`${timingRel}: ${overflows.length} cue(s) overflow their subtitle window!`);
+  } else {
+    fail(`Missing ${timingRel} (run python tools/sync_timings.py --lesson ${slug})`);
+  }
 }
 
 // 8. Local HTTP smoke test

@@ -90,7 +90,10 @@ export const manifest = {
 };
 ```
 
-> **Voci neurali consigliate:** dopo aver scritto `manifest.subtitles`, esegui `python tools/generate_voiceover.py --lesson <slug>` per generare automaticamente clip MP3 neurali moderne (`Isabella` e `Diego` in italiano, `Andrew` in inglese) senza dipendere dalle voci robotiche di sistema. Il player le decodifica in Web Audio `AudioBuffer` e le include direttamente nei video `.webm` esportati.
+> **Voci neurali & sincronizzazione definitiva:** dopo aver scritto `manifest.subtitles`, esegui in sequenza:
+> 1. `python tools/generate_voiceover.py --lesson <slug>` (genera clip MP3 neurali moderne `Isabella`, `Diego` IT e `Andrew` EN).
+> 2. `python tools/sync_timings.py --lesson <slug>` (misura la durata reale di ogni MP3 con `ffprobe` e genera `lessons/audio/<slug>/timing.json` con `timeAnchors`, capitoli, sottotitoli, SFX e camera sincronizzati al millisecondo).
+> Il player carica automaticamente `timing.json`, garantendo che **nessuna scena o sottotitolo cambi prima che la voce abbia finito di leggere**.
 
 #### Effetti sonori Web Audio (`sfxCues[].type`) supportati di serie
 | `type` | Carattere sonoro | Uso consigliato |

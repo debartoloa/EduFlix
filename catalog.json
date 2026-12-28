@@ -4,6 +4,11 @@
   "updatedAt": "2026-12-28",
   "subjects": [
     {
+      "id": "storia-geologia",
+      "label": "Storia e Geologia",
+      "labelEn": "History & Geology"
+    },
+    {
       "id": "fisica-chimica",
       "label": "Fisica e Chimica",
       "labelEn": "Physics & Chemistry"
@@ -43,6 +48,28 @@
   ],
   "lessons": [
     {
+      "id": "eruzione-pompei",
+      "title": "L'Eruzione del Vesuvio (Pompei, 79 d.C.)",
+      "titleEn": "The Eruption of Vesuvius (Pompeii, 79 AD)",
+      "subject": "storia-geologia",
+      "subjectLabel": "Storia e Geologia",
+      "ageGroup": "14-18",
+      "ageLabel": "14–18 anni",
+      "durationSec": 101,
+      "durationLabel": "1:41",
+      "featured": true,
+      "level": "Superiori",
+      "previewTheme": "volcano",
+      "accentColor": "#E50914",
+      "module": "./lessons/eruzione-pompei.js",
+      "shortDescription": "Rivivi in 3D l'eruzione del 79 d.C.: il Foro romano animato, i cittadini in fuga, la colonna pliniana, fulmini vulcanici e flusso piroclastico.",
+      "shortDescriptionEn": "Relive the 79 AD eruption in 3D: the animated Roman Forum, fleeing citizens, Plinian ash column, volcanic lightning, and pyroclastic surge.",
+      "description": "Un documentario 3D interattivo pensato per le scuole superiori: osserva la vita quotidiana nel Foro di Pompei ai piedi del Vesuvio, i segnali precursori nella camera magmatica, l'esplosione della colonna pliniana a pino con fulmini vulcanici, la pioggia di lapilli, la fuga dei cittadini romani e il devastante flusso piroclastico finale.",
+      "descriptionEn": "An interactive 3D documentary built for high-school students: explore daily life in the Roman Forum beneath Mount Vesuvius, deep magma pressure precursors, the pine-shaped Plinian column with volcanic lightning, pumice fallout, fleeing citizens, and the devastating pyroclastic surge.",
+      "tags": ["vesuvio", "pompei", "storia-romana", "vulcanologia", "plinio", "flusso-piroclastico"],
+      "chapterCount": 6
+    },
+    {
       "id": "struttura-atomo",
       "title": "La Struttura dell'Atomo",
       "titleEn": "The Structure of the Atom",
@@ -50,9 +77,9 @@
       "subjectLabel": "Fisica e Chimica",
       "ageGroup": "11-13",
       "ageLabel": "11–13 anni",
-      "durationSec": 62,
-      "durationLabel": "1:02",
-      "featured": true,
+      "durationSec": 78,
+      "durationLabel": "1:18",
+      "featured": false,
       "level": "Base",
       "previewTheme": "atom",
       "accentColor": "#E50914",

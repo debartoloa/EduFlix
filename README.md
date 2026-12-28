@@ -2,7 +2,7 @@
 
 **EduFlix** is a zero-build-step Progressive Web App (Vanilla HTML, CSS, ES6+ JavaScript, Three.js) designed as a modern streaming catalog and fullscreen 3D educational lesson player. It is fully compatible with GitHub Pages and offline standalone installation.
 
-> **Version:** `v0.2.0` (pre-release)
+> **Version:** `v0.3.0` (pre-release)
 
 ---
 
@@ -53,7 +53,11 @@ AGY-EDUFLIX/
 │   ├── pwa.js          # Service Worker updates, install flow, Wake Lock
 │   └── app.js          # App orchestrator & modals
 ├── lessons/
-│   └── struttura-atomo.js  # Pilot 3D lesson: Carbon-12 Atom
+│   ├── struttura-atomo.js  # Pilot 3D lesson: Carbon-12 Atom (11–13 anni)
+│   └── eruzione-pompei.js  # High-school 3D documentary: Vesuvius & Pompeii 79 AD (14–18 anni)
+├── tools/
+│   ├── generate_voiceover.py # Neural MP3 voiceover generator (edge-tts)
+│   └── sync_timings.py       # Exact ffprobe audio-timeline sync (zero overflow)
 └── tests/
     ├── README.md
     ├── validate.mjs

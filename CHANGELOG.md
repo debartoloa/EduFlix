@@ -5,6 +5,17 @@ All notable changes to **EduFlix** will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.0] - 2026-12-28
+
+### Added
+- New flagship 3D high-school lesson `lessons/eruzione-pompei.js` (**L'Eruzione del Vesuvio — Pompei, 79 d.C.**):
+  - Sculpted stratovolcano Vesuvius with lava pool, subterranean magma chamber glow, and tremor animations.
+  - Ancient Pompeii Forum with Temple of Jupiter, fluted columns, terracotta-roofed Roman domus houses, stone pines, and cobblestone plaza.
+  - 16 articulated **animated Roman citizens** (senators, merchants carrying amphorae, guards with crests, townsfolk) transitioning from calm stroll → alarmed gaze → frantic fleeing with arms shielding their heads!
+  - Plinian pine-tree ash column, volcanic lightning bolts, arcing lava bombs, 950 falling lapilli/pumice particles, ash ground blanket, and rolling glowing pyroclastic surge.
+  - 6 chapters, 12 bilingual IT/EN subtitles, 13 synced Web Audio SFX cues, 12 automated camera keyframes, and 36 neural voiceover clips (`Isabella`, `Diego`, `Andrew`).
+- Added `storia-geologia` subject and procedural `volcano` preview graphic in `js/catalog.js` (Hero banner and lesson cards).
+
 ## [0.2.0] - 2026-12-28
 
 ### Added

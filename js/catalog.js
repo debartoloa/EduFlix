@@ -94,6 +94,88 @@ function drawAtomGraphic(ctx, w, h, t, options = {}) {
   });
 }
 
+function drawVolcanoGraphic(ctx, w, h, t, options = {}) {
+  const cx = options.cx ?? w * 0.56;
+  const baseY = h * 0.94;
+  const peakY = h * 0.42;
+
+  // Dramatic volcanic sky gradient
+  const sky = ctx.createLinearGradient(0, 0, 0, h);
+  sky.addColorStop(0, '#09070B');
+  sky.addColorStop(0.42, '#2B110D');
+  sky.addColorStop(0.75, '#7A2010');
+  sky.addColorStop(1, '#120A0A');
+  ctx.fillStyle = sky;
+  ctx.fillRect(0, 0, w, h);
+
+  // Glowing Plinian plume canopy
+  const glow = ctx.createRadialGradient(cx, peakY - h * 0.16, w * 0.02, cx, peakY - h * 0.12, Math.max(w, h) * 0.45);
+  glow.addColorStop(0, 'rgba(255, 110, 40, 0.72)');
+  glow.addColorStop(0.45, 'rgba(180, 32, 16, 0.28)');
+  glow.addColorStop(1, 'rgba(0, 0, 0, 0)');
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, w, h);
+
+  for (let i = 0; i < 9; i += 1) {
+    const prog = i / 8;
+    const py = peakY - prog * h * 0.34 + Math.sin(t * 1.4 + i) * 4;
+    const spread = (prog > 0.55 ? (prog - 0.45) * w * 0.36 : prog * w * 0.06);
+    const rx = w * (0.045 + prog * 0.13);
+    const ry = h * (0.06 + prog * 0.07);
+    ctx.fillStyle = i < 3 ? 'rgba(95, 36, 22, 0.85)' : 'rgba(28, 22, 24, 0.86)';
+    ctx.beginPath();
+    ctx.ellipse(cx + Math.sin(t * 0.7 + i) * 6 - spread * 0.25, py, rx, ry, 0, 0, Math.PI * 2);
+    ctx.ellipse(cx + Math.cos(t * 0.6 + i) * 6 + spread * 0.25, py, rx * 0.9, ry * 0.9, 0, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Mount Vesuvius silhouette
+  ctx.fillStyle = '#140E0F';
+  ctx.beginPath();
+  ctx.moveTo(cx - w * 0.48, baseY + 20);
+  ctx.lineTo(cx - w * 0.075, peakY);
+  ctx.lineTo(cx + w * 0.075, peakY);
+  ctx.lineTo(cx + w * 0.48, baseY + 20);
+  ctx.closePath();
+  ctx.fill();
+
+  // Lava rim highlight
+  const lava = ctx.createRadialGradient(cx, peakY, 2, cx, peakY, w * 0.1);
+  lava.addColorStop(0, '#FFD166');
+  lava.addColorStop(0.35, '#FF5A1F');
+  lava.addColorStop(1, 'rgba(229, 9, 20, 0)');
+  ctx.fillStyle = lava;
+  ctx.beginPath();
+  ctx.ellipse(cx, peakY + 2, w * 0.095, h * 0.04, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Foreground Roman column silhouette on the left
+  ctx.fillStyle = 'rgba(10, 8, 10, 0.92)';
+  const colX = w * 0.12;
+  ctx.fillRect(colX, h * 0.56, w * 0.026, h * 0.44);
+  ctx.fillRect(colX + w * 0.055, h * 0.6, w * 0.024, h * 0.4);
+  ctx.fillRect(colX - w * 0.014, h * 0.53, w * 0.11, h * 0.032);
+
+  // Drifting glowing embers
+  for (let i = 0; i < 36; i += 1) {
+    const ex = (((i * 173 + t * (18 + (i % 5) * 9)) % w) + w) % w;
+    const ey = (((i * 97 + t * (28 + (i % 4) * 14)) % h) + h) % h;
+    const r = (i % 3 === 0 ? 2.4 : 1.3);
+    ctx.fillStyle = i % 2 === 0 ? 'rgba(255, 160, 70, 0.85)' : 'rgba(255, 90, 40, 0.72)';
+    ctx.beginPath();
+    ctx.arc(ex, ey, r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
+
+function drawThemePreview(ctx, w, h, t, theme, options = {}) {
+  if (theme === 'volcano') {
+    drawVolcanoGraphic(ctx, w, h, t, options);
+  } else {
+    drawAtomGraphic(ctx, w, h, t, options);
+  }
+}
+
 export class CatalogManager {
   constructor({ onPlayLesson, onOpenDetail }) {
     this.onPlayLesson = onPlayLesson;
@@ -252,7 +334,9 @@ export class CatalogManager {
       const w = canvas.width;
       const h = canvas.height;
       const isNarrow = w < 900;
-      drawAtomGraphic(ctx, w, h, t, {
+      const featured = this.getFeaturedLesson();
+      const theme = featured?.previewTheme || 'atom';
+      drawThemePreview(ctx, w, h, t, theme, {
         cx: isNarrow ? w * 0.52 : w * 0.72,
         cy: isNarrow ? h * 0.36 : h * 0.5,
         radius: isNarrow ? Math.min(w, h) * 0.28 : Math.min(w, h) * 0.38,
@@ -492,8 +576,9 @@ export class CatalogManager {
     media.appendChild(canvas);
 
     const ctx = canvas.getContext('2d');
+    const theme = lesson.previewTheme || 'atom';
     if (ctx) {
-      drawAtomGraphic(ctx, canvas.width, canvas.height, 0.8, {
+      drawThemePreview(ctx, canvas.width, canvas.height, 0.8, theme, {
         radius: 78,
         lineWidth: 2,
         background: true,
@@ -527,7 +612,7 @@ export class CatalogManager {
       const t0 = performance.now();
       const animate = (now) => {
         const t = 0.8 + (now - t0) / 1000;
-        drawAtomGraphic(ctx, canvas.width, canvas.height, t, {
+        drawThemePreview(ctx, canvas.width, canvas.height, t, theme, {
           radius: 78,
           lineWidth: 2.2,
           background: true,
