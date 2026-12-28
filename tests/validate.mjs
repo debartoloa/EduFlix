@@ -160,17 +160,17 @@ for (const rel of jsFiles) {
 }
 
 // 6. Version consistency
-console.log('\n6) Version consistency (0.3.1)');
+console.log('\n6) Version consistency (0.3.2)');
 const versionChecks = [
-  ['js/config.js', /APP_VERSION\s*=\s*'0\.3\.1'/],
-  ['sw.js', /APP_VERSION\s*=\s*'0\.3\.1'/],
-  ['index.html', /v0\.3\.1/],
-  ['CHANGELOG.md', /\[0\.3\.1\]/],
-  ['README.md', /v0\.3\.1/],
+  ['js/config.js', /APP_VERSION\s*=\s*'0\.3\.2'/],
+  ['sw.js', /APP_VERSION\s*=\s*'0\.3\.2'/],
+  ['index.html', /v0\.3\.2/],
+  ['CHANGELOG.md', /\[0\.3\.2\]/],
+  ['README.md', /v0\.3\.2/],
 ];
 for (const [rel, re] of versionChecks) {
-  if (re.test(readText(rel))) ok(`Version 0.3.1 found in ${rel}`);
-  else fail(`Version 0.3.1 missing or mismatched in ${rel}`);
+  if (re.test(readText(rel))) ok(`Version 0.3.2 found in ${rel}`);
+  else fail(`Version 0.3.2 missing or mismatched in ${rel}`);
 }
 
 // 7. Lesson module contracts & audio timing verification

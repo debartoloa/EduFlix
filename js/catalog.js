@@ -1,4 +1,4 @@
-import { APP_VERSION } from './config.js?v=0.3.1';
+import { APP_VERSION } from './config.js?v=0.3.2';
 
 function drawAtomGraphic(ctx, w, h, t, options = {}) {
   const cx = options.cx ?? w * 0.5;

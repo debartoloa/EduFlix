@@ -1,9 +1,9 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { APP_VERSION, EXPORT_PRESETS } from './config.js?v=0.3.1';
-import { PLAYER_STATES, PLAYER_TRANSITIONS, StateMachine } from './fsm.js?v=0.3.1';
-import { AudioEngine } from './audio-engine.js?v=0.3.1';
-import { VideoExporter } from './exporter.js?v=0.3.1';
+import { APP_VERSION, EXPORT_PRESETS } from './config.js?v=0.3.2';
+import { PLAYER_STATES, PLAYER_TRANSITIONS, StateMachine } from './fsm.js?v=0.3.2';
+import { AudioEngine } from './audio-engine.js?v=0.3.2';
+import { VideoExporter } from './exporter.js?v=0.3.2';
 
 function easeInOutCubic(t) {
   return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
@@ -87,6 +87,9 @@ export class LessonPlayer {
     this._activeChapterIndex = -1;
     this._isScrubbing = false;
     this._isOpen = false;
+    this._hudHideTimer = null;
+    this._hudHovered = false;
+    this._hudDelayMs = 2500;
 
     this.audio.setSfxEnabled(prefs.sfxEnabled !== false);
     this.audio.setVoiceEnabled(prefs.voiceEnabled !== false);
@@ -214,6 +217,52 @@ export class LessonPlayer {
     });
 
     window.addEventListener('keydown', (e) => this._handleKeydown(e));
+
+    // Auto-hide Studio HUD after 2.5s of inactivity, reappear on mouse move inside canvas
+    const hudEl = this.els.view?.querySelector('.studio-hud');
+    hudEl?.addEventListener('pointerenter', () => {
+      this._hudHovered = true;
+      this._showHud();
+    });
+    hudEl?.addEventListener('pointerleave', () => {
+      this._hudHovered = false;
+      this._scheduleHudHide();
+    });
+    hudEl?.addEventListener('focusin', () => this._showHud());
+    hudEl?.addEventListener('focusout', () => this._scheduleHudHide());
+
+    const wakeHud = () => {
+      if (!this._isOpen) return;
+      this._showHud();
+      this._scheduleHudHide();
+    };
+    this.els.stage?.addEventListener('pointermove', wakeHud, { passive: true });
+    this.els.stage?.addEventListener('pointerdown', wakeHud, { passive: true });
+    this.els.stage?.addEventListener('touchstart', wakeHud, { passive: true });
+  }
+
+  _clearHudTimer() {
+    if (this._hudHideTimer) {
+      clearTimeout(this._hudHideTimer);
+      this._hudHideTimer = null;
+    }
+  }
+
+  _showHud() {
+    this._clearHudTimer();
+    this.els.view?.classList.remove('hud-hidden');
+  }
+
+  _scheduleHudHide() {
+    this._clearHudTimer();
+    if (!this._isOpen || this._hudHovered || this._isScrubbing) return;
+    if (this.fsm.state !== PLAYER_STATES.PLAYING) return;
+    this._hudHideTimer = setTimeout(() => {
+      if (!this._isOpen || this._hudHovered || this._isScrubbing) return;
+      if (this.fsm.state === PLAYER_STATES.PLAYING) {
+        this.els.view?.classList.add('hud-hidden');
+      }
+    }, this._hudDelayMs);
   }
 
   _handleKeydown(e) {
@@ -396,6 +445,8 @@ export class LessonPlayer {
 
       this.fsm.transitionTo(PLAYER_STATES.PLAYING, { lessonId: lessonMeta.id });
       this._updatePlayButton();
+      this._showHud();
+      this._scheduleHudHide();
       this._lastFrameTs = performance.now();
       this._startLoop();
     } catch (err) {
@@ -626,12 +677,14 @@ export class LessonPlayer {
     if (this.fsm.state === PLAYER_STATES.PLAYING) {
       this.fsm.transitionTo(PLAYER_STATES.PAUSED);
       this.audio.pauseSpeech();
+      this._showHud();
     } else if (this.fsm.state === PLAYER_STATES.ENDED) {
       this.restart();
       return;
     } else if (this.fsm.state === PLAYER_STATES.PAUSED) {
       this.fsm.transitionTo(PLAYER_STATES.PLAYING);
       this.audio.resumeSpeech();
+      this._scheduleHudHide();
       this._lastFrameTs = performance.now();
     }
     this._updatePlayButton();
@@ -875,6 +928,8 @@ export class LessonPlayer {
     this._disposeScene();
     this.onWakeLockRelease?.();
 
+    this._clearHudTimer();
+    this.els.view?.classList.remove('hud-hidden');
     document.body.classList.remove('player-open');
     this.els.view?.classList.add('hidden');
     this.els.exportOverlay?.classList.add('hidden');

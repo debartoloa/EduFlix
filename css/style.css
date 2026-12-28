@@ -1197,6 +1197,11 @@ a:hover {
   text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
   pointer-events: none;
   backdrop-filter: blur(6px);
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1), margin-bottom 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.player-view.hud-hidden .subtitle-overlay {
+  transform: translateY(108px);
 }
 
 /* 3-Row Studio HUD */
@@ -1214,6 +1219,16 @@ a:hover {
   display: flex;
   flex-direction: column;
   gap: 10px;
+  transform: translateY(0);
+  opacity: 1;
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1), opacity 360ms ease;
+  will-change: transform, opacity;
+}
+
+.player-view.hud-hidden .studio-hud {
+  transform: translateY(calc(100% + 28px));
+  opacity: 0;
+  pointer-events: none;
 }
 
 .hud-row {
