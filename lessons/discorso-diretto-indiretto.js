@@ -87,82 +87,86 @@ export const manifest = {
   ],
   sfxCues: [
     { atSec: 0.3, type: 'chime', gain: 0.44 },
-    { atSec: 10.5, type: 'pulse', gain: 0.38 },
-    { atSec: 17.0, type: 'transition', gain: 0.45 },
-    { atSec: 21.5, type: 'photon_emit', gain: 0.42 },
-    { atSec: 35.0, type: 'transition', gain: 0.46 },
+    { atSec: 9.2, type: 'pulse', gain: 0.36 },
+    { atSec: 17.1, type: 'transition', gain: 0.45 },
+    { atSec: 21.8, type: 'photon_emit', gain: 0.42 },
+    { atSec: 28.0, type: 'pulse', gain: 0.34 },
+    { atSec: 35.1, type: 'transition', gain: 0.46 },
     { atSec: 39.2, type: 'whoosh', duration: 0.9, gain: 0.45 },
-    { atSec: 46.0, type: 'chime', gain: 0.44 },
-    { atSec: 54.0, type: 'transition', gain: 0.45 },
+    { atSec: 46.2, type: 'chime', gain: 0.44 },
+    { atSec: 54.1, type: 'transition', gain: 0.45 },
     { atSec: 66.8, type: 'photon_emit', gain: 0.48 },
-    { atSec: 73.0, type: 'transition', gain: 0.45 },
+    { atSec: 73.1, type: 'transition', gain: 0.45 },
     { atSec: 78.2, type: 'pulse', gain: 0.44 },
     { atSec: 86.2, type: 'photon_emit', gain: 0.45 },
-    { atSec: 94.0, type: 'transition', gain: 0.48 },
+    { atSec: 94.1, type: 'transition', gain: 0.48 },
     { atSec: 104.0, type: 'nuclear_lock', gain: 0.5 },
     { atSec: 104.4, type: 'chime', gain: 0.52 },
     { atSec: 112.0, type: 'chime', gain: 0.38 },
   ],
   cameraKeyframes: [
-    // Ch 1: Sunny Comic Park reveal (Leo, Mia, Luna, Pippo)
-    { atSec: 0, position: [5.5, 6.2, 22.8], target: [0, 3.6, 2.0] },
-    { atSec: 9, position: [-3.8, 5.4, 21.2], target: [-1.0, 3.4, 2.2] },
-    { atSec: 16.5, position: [0, 5.6, 22.8], target: [0, 3.8, 2.0] },
-    // Ch 2: Direct Speech Giant Comic Board + 3D : « »
-    { atSec: 18.5, position: [0, 5.6, 22.4], target: [0, 4.0, 2.0] },
-    { atSec: 27, position: [-2.4, 5.8, 22.6], target: [0, 4.1, 2.0] },
-    { atSec: 34.5, position: [2.2, 5.8, 23.0], target: [0, 4.0, 2.0] },
-    // Ch 3: Rainbow Bridge "che" + Pippo flying from Leo to Mia
-    { atSec: 37, position: [0, 5.7, 23.2], target: [0, 3.9, 2.0] },
-    { atSec: 46, position: [3.2, 5.6, 22.8], target: [0.4, 3.9, 2.0] },
-    // Ch 4: Pronouns & Possessives ("mio → suo" + 3D Red Backpack)
-    { atSec: 56, position: [3.4, 5.5, 22.2], target: [0.8, 3.9, 2.0] },
-    { atSec: 66, position: [-1.8, 5.6, 22.6], target: [0, 4.0, 2.0] },
-    // Ch 5: Questions ("se") & Commands ("di")
-    { atSec: 75, position: [-2.8, 5.7, 22.6], target: [0, 4.0, 2.0] },
-    { atSec: 85, position: [2.8, 5.7, 22.6], target: [0, 4.0, 2.0] },
-    // Ch 6: Final Interactive Challenge + Confetti Celebration!
-    { atSec: 96, position: [0, 5.6, 22.6], target: [0, 3.9, 2.0] },
-    { atSec: 105, position: [-3.4, 6.0, 23.4], target: [0, 3.8, 2.0] },
-    { atSec: 114, position: [5.0, 6.6, 23.8], target: [0, 3.8, 2.0] },
+    // Ch 1: Golden-hour wide diorama sweep -> intimate glide onto Leo & Mia
+    { atSec: 0, position: [14.5, 8.8, 25.0], target: [0, 3.0, 0.5] },
+    { atSec: 6.5, position: [4.2, 5.2, 16.5], target: [-0.8, 2.8, 2.2] },
+    { atSec: 12.0, position: [-2.8, 3.8, 12.6], target: [-1.4, 2.4, 2.4] },
+    { atSec: 16.5, position: [-0.4, 4.4, 15.8], target: [0, 3.2, 1.0] },
+    // Ch 2: Close-up on sculpted crystal-gold : « » + carved Storybook Board
+    { atSec: 18.8, position: [0.2, 5.2, 15.2], target: [0, 4.6, -2.0] },
+    { atSec: 25.5, position: [-3.4, 4.8, 11.8], target: [-1.8, 4.3, -1.0] },
+    { atSec: 32.5, position: [3.2, 5.0, 12.6], target: [0.4, 4.6, -1.6] },
+    // Ch 3: Side sweep over sparkling brook following Pippo & Rainbow Glass Bridge "che"
+    { atSec: 36.5, position: [10.8, 5.4, 12.8], target: [0, 3.4, 1.6] },
+    { atSec: 43.0, position: [5.4, 4.6, 13.4], target: [0, 3.8, 1.2] },
+    { atSec: 49.5, position: [-4.6, 4.8, 14.2], target: [0.2, 3.9, 1.2] },
+    // Ch 4: Dedicated close-up on Mia's 3D Red Backpack pedestal ("mio -> suo")
+    { atSec: 55.8, position: [6.8, 3.8, 10.6], target: [4.2, 2.5, 2.0] },
+    { atSec: 63.0, position: [3.1, 3.6, 9.2], target: [4.2, 2.6, 2.0] },
+    { atSec: 70.0, position: [1.4, 4.6, 14.0], target: [1.6, 3.5, 0.2] },
+    // Ch 5: Questions ("se") -> smooth pan to Jacket prop on bench ("di")
+    { atSec: 74.8, position: [-6.8, 4.8, 12.8], target: [-2.6, 3.6, 0.6] },
+    { atSec: 81.5, position: [-1.2, 4.6, 13.8], target: [0, 3.6, 0.4] },
+    { atSec: 87.5, position: [-7.2, 3.6, 10.4], target: [-4.8, 1.9, 3.6] },
+    // Ch 6: Tracking shot on Luna sprinting -> countdown board -> golden confetti finale
+    { atSec: 95.8, position: [4.5, 4.4, 15.8], target: [0, 3.4, 0.6] },
+    { atSec: 103.8, position: [0.0, 5.0, 14.8], target: [0, 4.2, -1.2] },
+    { atSec: 108.5, position: [-6.5, 6.2, 19.5], target: [0, 3.2, 0.8] },
+    { atSec: 114.0, position: [11.5, 7.6, 23.5], target: [0, 3.2, 0.5] },
   ],
+  // Default Italian voice: Kokoro Sara (Mastered) -> fallback/alternate: Kokoro Nicola (Mastered)
   audioTracks: [
     {
-      id: 'neural-it-isabella',
+      id: 'neural-it-sara',
       lang: 'it',
-      label: 'Isabella (Donna IT)',
-      files: Array.from({ length: 12 }, (_, i) => `./lessons/audio/discorso-diretto-indiretto/it/isabella/cue-${String(i).padStart(2, '0')}.mp3`),
+      label: 'Sara (Kokoro IT • Maestra)',
+      files: Array.from(
+        { length: 12 },
+        (_, i) => `./lessons/audio/discorso-diretto-indiretto/it/isabella/cue-${String(i).padStart(2, '0')}.mp3`
+      ),
     },
     {
-      id: 'neural-it-giuseppe',
+      id: 'neural-it-nicola',
       lang: 'it',
-      label: 'Giuseppe (Calda IT)',
-      files: Array.from({ length: 12 }, (_, i) => `./lessons/audio/discorso-diretto-indiretto/it/giuseppe/cue-${String(i).padStart(2, '0')}.mp3`),
+      label: 'Nicola (Kokoro IT • Maestro)',
+      files: Array.from(
+        { length: 12 },
+        (_, i) => `./lessons/audio/discorso-diretto-indiretto/it/william/cue-${String(i).padStart(2, '0')}.mp3`
+      ),
     },
     {
-      id: 'neural-it-william',
-      lang: 'it',
-      label: 'William (Baritono Multi)',
-      files: Array.from({ length: 12 }, (_, i) => `./lessons/audio/discorso-diretto-indiretto/it/william/cue-${String(i).padStart(2, '0')}.mp3`),
-    },
-    {
-      id: 'neural-it-brian',
-      lang: 'it',
-      label: 'Brian (Spot Multi)',
-      files: Array.from({ length: 12 }, (_, i) => `./lessons/audio/discorso-diretto-indiretto/it/brian/cue-${String(i).padStart(2, '0')}.mp3`),
-    },
-    {
-      id: 'neural-en-andrew',
+      id: 'neural-en-michael',
       lang: 'en',
-      label: 'Andrew (EN • Neural)',
-      files: Array.from({ length: 12 }, (_, i) => `./lessons/audio/discorso-diretto-indiretto/en/andrew/cue-${String(i).padStart(2, '0')}.mp3`),
+      label: 'Michael (Kokoro EN)',
+      files: Array.from(
+        { length: 12 },
+        (_, i) => `./lessons/audio/discorso-diretto-indiretto/en/andrew/cue-${String(i).padStart(2, '0')}.mp3`
+      ),
     },
   ],
 };
 
-// ---------------------------------------------------------------------------
-// Pure deterministic math helpers
-// ---------------------------------------------------------------------------
+// ===========================================================================
+// Deterministic Math Helpers
+// ===========================================================================
 function hash(n) {
   const x = Math.sin(n * 127.1 + 311.7) * 43758.5453123;
   return x - Math.floor(x);
@@ -195,10 +199,218 @@ function smoothWindow(t, a, b, c, d) {
   return 1;
 }
 
-// ---------------------------------------------------------------------------
-// Kid-friendly Storybook Board & Sprite Painters
-// ---------------------------------------------------------------------------
-function drawPill(ctx, x, y, w, h, r, fill, stroke = null, lw = 4) {
+function terrainHeight(x, z) {
+  const dist = Math.hypot(x, z);
+  // Flat central plaza around characters & board
+  const plazaMask = clamp01((dist - 8.5) / 10.0);
+  // Subtle meandering stream bed running diagonally across z ≈ 0.2..2.2 under the bridge
+  const brookCenterX = Math.sin(z * 0.14) * 1.4;
+  const brookDist = Math.abs(x - brookCenterX);
+  const brookMask = 1 - clamp01((brookDist - 1.25) / 2.2);
+  const brookDepth = brookMask * -0.58;
+
+  const hills =
+    (Math.sin(x * 0.085) * Math.cos(z * 0.078) * 1.4 +
+      Math.sin((x + z) * 0.055) * 0.85 +
+      Math.cos((x - z) * 0.11) * 0.45) *
+    plazaMask;
+
+  // Keep slight bank rise on outer edge for scenic framing
+  const rimRise = clamp01((dist - 19.0) / 22.0) * 3.8;
+  return hills + rimRise + brookDepth;
+}
+
+// ===========================================================================
+// Procedural PBR Texture Builders (Zero external images, rich surface detail)
+// ===========================================================================
+function makeGrassTexture(THREE) {
+  const c = document.createElement('canvas');
+  c.width = 512;
+  c.height = 512;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#3b6a3a';
+  ctx.fillRect(0, 0, 512, 512);
+
+  // Soft mossy patches
+  for (let i = 0; i < 90; i += 1) {
+    const x = hash(i * 3.1) * 512;
+    const y = hash(i * 7.3) * 512;
+    const r = 18 + hash(i * 11.7) * 54;
+    const g = ctx.createRadialGradient(x, y, 2, x, y, r);
+    const tone = i % 3 === 0 ? 'rgba(92,140,66,0.28)' : i % 3 === 1 ? 'rgba(38,76,42,0.32)' : 'rgba(130,165,78,0.2)';
+    g.addColorStop(0, tone);
+    g.addColorStop(1, 'rgba(59,106,58,0)');
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  // Fine grass blades
+  for (let i = 0; i < 2600; i += 1) {
+    const x = hash(i * 1.9 + 5) * 512;
+    const y = hash(i * 2.7 + 13) * 512;
+    const len = 5 + hash(i * 4.1) * 8;
+    const ang = -Math.PI * 0.5 + (hash(i * 5.9) - 0.5) * 0.65;
+    ctx.strokeStyle = i % 4 === 0 ? 'rgba(148,192,92,0.38)' : 'rgba(28,58,30,0.34)';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.lineTo(x + Math.cos(ang) * len, y + Math.sin(ang) * len);
+    ctx.stroke();
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(9, 9);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function makeWoodTexture(THREE, base = '#7a4b2b', dark = '#4c2c17', grain = '#9e6840') {
+  const c = document.createElement('canvas');
+  c.width = 512;
+  c.height = 512;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = base;
+  ctx.fillRect(0, 0, 512, 512);
+
+  for (let y = 0; y < 512; y += 3) {
+    const wobble = Math.sin(y * 0.045) * 8;
+    ctx.strokeStyle = y % 9 === 0 ? dark : grain;
+    ctx.globalAlpha = 0.22 + hash(y * 1.3) * 0.22;
+    ctx.lineWidth = 1.5 + hash(y * 2.1) * 2.2;
+    ctx.beginPath();
+    ctx.moveTo(0, y);
+    ctx.bezierCurveTo(170, y + wobble, 340, y - wobble, 512, y);
+    ctx.stroke();
+  }
+  ctx.globalAlpha = 0.35;
+  ctx.strokeStyle = dark;
+  ctx.lineWidth = 3;
+  for (let p = 1; p < 4; p += 1) {
+    ctx.beginPath();
+    ctx.moveTo(0, p * 128);
+    ctx.lineTo(512, p * 128);
+    ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+  const tex = new THREE.CanvasTexture(c);
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function makeCobbleTexture(THREE) {
+  const c = document.createElement('canvas');
+  c.width = 512;
+  c.height = 512;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#4e4842';
+  ctx.fillRect(0, 0, 512, 512);
+
+  const rows = 8;
+  const cols = 6;
+  const cw = 512 / cols;
+  const ch = 512 / rows;
+  for (let r = 0; r < rows; r += 1) {
+    const off = (r % 2) * (cw * 0.5);
+    for (let col = -1; col <= cols; col += 1) {
+      const seed = r * 31 + col * 17;
+      const shade = 135 + Math.floor(hash(seed) * 48);
+      const warm = Math.floor(hash(seed + 9) * 18);
+      ctx.fillStyle = `rgb(${shade + warm}, ${shade + Math.floor(warm * 0.5)}, ${shade - 8})`;
+      ctx.strokeStyle = '#38322c';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.roundRect(col * cw + off + 4, r * ch + 4, cw - 8, ch - 8, 12);
+      ctx.fill();
+      ctx.stroke();
+    }
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(3, 1.4);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function makeBarkTexture(THREE) {
+  const c = document.createElement('canvas');
+  c.width = 256;
+  c.height = 512;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#4e3525';
+  ctx.fillRect(0, 0, 256, 512);
+  for (let x = 0; x < 256; x += 6) {
+    ctx.strokeStyle = x % 12 === 0 ? '#2f1e14' : '#6c4c34';
+    ctx.globalAlpha = 0.45 + hash(x) * 0.35;
+    ctx.lineWidth = 2 + hash(x * 3.1) * 4;
+    ctx.beginPath();
+    ctx.moveTo(x, 0);
+    ctx.bezierCurveTo(x + 8, 170, x - 8, 340, x, 512);
+    ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+  const tex = new THREE.CanvasTexture(c);
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function makeFabricTexture(THREE, colorA, colorB, striped = false) {
+  const c = document.createElement('canvas');
+  c.width = 256;
+  c.height = 256;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = colorA;
+  ctx.fillRect(0, 0, 256, 256);
+
+  if (striped) {
+    ctx.fillStyle = colorB;
+    for (let x = 0; x < 256; x += 64) {
+      ctx.fillRect(x, 0, 32, 256);
+    }
+  } else {
+    ctx.strokeStyle = colorB;
+    ctx.globalAlpha = 0.2;
+    ctx.lineWidth = 2;
+    for (let i = 0; i < 256; i += 8) {
+      ctx.beginPath();
+      ctx.moveTo(i, 0);
+      ctx.lineTo(i, 256);
+      ctx.moveTo(0, i);
+      ctx.lineTo(256, i);
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function makeBokehSprite(THREE, inner = 'rgba(255,246,205,1)', outer = 'rgba(255,196,95,0)') {
+  const c = document.createElement('canvas');
+  c.width = 128;
+  c.height = 128;
+  const ctx = c.getContext('2d');
+  const g = ctx.createRadialGradient(64, 64, 2, 64, 64, 62);
+  g.addColorStop(0, inner);
+  g.addColorStop(0.45, inner.replace(',1)', ',0.45)'));
+  g.addColorStop(1, outer);
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, 128, 128);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function drawRoundedPill(ctx, x, y, w, h, r, fill, stroke = null, lw = 5) {
   ctx.beginPath();
   ctx.roundRect(x, y, w, h, r);
   ctx.fillStyle = fill;
@@ -210,1532 +422,1429 @@ function drawPill(ctx, x, y, w, h, r, fill, stroke = null, lw = 4) {
   }
 }
 
-function drawHighlightedTokens(ctx, tokens, centerX, y, fontSize = 40) {
-  ctx.font = `800 ${fontSize}px Montserrat, Inter, sans-serif`;
-  const padX = 16;
-  const defaultGap = 14;
-
-  const widths = tokens.map((tk) => {
-    const tw = ctx.measureText(tk.text).width;
-    return tk.bg ? tw + padX * 2 : tw;
-  });
-  let totalW = 0;
-  widths.forEach((w, i) => {
-    totalW += w;
-    if (i > 0) totalW += tokens[i].tight ? 2 : defaultGap;
-  });
-  let cursor = centerX - totalW / 2;
-
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  tokens.forEach((tk, i) => {
-    if (i > 0) cursor += tk.tight ? 2 : defaultGap;
-    const w = widths[i];
-    const cx = cursor + w / 2;
-    if (tk.bg) {
-      drawPill(ctx, cursor, y - fontSize * 0.72, w, fontSize * 1.44, 16, tk.bg, tk.stroke || null, 4);
-    }
-    ctx.fillStyle = tk.color || '#1E293B';
-    ctx.fillText(tk.text, cx, y + 1);
-    cursor += w;
-  });
-}
-
-function drawStoryBoardCanvas(canvas, slideIndex, lang) {
-  const ctx = canvas.getContext('2d');
-  const w = canvas.width;
-  const h = canvas.height;
-  const isEn = lang === 'en';
-
-  ctx.clearRect(0, 0, w, h);
-
-  // Soft storybook cream card with cheerful colored border
-  const slideBorders = ['#0EA5E9', '#EC4899', '#F59E0B', '#8B5CF6', '#10B981', '#06B6D4', '#F59E0B', '#10B981'];
-  const borderCol = slideBorders[slideIndex % slideBorders.length];
-
-  // Outer drop frame
-  drawPill(ctx, 12, 12, w - 24, h - 24, 38, '#FFFDF7', borderCol, 10);
-
-  // Top header ribbon
-  ctx.save();
-  ctx.beginPath();
-  ctx.roundRect(17, 17, w - 34, 102, [33, 33, 0, 0]);
-  ctx.fillStyle = borderCol;
-  ctx.fill();
-  ctx.restore();
-
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-
-  if (slideIndex === 0) {
-    // Intro: Il Parco dei Fumetti
-    ctx.fillStyle = '#FFFFFF';
-    ctx.font = '800 44px Montserrat, sans-serif';
-    ctx.fillText(isEn ? 'DIRECT & INDIRECT SPEECH' : 'DISCORSO DIRETTO E INDIRETTO', w / 2, 68);
-
-    // Two colorful side-by-side preview cards
-    drawPill(ctx, 56, 158, 480, 320, 26, '#E0F2FE', '#0EA5E9', 5);
-    ctx.fillStyle = '#0369A1';
-    ctx.font = '800 34px Montserrat, sans-serif';
-    ctx.fillText(isEn ? 'DIRECT SPEECH' : 'DISCORSO DIRETTO', 296, 212);
-    ctx.fillStyle = '#334155';
-    ctx.font = '700 28px Inter, sans-serif';
-    ctx.fillText(isEn ? 'Exact words in a bubble!' : 'Le parole esatte nel fumetto!', 296, 270);
-    drawHighlightedTokens(
-      ctx,
-      [
-        { text: ':', bg: '#FCE7F3', stroke: '#EC4899', color: '#BE185D' },
-        { text: '«', bg: '#FCE7F3', stroke: '#EC4899', color: '#BE185D' },
-        { text: isEn ? 'Hi!' : 'Ciao!', color: '#0F172A' },
-        { text: '»', bg: '#FCE7F3', stroke: '#EC4899', color: '#BE185D' },
-      ],
-      296,
-      368,
-      44
-    );
-
-    drawPill(ctx, 584, 158, 480, 320, 26, '#DCFCE7', '#10B981', 5);
-    ctx.fillStyle = '#047857';
-    ctx.font = '800 34px Montserrat, sans-serif';
-    ctx.fillText(isEn ? 'INDIRECT SPEECH' : 'DISCORSO INDIRETTO', 824, 212);
-    ctx.fillStyle = '#334155';
-    ctx.font = '700 28px Inter, sans-serif';
-    ctx.fillText(isEn ? 'Someone tells the story!' : 'Qualcuno racconta la frase!', 824, 270);
-    drawHighlightedTokens(
-      ctx,
-      [
-        { text: isEn ? 'that' : 'che', bg: '#FEF3C7', stroke: '#F59E0B', color: '#B45309' },
-        { text: isEn ? 'if' : 'se', bg: '#FEF3C7', stroke: '#F59E0B', color: '#B45309' },
-        { text: isEn ? 'to' : 'di', bg: '#FEF3C7', stroke: '#F59E0B', color: '#B45309' },
-      ],
-      824,
-      368,
-      42
-    );
-
-    drawPill(ctx, 180, 512, w - 360, 72, 22, '#FEF9C3', '#F59E0B', 4);
-    ctx.fillStyle = '#92400E';
-    ctx.font = '800 29px Montserrat, sans-serif';
-    ctx.fillText(
-      isEn ? '★ Easy rules + real examples for school! ★' : '★ Regole facili + tanti esempi pratici! ★',
-      w / 2,
-      549
-    );
-  } else if (slideIndex === 1) {
-    // Ch 2: Discorso Diretto — : « ... »
-    ctx.fillStyle = '#FFFFFF';
-    ctx.font = '800 42px Montserrat, sans-serif';
-    ctx.fillText(isEn ? '1. DIRECT SPEECH — EXACT WORDS!' : '1. IL DISCORSO DIRETTO — PAROLE ESATTE!', w / 2, 68);
-
-    // Big comic speech box
-    drawPill(ctx, 64, 165, w - 128, 175, 28, '#EFF6FF', '#38BDF8', 5);
-    drawHighlightedTokens(
-      ctx,
-      isEn
-        ? [
-            { text: 'Leo says', color: '#1E293B' },
-            { text: ':', bg: '#FCE7F3', stroke: '#EC4899', color: '#BE185D' },
-            { text: '«', bg: '#FCE7F3', stroke: '#EC4899', color: '#BE185D' },
-            { text: 'I', bg: '#FEF3C7', stroke: '#F59E0B', color: '#B45309' },
-            { text: 'want an ice cream!', color: '#0F172A' },
-            { text: '»', bg: '#FCE7F3', stroke: '#EC4899', color: '#BE185D' },
-          ]
-        : [
-            { text: 'Leo dice', color: '#1E293B' },
-            { text: ':', bg: '#FCE7F3', stroke: '#EC4899', color: '#BE185D' },
-            { text: '«', bg: '#FCE7F3', stroke: '#EC4899', color: '#BE185D' },
-            { text: 'V', bg: '#FEF3C7', stroke: '#F59E0B', color: '#B45309' },
-            { text: 'oglio un gelato!', color: '#0F172A', tight: true },
-            { text: '»', bg: '#FCE7F3', stroke: '#EC4899', color: '#BE185D' },
-          ],
-      w / 2,
-      252,
-      46
-    );
-
-    // 3 super clear kid badges below
-    const clues = isEn
-      ? [
-          { badge: ':', title: 'Colon', sub: 'Introduces speech', col: '#EC4899', bg: '#FDF2F8' },
-          { badge: '« »', title: 'Quotation Marks', sub: 'Open & close words', col: '#0EA5E9', bg: '#F0F9FF' },
-          { badge: 'A', title: 'Capital Letter', sub: 'Always at the start!', col: '#F59E0B', bg: '#FFFBEB' },
-        ]
-      : [
-          { badge: ':', title: 'Due punti', sub: 'Annunciano chi parla', col: '#EC4899', bg: '#FDF2F8' },
-          { badge: '« »', title: 'Virgolette', sub: 'Aprono e chiudono', col: '#0EA5E9', bg: '#F0F9FF' },
-          { badge: 'V', title: 'Maiuscola', sub: 'Subito dopo «', col: '#F59E0B', bg: '#FFFBEB' },
-        ];
-
-    clues.forEach((c, idx) => {
-      const bx = 64 + idx * 340;
-      drawPill(ctx, bx, 382, 312, 198, 24, c.bg, c.col, 5);
-      drawPill(ctx, bx + 98, 404, 116, 68, 18, c.col);
-      ctx.fillStyle = '#FFFFFF';
-      ctx.font = '800 42px Montserrat, sans-serif';
-      ctx.fillText(c.badge, bx + 156, 439);
-      ctx.fillStyle = '#0F172A';
-      ctx.font = '800 28px Montserrat, sans-serif';
-      ctx.fillText(c.title, bx + 156, 504);
-      ctx.fillStyle = '#475569';
-      ctx.font = '600 22px Inter, sans-serif';
-      ctx.fillText(c.sub, bx + 156, 544);
-    });
-  } else if (slideIndex === 2) {
-    // Ch 3: Il Ponte Magico "che" (Direct -> Indirect)
-    ctx.fillStyle = '#FFFFFF';
-    ctx.font = '800 42px Montserrat, sans-serif';
-    ctx.fillText(isEn ? '2. INDIRECT SPEECH — THE BRIDGE!' : '2. IL DISCORSO INDIRETTO — IL PONTE "CHE"!', w / 2, 68);
-
-    // Top row: Direct (crossed out punctuation)
-    drawPill(ctx, 64, 152, w - 128, 134, 24, '#F1F5F9', '#94A3B8', 4);
-    ctx.fillStyle = '#64748B';
-    ctx.font = '800 22px Montserrat, sans-serif';
-    ctx.fillText(isEn ? 'DIRECT (remove : and « »)' : 'DIRETTO (togliamo : e « »)', w / 2, 184);
-    drawHighlightedTokens(
-      ctx,
-      isEn
-        ? [
-            { text: 'Leo says', color: '#475569' },
-            { text: ': «', bg: '#FEE2E2', stroke: '#EF4444', color: '#B91C1C' },
-            { text: 'I want an ice cream!', color: '#334155' },
-            { text: '»', bg: '#FEE2E2', stroke: '#EF4444', color: '#B91C1C' },
-          ]
-        : [
-            { text: 'Leo dice', color: '#475569' },
-            { text: ': «', bg: '#FEE2E2', stroke: '#EF4444', color: '#B91C1C' },
-            { text: 'Voglio un gelato!', color: '#334155' },
-            { text: '»', bg: '#FEE2E2', stroke: '#EF4444', color: '#B91C1C' },
-          ],
-      w / 2,
-      238,
-      38
-    );
-
-    // Magic arrow badge
-    drawPill(ctx, w / 2 - 190, 304, 380, 56, 18, '#FEF3C7', '#F59E0B', 4);
-    ctx.fillStyle = '#B45309';
-    ctx.font = '800 26px Montserrat, sans-serif';
-    ctx.fillText(isEn ? '⬇  ADD BRIDGE: "THAT"  ⬇' : '⬇  METTI IL PONTE: "CHE"  ⬇', w / 2, 333);
-
-    // Bottom row: Indirect (bright emerald win!)
-    drawPill(ctx, 64, 382, w - 128, 184, 26, '#ECFDF5', '#10B981', 6);
-    ctx.fillStyle = '#047857';
-    ctx.font = '800 24px Montserrat, sans-serif';
-    ctx.fillText(isEn ? 'INDIRECT SPEECH ✓' : 'DISCORSO INDIRETTO ✓', w / 2, 418);
-    drawHighlightedTokens(
-      ctx,
-      isEn
-        ? [
-            { text: 'Leo says', color: '#0F172A' },
-            { text: 'that', bg: '#FEF3C7', stroke: '#F59E0B', color: '#B45309' },
-            { text: 'he wants', bg: '#D1FAE5', stroke: '#10B981', color: '#065F46' },
-            { text: 'an ice cream.', color: '#0F172A' },
-          ]
-        : [
-            { text: 'Leo dice', color: '#0F172A' },
-            { text: 'che', bg: '#FEF3C7', stroke: '#F59E0B', color: '#B45309' },
-            { text: 'vuole', bg: '#D1FAE5', stroke: '#10B981', color: '#065F46' },
-            { text: 'un gelato.', color: '#0F172A' },
-          ],
-      w / 2,
-      494,
-      46
-    );
-  } else if (slideIndex === 3) {
-    // Ch 4: Pronomi & Possessivi (mio -> suo)
-    ctx.fillStyle = '#FFFFFF';
-    ctx.font = '800 42px Montserrat, sans-serif';
-    ctx.fillText(isEn ? 'TRICK 1: WATCH PRONOUNS!' : 'TRUCCO 1: ATTENTI A "IO" E "MIO"!', w / 2, 68);
-
-    // Direct
-    drawPill(ctx, 64, 152, w - 128, 134, 24, '#F5F3FF', '#8B5CF6', 4);
-    ctx.fillStyle = '#6D28D9';
-    ctx.font = '800 22px Montserrat, sans-serif';
-    ctx.fillText(isEn ? 'DIRECT SPEECH' : 'DISCORSO DIRETTO', w / 2, 184);
-    drawHighlightedTokens(
-      ctx,
-      isEn
-        ? [
-            { text: 'Mia says: «', color: '#334155' },
-            { text: 'My', bg: '#FFEDD5', stroke: '#F97316', color: '#C2410C' },
-            { text: 'backpack is red.»', color: '#334155' },
-          ]
-        : [
-            { text: 'Mia dice: «Il', color: '#334155' },
-            { text: 'mio', bg: '#FFEDD5', stroke: '#F97316', color: '#C2410C' },
-            { text: 'zaino è rosso.»', color: '#334155' },
-          ],
-      w / 2,
-      238,
-      42
-    );
-
-    // Transformation helper chips
-    drawHighlightedTokens(
-      ctx,
-      isEn
-        ? [
-            { text: 'I → he / she', bg: '#EDE9FE', stroke: '#8B5CF6', color: '#5B21B6' },
-            { text: '   ', color: '#000' },
-            { text: 'my → his / her', bg: '#D1FAE5', stroke: '#10B981', color: '#065F46' },
-          ]
-        : [
-            { text: 'io → lui / lei', bg: '#EDE9FE', stroke: '#8B5CF6', color: '#5B21B6' },
-            { text: '   ', color: '#000' },
-            { text: 'mio → suo', bg: '#D1FAE5', stroke: '#10B981', color: '#065F46' },
-          ],
-      w / 2,
-      332,
-      30
-    );
-
-    // Indirect result
-    drawPill(ctx, 64, 384, w - 128, 182, 26, '#ECFDF5', '#10B981', 6);
-    ctx.fillStyle = '#047857';
-    ctx.font = '800 24px Montserrat, sans-serif';
-    ctx.fillText(isEn ? 'INDIRECT SPEECH ✓' : 'DISCORSO INDIRETTO ✓', w / 2, 420);
-    drawHighlightedTokens(
-      ctx,
-      isEn
-        ? [
-            { text: 'Mia says', color: '#0F172A' },
-            { text: 'that', bg: '#FEF3C7', stroke: '#F59E0B', color: '#B45309' },
-            { text: 'her', bg: '#D1FAE5', stroke: '#10B981', color: '#065F46' },
-            { text: 'backpack is red.', color: '#0F172A' },
-          ]
-        : [
-            { text: 'Mia dice', color: '#0F172A' },
-            { text: 'che', bg: '#FEF3C7', stroke: '#F59E0B', color: '#B45309' },
-            { text: 'il', color: '#0F172A' },
-            { text: 'suo', bg: '#D1FAE5', stroke: '#10B981', color: '#065F46' },
-            { text: 'zaino è rosso.', color: '#0F172A' },
-          ],
-      w / 2,
-      494,
-      44
-    );
-  } else if (slideIndex === 4) {
-    // Ch 5a: Domande (? -> SE)
-    ctx.fillStyle = '#FFFFFF';
-    ctx.font = '800 42px Montserrat, sans-serif';
-    ctx.fillText(isEn ? 'TRICK 2: QUESTIONS USE "IF"!' : 'TRUCCO 2: LE DOMANDE USANO "SE"!', w / 2, 68);
-
-    drawPill(ctx, 64, 154, w - 128, 140, 24, '#ECFEFF', '#06B6D4', 4);
-    ctx.fillStyle = '#0E7490';
-    ctx.font = '800 22px Montserrat, sans-serif';
-    ctx.fillText(isEn ? 'DIRECT QUESTION (with ?)' : 'DOMANDA DIRETTA (con il ?)', w / 2, 186);
-    drawHighlightedTokens(
-      ctx,
-      isEn
-        ? [
-            { text: 'Leo asks: «Are you coming', color: '#1E293B' },
-            { text: '?', bg: '#FCE7F3', stroke: '#EC4899', color: '#BE185D' },
-            { text: '»', color: '#1E293B' },
-          ]
-        : [
-            { text: 'Leo chiede: «Vieni al parco', color: '#1E293B' },
-            { text: '?', bg: '#FCE7F3', stroke: '#EC4899', color: '#BE185D' },
-            { text: '»', color: '#1E293B' },
-          ],
-      w / 2,
-      244,
-      40
-    );
-
-    drawPill(ctx, w / 2 - 285, 312, 570, 56, 18, '#FEF3C7', '#F59E0B', 4);
-    ctx.fillStyle = '#B45309';
-    ctx.font = '800 24px Montserrat, sans-serif';
-    ctx.fillText(isEn ? 'REMOVE "?"  →  USE BRIDGE "IF"' : 'VIA IL "?"  →  PONTE "SE" + PUNTO "."', w / 2, 341);
-
-    drawPill(ctx, 64, 388, w - 128, 180, 26, '#ECFDF5', '#10B981', 6);
-    ctx.fillStyle = '#047857';
-    ctx.font = '800 24px Montserrat, sans-serif';
-    ctx.fillText(isEn ? 'INDIRECT QUESTION ✓' : 'DISCORSO INDIRETTO ✓', w / 2, 424);
-    drawHighlightedTokens(
-      ctx,
-      isEn
-        ? [
-            { text: 'Leo asks', color: '#0F172A' },
-            { text: 'if', bg: '#FEF3C7', stroke: '#F59E0B', color: '#B45309' },
-            { text: 'she is coming to the park', color: '#0F172A' },
-            { text: '.', bg: '#D1FAE5', stroke: '#10B981', color: '#065F46' },
-          ]
-        : [
-            { text: 'Leo chiede', color: '#0F172A' },
-            { text: 'se', bg: '#FEF3C7', stroke: '#F59E0B', color: '#B45309' },
-            { text: 'viene al parco', color: '#0F172A' },
-            { text: '.', bg: '#D1FAE5', stroke: '#10B981', color: '#065F46' },
-          ],
-      w / 2,
-      498,
-      42
-    );
-  } else if (slideIndex === 5) {
-    // Ch 5b: Comandi / Inviti (! -> DI + infinito)
-    ctx.fillStyle = '#FFFFFF';
-    ctx.font = '800 42px Montserrat, sans-serif';
-    ctx.fillText(isEn ? 'TRICK 3: COMMANDS USE "TO"!' : 'TRUCCO 3: I COMANDI USANO "DI"!', w / 2, 68);
-
-    drawPill(ctx, 64, 154, w - 128, 140, 24, '#FFF7ED', '#F97316', 4);
-    ctx.fillStyle = '#C2410C';
-    ctx.font = '800 22px Montserrat, sans-serif';
-    ctx.fillText(isEn ? 'DIRECT COMMAND (with !)' : 'COMANDO O INVITO DIRETTO (con !)', w / 2, 186);
-    drawHighlightedTokens(
-      ctx,
-      isEn
-        ? [
-            { text: 'Mom says: «', color: '#1E293B' },
-            { text: 'Put on', bg: '#FFEDD5', stroke: '#F97316', color: '#C2410C' },
-            { text: 'your jacket!»', color: '#1E293B' },
-          ]
-        : [
-            { text: 'La mamma dice: «', color: '#1E293B' },
-            { text: 'Metti', bg: '#FFEDD5', stroke: '#F97316', color: '#C2410C' },
-            { text: 'la giacca!»', color: '#1E293B' },
-          ],
-      w / 2,
-      244,
-      40
-    );
-
-    drawPill(ctx, w / 2 - 260, 312, 520, 56, 18, '#FEF3C7', '#F59E0B', 4);
-    ctx.fillStyle = '#B45309';
-    ctx.font = '800 25px Montserrat, sans-serif';
-    ctx.fillText(isEn ? 'USE "TO" + BASE VERB!' : 'PONTE "DI" + VERBO ALL\'INFINITO!', w / 2, 341);
-
-    drawPill(ctx, 64, 388, w - 128, 180, 26, '#ECFDF5', '#10B981', 6);
-    ctx.fillStyle = '#047857';
-    ctx.font = '800 24px Montserrat, sans-serif';
-    ctx.fillText(isEn ? 'INDIRECT COMMAND ✓' : 'DISCORSO INDIRETTO ✓', w / 2, 424);
-    drawHighlightedTokens(
-      ctx,
-      isEn
-        ? [
-            { text: 'Mom tells Leo', color: '#0F172A' },
-            { text: 'to put on', bg: '#D1FAE5', stroke: '#10B981', color: '#065F46' },
-            { text: 'his jacket.', color: '#0F172A' },
-          ]
-        : [
-            { text: 'La mamma dice a Leo', color: '#0F172A' },
-            { text: 'di mettere', bg: '#D1FAE5', stroke: '#10B981', color: '#065F46' },
-            { text: 'la giacca.', color: '#0F172A' },
-          ],
-      w / 2,
-      498,
-      38
-    );
-  } else if (slideIndex === 6) {
-    // Ch 6a: Sfida Lampo — Question!
-    ctx.fillStyle = '#FFFFFF';
-    ctx.font = '800 44px Montserrat, sans-serif';
-    ctx.fillText(isEn ? '★ QUICK CHALLENGE! YOUR TURN! ★' : '★ SFIDA LAMPO! TOCCA A TE! ★', w / 2, 68);
-
-    drawPill(ctx, 64, 156, w - 128, 146, 26, '#EFF6FF', '#0EA5E9', 5);
-    ctx.fillStyle = '#0369A1';
-    ctx.font = '800 23px Montserrat, sans-serif';
-    ctx.fillText(isEn ? 'TRANSFORM INTO INDIRECT SPEECH:' : 'TRASFORMA IN DISCORSO INDIRETTO:', w / 2, 190);
-    drawHighlightedTokens(
-      ctx,
-      isEn
-        ? [
-            { text: 'Mia exclaims: «', color: '#0F172A' },
-            { text: 'My', bg: '#FFEDD5', stroke: '#F97316', color: '#C2410C' },
-            { text: 'dog runs fast!»', color: '#0F172A' },
-          ]
-        : [
-            { text: 'Mia esclama: «Il', color: '#0F172A' },
-            { text: 'mio', bg: '#FFEDD5', stroke: '#F97316', color: '#C2410C' },
-            { text: 'cane corre veloce!»', color: '#0F172A' },
-          ],
-      w / 2,
-      250,
-      40
-    );
-
-    drawPill(ctx, 64, 344, w - 128, 210, 28, '#FFFBEB', '#F59E0B', 6);
-    ctx.fillStyle = '#B45309';
-    ctx.font = '800 26px Montserrat, sans-serif';
-    ctx.fillText(isEn ? 'THINK FOR 3 SECONDS... 🤔' : 'PENSACI UN ATTIMO... 🤔', w / 2, 392);
-    drawHighlightedTokens(
-      ctx,
-      isEn
-        ? [
-            { text: 'Mia exclaims', color: '#1E293B' },
-            { text: '???', bg: '#FEF3C7', stroke: '#F59E0B', color: '#B45309' },
-            { text: '???', bg: '#FCE7F3', stroke: '#EC4899', color: '#BE185D' },
-            { text: 'dog runs fast.', color: '#1E293B' },
-          ]
-        : [
-            { text: 'Mia esclama', color: '#1E293B' },
-            { text: '???', bg: '#FEF3C7', stroke: '#F59E0B', color: '#B45309' },
-            { text: 'il', color: '#1E293B' },
-            { text: '???', bg: '#FCE7F3', stroke: '#EC4899', color: '#BE185D' },
-            { text: 'cane corre veloce.', color: '#1E293B' },
-          ],
-      w / 2,
-      478,
-      40
-    );
-  } else {
-    // Ch 6b: Sfida Lampo — Solution & Celebration!
-    ctx.fillStyle = '#FFFFFF';
-    ctx.font = '800 44px Montserrat, sans-serif';
-    ctx.fillText(isEn ? '★ AWESOME! YOU DID IT! ★' : '★ BRAVISSIMO! RISPOSTA ESATTA! ★', w / 2, 68);
-
-    drawPill(ctx, 64, 156, w - 128, 178, 28, '#ECFDF5', '#10B981', 6);
-    ctx.fillStyle = '#047857';
-    ctx.font = '800 24px Montserrat, sans-serif';
-    ctx.fillText(isEn ? 'INDIRECT SPEECH SOLUTION ✓' : 'SOLUZIONE IN DISCORSO INDIRETTO ✓', w / 2, 196);
-    drawHighlightedTokens(
-      ctx,
-      isEn
-        ? [
-            { text: 'Mia exclaims', color: '#0F172A' },
-            { text: 'that', bg: '#FEF3C7', stroke: '#F59E0B', color: '#B45309' },
-            { text: 'her', bg: '#D1FAE5', stroke: '#10B981', color: '#065F46' },
-            { text: 'dog runs fast.', color: '#0F172A' },
-          ]
-        : [
-            { text: 'Mia esclama', color: '#0F172A' },
-            { text: 'che', bg: '#FEF3C7', stroke: '#F59E0B', color: '#B45309' },
-            { text: 'il', color: '#0F172A' },
-            { text: 'suo', bg: '#D1FAE5', stroke: '#10B981', color: '#065F46' },
-            { text: 'cane corre veloce.', color: '#0F172A' },
-          ],
-      w / 2,
-      272,
-      42
-    );
-
-    // Quick pocket cheat-sheet at bottom!
-    const recap = isEn
-      ? [
-          { t: 'DIRECT:  : « ... »', bg: '#E0F2FE', st: '#0EA5E9', col: '#0369A1' },
-          { t: 'BRIDGES:  that • if • to', bg: '#FEF3C7', st: '#F59E0B', col: '#B45309' },
-          { t: 'PRONOUNS:  my → his/her', bg: '#DCFCE7', st: '#10B981', col: '#047857' },
-        ]
-      : [
-          { t: 'DIRETTO:  : « ... »', bg: '#E0F2FE', st: '#0EA5E9', col: '#0369A1' },
-          { t: 'PONTI:  che • se • di', bg: '#FEF3C7', st: '#F59E0B', col: '#B45309' },
-          { t: 'PRONOMI:  mio → suo', bg: '#DCFCE7', st: '#10B981', col: '#047857' },
-        ];
-
-    recap.forEach((r, idx) => {
-      const bx = 56 + idx * 342;
-      drawPill(ctx, bx, 388, 324, 148, 22, r.bg, r.st, 5);
-      ctx.fillStyle = r.col;
-      ctx.font = '800 21px Montserrat, sans-serif';
-      ctx.fillText(r.t, bx + 162, 464);
-    });
-  }
-}
-
-function paintBridgeBadge(canvas, word, borderColor) {
-  const ctx = canvas.getContext('2d');
-  const w = canvas.width;
-  const h = canvas.height;
-  ctx.clearRect(0, 0, w, h);
-  drawPill(ctx, 18, 18, w - 36, h - 36, 44, '#FFFBEB', borderColor, 10);
-  ctx.fillStyle = '#B45309';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.font = '800 84px Montserrat, sans-serif';
-  ctx.fillText(word, w / 2, h / 2 + 4);
-}
-
-function paintBubbleSprite(canvas, text, bgColor, borderColor, textColor) {
-  const ctx = canvas.getContext('2d');
-  const w = canvas.width;
-  const h = canvas.height;
-  ctx.clearRect(0, 0, w, h);
-
-  // Cute comic speech bubble + little pointer tail at bottom
-  drawPill(ctx, 20, 14, w - 40, h - 54, 34, bgColor, borderColor, 8);
-  ctx.beginPath();
-  ctx.moveTo(w / 2 - 24, h - 42);
-  ctx.lineTo(w / 2, h - 8);
-  ctx.lineTo(w / 2 + 24, h - 42);
-  ctx.closePath();
-  ctx.fillStyle = bgColor;
-  ctx.fill();
-  ctx.lineWidth = 6;
-  ctx.strokeStyle = borderColor;
-  ctx.stroke();
-  // Cover inner stroke seam
-  ctx.fillStyle = bgColor;
-  ctx.fillRect(w / 2 - 22, h - 48, 44, 12);
-
-  let fontSize = 38;
-  ctx.font = `800 ${fontSize}px Montserrat, Inter, sans-serif`;
-  while (ctx.measureText(text).width > w - 100 && fontSize > 22) {
-    fontSize -= 2;
-    ctx.font = `800 ${fontSize}px Montserrat, Inter, sans-serif`;
-  }
-  ctx.fillStyle = textColor;
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText(text, w / 2, (h - 40) / 2 + 8);
-}
-
-function makeMeadowTexture(THREE) {
+function makeTextBadgeTexture(THREE, text, bg, border, fg = '#1e293b', w = 512, h = 192, fontSize = 72) {
   const c = document.createElement('canvas');
-  c.width = 512;
-  c.height = 512;
+  c.width = w;
+  c.height = h;
   const ctx = c.getContext('2d');
-  const g = ctx.createRadialGradient(256, 256, 20, 256, 256, 260);
-  g.addColorStop(0, '#6EE787');
-  g.addColorStop(0.6, '#4ADE80');
-  g.addColorStop(1, '#22C55E');
-  ctx.fillStyle = g;
-  ctx.fillRect(0, 0, 512, 512);
-
-  // Playful soft grass tufts
-  for (let i = 0; i < 240; i += 1) {
-    const x = hash(i * 3.7) * 512;
-    const y = hash(i * 8.1) * 512;
-    ctx.fillStyle = i % 2 === 0 ? 'rgba(21, 128, 61, 0.16)' : 'rgba(187, 247, 208, 0.25)';
-    ctx.beginPath();
-    ctx.arc(x, y, 4 + hash(i * 2.1) * 9, 0, Math.PI * 2);
-    ctx.fill();
-  }
-
-  // Warm sandy park path across center
-  ctx.fillStyle = '#FDE68A';
-  ctx.beginPath();
-  ctx.ellipse(256, 290, 170, 52, 0, 0, Math.PI * 2);
-  ctx.fill();
-
+  ctx.clearRect(0, 0, w, h);
+  drawRoundedPill(ctx, 14, 14, w - 28, h - 28, 38, bg, border, 10);
+  ctx.fillStyle = fg;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.font = `800 ${fontSize}px Montserrat, "Segoe UI", sans-serif`;
+  ctx.fillText(text, w / 2, h / 2 + 2);
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
   return tex;
 }
 
-// ---------------------------------------------------------------------------
-// Lesson factory (LESSON_SPEC.md contract)
-// ---------------------------------------------------------------------------
-export function createLesson({ THREE, scene, renderer }) {
+function drawStorybookBoard(ctx, w, h, chapterIdx, lang, t) {
+  const isEn = lang === 'en';
+  ctx.clearRect(0, 0, w, h);
+
+  // Warm parchment & subtle vignette background
+  const bg = ctx.createLinearGradient(0, 0, 0, h);
+  bg.addColorStop(0, '#fff9eb');
+  bg.addColorStop(1, '#f3e5c6');
+  drawRoundedPill(ctx, 12, 12, w - 24, h - 24, 48, bg, '#8b5a2b', 18);
+
+  // Inner brass hairline
+  ctx.beginPath();
+  ctx.roundRect(38, 38, w - 76, h - 76, 32);
+  ctx.strokeStyle = 'rgba(180, 122, 48, 0.45)';
+  ctx.lineWidth = 4;
+  ctx.stroke();
+
+  const headerColors = ['#0284c7', '#e11d48', '#059669', '#7c3aed', '#d97706', '#dc2626'];
+  const headerTitles = isEn
+    ? [
+        'COMIC PARK • TWO WAYS TO SPEAK',
+        'RULE 1 • DIRECT SPEECH',
+        'RULE 2 • THE BRIDGE "THAT"',
+        'TRICK 1 • PRONOUNS CHANGE',
+        'TRICK 2 • QUESTIONS & ORDERS',
+        'FINAL CHALLENGE!',
+      ]
+    : [
+        'PARCO DEI FUMETTI • DUE MODI DI RACCONTARE',
+        'REGOLA 1 • DISCORSO DIRETTO',
+        'REGOLA 2 • IL PONTE «che»',
+        'TRUCCO 1 • ATTENTI AI PRONOMI',
+        'TRUCCO 2 • DOMANDE E COMANDI',
+        'SFIDA FINALE!',
+      ];
+
+  drawRoundedPill(ctx, 90, 62, w - 180, 88, 44, headerColors[chapterIdx] || '#0284c7');
+  ctx.fillStyle = '#FFFFFF';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.font = '800 42px Montserrat, "Segoe UI", sans-serif';
+  ctx.fillText(headerTitles[chapterIdx] || headerTitles[0], w / 2, 108);
+
+  ctx.textBaseline = 'middle';
+
+  if (chapterIdx === 0) {
+    drawRoundedPill(ctx, 90, 210, 630, 320, 34, '#e0f2fe', '#0284c7', 8);
+    drawRoundedPill(ctx, 816, 210, 630, 320, 34, '#dcfce7', '#059669', 8);
+    ctx.fillStyle = '#0369a1';
+    ctx.font = '800 44px Montserrat, "Segoe UI", sans-serif';
+    ctx.fillText(isEn ? 'DIRECT SPEECH' : 'DISCORSO DIRETTO', 405, 290);
+    ctx.fillStyle = '#0f172a';
+    ctx.font = '700 40px Inter, "Segoe UI", sans-serif';
+    ctx.fillText(':  « ... »', 405, 378);
+    ctx.fillStyle = '#334155';
+    ctx.font = '600 30px Inter, "Segoe UI", sans-serif';
+    ctx.fillText(isEn ? 'Exact spoken words' : 'Parole esatte di chi parla', 405, 456);
+
+    ctx.fillStyle = '#047857';
+    ctx.font = '800 44px Montserrat, "Segoe UI", sans-serif';
+    ctx.fillText(isEn ? 'INDIRECT SPEECH' : 'DISCORSO INDIRETTO', 1131, 290);
+    ctx.fillStyle = '#0f172a';
+    ctx.font = '700 40px Inter, "Segoe UI", sans-serif';
+    ctx.fillText(isEn ? 'that • if • to' : 'che • se • di', 1131, 378);
+    ctx.fillStyle = '#334155';
+    ctx.font = '600 30px Inter, "Segoe UI", sans-serif';
+    ctx.fillText(isEn ? 'Retelling the sentence' : 'Racconto senza virgolette', 1131, 456);
+
+    ctx.fillStyle = '#92400e';
+    ctx.font = '700 34px Inter, "Segoe UI", sans-serif';
+    ctx.fillText(isEn ? 'Leo & Mia show you how!' : 'Leo, Mia, Luna e Pippo ti guidano passo passo!', w / 2, 622);
+  } else if (chapterIdx === 1) {
+    drawRoundedPill(ctx, 110, 224, w - 220, 200, 34, '#fff1f2', '#e11d48', 8);
+    ctx.fillStyle = '#1e293b';
+    ctx.font = '700 48px Inter, "Segoe UI", sans-serif';
+    ctx.fillText(
+      isEn ? 'Leo says: “I want an ice cream!”' : 'Leo dice: «Voglio un gelato!»',
+      w / 2,
+      324
+    );
+
+    const tags = isEn
+      ? [
+          [':', 'Colon', '#e11d48'],
+          ['“ ”', 'Quotes', '#0284c7'],
+          ['A', 'Capital', '#059669'],
+        ]
+      : [
+          [':', 'Due punti', '#e11d48'],
+          ['« »', 'Virgolette', '#0284c7'],
+          ['A', 'Maiuscola', '#059669'],
+        ];
+    tags.forEach(([sym, lbl, col], idx) => {
+      const bx = 140 + idx * 440;
+      drawRoundedPill(ctx, bx, 480, 376, 175, 28, '#FFFFFF', col, 8);
+      ctx.fillStyle = col;
+      ctx.font = '800 58px Montserrat, "Segoe UI", sans-serif';
+      ctx.fillText(sym, bx + 188, 542);
+      ctx.fillStyle = '#1e293b';
+      ctx.font = '700 34px Inter, "Segoe UI", sans-serif';
+      ctx.fillText(lbl, bx + 188, 616);
+    });
+  } else if (chapterIdx === 2) {
+    drawRoundedPill(ctx, 110, 200, w - 220, 128, 28, '#f1f5f9', '#94a3b8', 6);
+    ctx.fillStyle = '#64748b';
+    ctx.font = '700 40px Inter, "Segoe UI", sans-serif';
+    ctx.fillText(isEn ? 'Leo says: “I want an ice cream!”' : 'Leo dice: «Voglio un gelato!»', w / 2, 264);
+
+    // Transformation arrow + bridge word
+    drawRoundedPill(ctx, 560, 358, 416, 86, 43, '#fef3c7', '#d97706', 7);
+    ctx.fillStyle = '#b45309';
+    ctx.font = '800 40px Montserrat, "Segoe UI", sans-serif';
+    ctx.fillText(isEn ? 'BRIDGE → THAT' : 'PONTE → CHE', w / 2, 403);
+
+    drawRoundedPill(ctx, 110, 476, w - 220, 165, 34, '#dcfce7', '#059669', 9);
+    ctx.fillStyle = '#064e3b';
+    ctx.font = '800 46px Inter, "Segoe UI", sans-serif';
+    ctx.fillText(
+      isEn ? 'Leo says THAT he wants an ice cream.' : 'Leo dice CHE vuole un gelato.',
+      w / 2,
+      558
+    );
+  } else if (chapterIdx === 3) {
+    drawRoundedPill(ctx, 110, 212, w - 220, 130, 28, '#f5f3ff', '#7c3aed', 7);
+    ctx.fillStyle = '#4c1d95';
+    ctx.font = '700 42px Inter, "Segoe UI", sans-serif';
+    ctx.fillText(isEn ? 'Mia says: “MY backpack is red.”' : 'Mia dice: «Il MIO zaino è rosso.»', w / 2, 277);
+
+    const swap = t >= 64.5;
+    drawRoundedPill(ctx, 318, 376, 360, 96, 48, swap ? '#ede9fe' : '#e2e8f0', '#7c3aed', 7);
+    drawRoundedPill(ctx, 858, 376, 360, 96, 48, swap ? '#dcfce7' : '#e2e8f0', '#059669', 7);
+    ctx.fillStyle = '#6d28d9';
+    ctx.font = '800 46px Montserrat, "Segoe UI", sans-serif';
+    ctx.fillText(isEn ? 'MY' : 'MIO', 498, 426);
+    ctx.fillStyle = '#b45309';
+    ctx.font = '800 54px Montserrat, "Segoe UI", sans-serif';
+    ctx.fillText('→', w / 2, 426);
+    ctx.fillStyle = '#047857';
+    ctx.font = '800 46px Montserrat, "Segoe UI", sans-serif';
+    ctx.fillText(isEn ? 'HER' : 'SUO', 1038, 426);
+
+    drawRoundedPill(ctx, 110, 506, w - 220, 148, 34, '#dcfce7', '#059669', 9);
+    ctx.fillStyle = '#064e3b';
+    ctx.font = '800 42px Inter, "Segoe UI", sans-serif';
+    ctx.fillText(
+      isEn ? 'Mia says that HER backpack is red.' : 'Mia dice che il SUO zaino è rosso.',
+      w / 2,
+      580
+    );
+  } else if (chapterIdx === 4) {
+    drawRoundedPill(ctx, 90, 210, 646, 420, 34, '#e0f2fe', '#0284c7', 8);
+    drawRoundedPill(ctx, 800, 210, 646, 420, 34, '#fef3c7', '#d97706', 8);
+
+    ctx.fillStyle = '#0369a1';
+    ctx.font = '800 44px Montserrat, "Segoe UI", sans-serif';
+    ctx.fillText(isEn ? 'QUESTION  (?  →  if)' : 'DOMANDA  (?  →  se)', 413, 286);
+    ctx.fillStyle = '#334155';
+    ctx.font = '700 34px Inter, "Segoe UI", sans-serif';
+    ctx.fillText(isEn ? '“Are you coming?”' : '«Vieni al parco?»', 413, 392);
+    ctx.fillStyle = '#0284c7';
+    ctx.font = '800 36px Inter, "Segoe UI", sans-serif';
+    ctx.fillText(isEn ? 'Leo asks IF she is coming.' : 'Leo chiede SE viene al parco.', 413, 514);
+
+    ctx.fillStyle = '#b45309';
+    ctx.font = '800 44px Montserrat, "Segoe UI", sans-serif';
+    ctx.fillText(isEn ? 'ORDER  (→  to)' : 'COMANDO  (→  di)', 1123, 286);
+    ctx.fillStyle = '#334155';
+    ctx.font = '700 34px Inter, "Segoe UI", sans-serif';
+    ctx.fillText(isEn ? '“Put on your jacket!”' : '«Metti la giacca!»', 1123, 392);
+    ctx.fillStyle = '#d97706';
+    ctx.font = '800 34px Inter, "Segoe UI", sans-serif';
+    ctx.fillText(isEn ? 'Mom tells Leo TO wear it.' : 'Mamma dice DI mettere la giacca.', 1123, 514);
+  } else {
+    const solved = t >= 104.0;
+    drawRoundedPill(ctx, 110, 210, w - 220, 150, 32, '#fff1f2', '#e11d48', 8);
+    ctx.fillStyle = '#1e293b';
+    ctx.font = '700 44px Inter, "Segoe UI", sans-serif';
+    ctx.fillText(
+      isEn ? 'Mia exclaims: “MY dog runs fast!”' : 'Mia esclama: «Il MIO cane corre veloce!»',
+      w / 2,
+      285
+    );
+
+    if (!solved) {
+      drawRoundedPill(ctx, 250, 420, w - 500, 190, 38, '#fef3c7', '#d97706', 9);
+      ctx.fillStyle = '#b45309';
+      ctx.font = '800 50px Montserrat, "Segoe UI", sans-serif';
+      ctx.fillText(isEn ? 'Think... How does it change?' : 'Pensaci... Come diventa?', w / 2, 516);
+    } else {
+      drawRoundedPill(ctx, 110, 412, w - 220, 210, 38, '#dcfce7', '#059669', 10);
+      ctx.fillStyle = '#047857';
+      ctx.font = '800 38px Montserrat, "Segoe UI", sans-serif';
+      ctx.fillText(isEn ? 'BRAVO! GRAMMAR CHAMPION!' : 'BRAVISSIMO! RISPOSTA ESATTA!', w / 2, 474);
+      ctx.fillStyle = '#064e3b';
+      ctx.font = '800 42px Inter, "Segoe UI", sans-serif';
+      ctx.fillText(
+        isEn ? 'Mia exclaims that HER dog runs fast!' : 'Mia esclama che il SUO cane corre veloce!',
+        w / 2,
+        556
+      );
+    }
+  }
+}
+
+// ===========================================================================
+// 3D Lesson Factory
+// ===========================================================================
+export function createLesson({ THREE, scene }) {
   const root = new THREE.Group();
-  const disposables = [];
-  const tGeo = (g) => { disposables.push(g); return g; };
-  const tMat = (m) => { disposables.push(m); return m; };
-  const tTex = (tx) => { disposables.push(tx); return tx; };
-  const maxAniso = renderer?.capabilities?.getMaxAnisotropy ? Math.min(8, renderer.capabilities.getMaxAnisotropy()) : 4;
+  const geos = [];
+  const mats = [];
+  const texs = [];
 
-  // World scenery
-  let sunGroup = null;
-  let clouds = [];
+  const trackGeo = (g) => {
+    geos.push(g);
+    return g;
+  };
+  const trackMat = (m) => {
+    mats.push(m);
+    return m;
+  };
+  const trackTex = (tx) => {
+    texs.push(tx);
+    return tx;
+  };
 
-  // Characters
+  let prevBackground = null;
+  let prevFog = null;
+
+  // Dynamic refs updated in update(timeSec, dt, state)
+  let skyMat = null;
+  let waterMat = null;
+  let boardTex = null;
+  let boardCtx = null;
+  let boardCanvas = null;
+  let lastBoardKey = '';
+
   let leo = null;
   let mia = null;
   let luna = null;
   let pippo = null;
-
-  // Props
-  let iceCreamGroup = null;
   let backpackGroup = null;
+  let backpackTagMesh = null;
   let jacketGroup = null;
-  let punctGroup = null;
-  let questionMarkGroup = null;
+  let iceCreamGroup = null;
 
-  // Rainbow Bridge + Keystone Word Badge
+  let punctGroup = null; // : « » sculpted crystal-gold symbols
+  let questionMarkMesh = null;
   let bridgeGroup = null;
-  let bridgeBadge = null;
-  let bridgeCanvas = null;
-  let bridgeTex = null;
+  let bridgeGlowLight = null;
+  let medallionChe = null;
+  let medallionSe = null;
+  let medallionDi = null;
+  let bubbleLeo = null;
+  let bubbleMia = null;
 
-  // Hero Storybook Board (cinema safe zone)
-  let boardGroup = null;
-  let boardCanvas = null;
-  let boardTex = null;
-  let boardMat = null;
+  let trees = [];
+  let butterflies = [];
+  let motesPoints = null;
+  let confettiGroup = null;
+  let confettiItems = [];
+  let lanternLights = [];
+  let accentBackpackLight = null;
+  let accentBoardLight = null;
+  let keyLight = null;
 
-  // Speech bubbles over Leo & Mia
-  let leoBubble = null;
-  let miaBubble = null;
+  // Reusable math objects
+  let tmpTagTexMio = null;
+  let tmpTagTexSuo = null;
+  let currentTagIsSuo = null;
 
-  // Celebration confetti
-  let confettiPieces = [];
+  function makeBox(w, h, d, mat) {
+    const m = new THREE.Mesh(trackGeo(new THREE.BoxGeometry(w, h, d)), mat);
+    m.castShadow = true;
+    m.receiveShadow = true;
+    return m;
+  }
 
-  // Deterministic dirty-tracking for CanvasTextures
-  let lastSlide = -1;
-  let lastLang = '';
-  let lastBridgeWord = '';
+  function makeSphere(r, ws, hs, mat) {
+    const m = new THREE.Mesh(trackGeo(new THREE.SphereGeometry(r, ws, hs)), mat);
+    m.castShadow = true;
+    m.receiveShadow = true;
+    return m;
+  }
 
-  function createKidCharacter({ shirtColor, pantsColor, hairColor, hasCap, hasPigtails }) {
-    const g = new THREE.Group();
+  function makeCyl(rt, rb, h, seg, mat) {
+    const m = new THREE.Mesh(trackGeo(new THREE.CylinderGeometry(rt, rb, h, seg)), mat);
+    m.castShadow = true;
+    m.receiveShadow = true;
+    return m;
+  }
 
-    const skinMat = tMat(new THREE.MeshStandardMaterial({ color: 0xfad2b4, roughness: 0.65 }));
-    const shirtMat = tMat(new THREE.MeshStandardMaterial({ color: shirtColor, roughness: 0.58 }));
-    const pantsMat = tMat(new THREE.MeshStandardMaterial({ color: pantsColor, roughness: 0.72 }));
-    const hairMat = tMat(new THREE.MeshStandardMaterial({ color: hairColor, roughness: 0.75 }));
-    const eyeMat = tMat(new THREE.MeshBasicMaterial({ color: 0x111827 }));
-    const whiteMat = tMat(new THREE.MeshBasicMaterial({ color: 0xffffff }));
-    const cheekMat = tMat(new THREE.MeshBasicMaterial({ color: 0xfb7185 }));
-    const shoeMat = tMat(new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.45 }));
+  // -------------------------------------------------------------------------
+  // Character Builders (multi-articulated stylized CGI)
+  // -------------------------------------------------------------------------
+  function buildChildCharacter({ shirtTex, pantsColor, hairColor, skinColor, isGirl = false }) {
+    const grp = new THREE.Group();
+    const skinMat = trackMat(new THREE.MeshStandardMaterial({ color: skinColor, roughness: 0.62, metalness: 0.02 }));
+    const shirtMat = trackMat(new THREE.MeshStandardMaterial({ map: shirtTex, roughness: 0.78, metalness: 0.02 }));
+    const pantsMat = trackMat(new THREE.MeshStandardMaterial({ color: pantsColor, roughness: 0.85, metalness: 0.02 }));
+    const shoeMat = trackMat(new THREE.MeshStandardMaterial({ color: '#f8fafc', roughness: 0.55, metalness: 0.05 }));
+    const hairMat = trackMat(new THREE.MeshStandardMaterial({ color: hairColor, roughness: 0.58, metalness: 0.06 }));
+    const eyeWhiteMat = trackMat(new THREE.MeshPhysicalMaterial({ color: '#ffffff', roughness: 0.15, clearcoat: 0.9 }));
+    const pupilMat = trackMat(new THREE.MeshPhysicalMaterial({ color: '#111827', roughness: 0.08, clearcoat: 1.0 }));
 
-    // Rounded cute body
-    const torso = new THREE.Mesh(tGeo(new THREE.CylinderGeometry(0.38, 0.44, 0.92, 18)), shirtMat);
-    torso.position.y = 1.12;
-    torso.castShadow = true;
+    // Legs (pivoted at hip)
+    const legL = new THREE.Group();
+    legL.position.set(-0.2, 0.86, 0);
+    const legLM = makeCyl(0.11, 0.095, 0.68, 12, pantsMat);
+    legLM.position.y = -0.34;
+    const shoeL = makeBox(0.22, 0.14, 0.34, shoeMat);
+    shoeL.position.set(0, -0.74, 0.06);
+    legL.add(legLM, shoeL);
 
-    // Legs + cute sneakers
-    const legGeo = tGeo(new THREE.CylinderGeometry(0.13, 0.12, 0.62, 12));
-    const shoeGeo = tGeo(new THREE.SphereGeometry(0.17, 12, 10));
-    const lLeg = new THREE.Mesh(legGeo, pantsMat);
-    lLeg.position.set(-0.18, 0.42, 0);
-    const rLeg = new THREE.Mesh(legGeo, pantsMat);
-    rLeg.position.set(0.18, 0.42, 0);
-    const lShoe = new THREE.Mesh(shoeGeo, shoeMat);
-    lShoe.scale.set(1, 0.65, 1.35);
-    lShoe.position.set(-0.18, 0.11, 0.05);
-    const rShoe = new THREE.Mesh(shoeGeo, shoeMat);
-    rShoe.scale.set(1, 0.65, 1.35);
-    rShoe.position.set(0.18, 0.11, 0.05);
+    const legR = new THREE.Group();
+    legR.position.set(0.2, 0.86, 0);
+    const legRM = makeCyl(0.11, 0.095, 0.68, 12, pantsMat);
+    legRM.position.y = -0.34;
+    const shoeR = makeBox(0.22, 0.14, 0.34, shoeMat);
+    shoeR.position.set(0, -0.74, 0.06);
+    legR.add(legRM, shoeR);
 
-    // Big expressive Pixar-like head
-    const headPivot = new THREE.Group();
-    headPivot.position.y = 1.98;
-    const head = new THREE.Mesh(tGeo(new THREE.SphereGeometry(0.46, 22, 20)), skinMat);
-    head.castShadow = true;
-    headPivot.add(head);
+    // Torso
+    const torso = makeCyl(0.32, 0.36, 0.82, 16, shirtMat);
+    torso.position.y = 1.28;
+    if (isGirl) {
+      const skirt = makeCyl(0.34, 0.52, 0.34, 18, trackMat(new THREE.MeshStandardMaterial({ color: '#be123c', roughness: 0.72 })));
+      skirt.position.y = -0.26;
+      torso.add(skirt);
+    }
 
-    // Eyes with shiny catchlights + rosy cheeks
-    const eyeGeo = tGeo(new THREE.SphereGeometry(0.068, 12, 12));
-    const glintGeo = tGeo(new THREE.SphereGeometry(0.025, 8, 8));
-    [-0.16, 0.16].forEach((ex) => {
-      const eye = new THREE.Mesh(eyeGeo, eyeMat);
-      eye.position.set(ex, 0.05, 0.41);
-      const glint = new THREE.Mesh(glintGeo, whiteMat);
-      glint.position.set(ex + 0.02, 0.075, 0.465);
-      const cheek = new THREE.Mesh(tGeo(new THREE.CircleGeometry(0.075, 12)), cheekMat);
-      cheek.position.set(ex * 1.45, -0.07, 0.42);
-      cheek.rotation.y = ex > 0 ? 0.32 : -0.32;
-      headPivot.add(eye, glint, cheek);
+    // Neck & Head
+    const neck = makeCyl(0.11, 0.12, 0.18, 12, skinMat);
+    neck.position.y = 1.76;
+
+    const headGrp = new THREE.Group();
+    headGrp.position.y = 2.15;
+    const head = makeSphere(0.38, 22, 18, skinMat);
+    headGrp.add(head);
+
+    // Eyes with glossy catchlights
+    [-0.13, 0.13].forEach((ex) => {
+      const ew = makeSphere(0.068, 12, 10, eyeWhiteMat);
+      ew.position.set(ex, 0.04, 0.33);
+      ew.scale.set(1, 1.15, 0.65);
+      const ep = makeSphere(0.036, 10, 8, pupilMat);
+      ep.position.set(ex, 0.04, 0.368);
+      headGrp.add(ew, ep);
     });
 
-    // Cheerful smile arc
-    const smile = new THREE.Mesh(
-      tGeo(new THREE.TorusGeometry(0.11, 0.022, 8, 16, Math.PI)),
-      tMat(new THREE.MeshBasicMaterial({ color: 0x9f1239 }))
-    );
+    // Nose & cheerful smile
+    const nose = makeSphere(0.042, 10, 8, skinMat);
+    nose.position.set(0, -0.02, 0.375);
+    const smileGeo = trackGeo(new THREE.TorusGeometry(0.09, 0.018, 8, 16, Math.PI));
+    const smile = new THREE.Mesh(smileGeo, trackMat(new THREE.MeshStandardMaterial({ color: '#9f1239', roughness: 0.5 })));
+    smile.position.set(0, -0.1, 0.34);
     smile.rotation.z = Math.PI;
-    smile.position.set(0, -0.09, 0.43);
-    headPivot.add(smile);
+    headGrp.add(nose, smile);
 
-    // Hair cap
-    const hair = new THREE.Mesh(tGeo(new THREE.SphereGeometry(0.485, 20, 14, 0, Math.PI * 2, 0, Math.PI * 0.56)), hairMat);
-    hair.position.set(0, 0.04, -0.04);
-    headPivot.add(hair);
-
-    if (hasCap) {
-      const capMat = tMat(new THREE.MeshStandardMaterial({ color: 0xef4444, roughness: 0.5 }));
-      const capDome = new THREE.Mesh(tGeo(new THREE.SphereGeometry(0.5, 20, 12, 0, Math.PI * 2, 0, Math.PI * 0.46)), capMat);
-      capDome.position.set(0, 0.08, 0);
-      const brim = new THREE.Mesh(tGeo(new THREE.CylinderGeometry(0.48, 0.52, 0.06, 20, 1, false, -0.9, 1.8)), capMat);
-      brim.position.set(0, 0.14, 0.22);
-      brim.rotation.x = 0.18;
-      headPivot.add(capDome, brim);
-    }
-
-    if (hasPigtails) {
-      const bandMat = tMat(new THREE.MeshStandardMaterial({ color: 0xec4899, roughness: 0.4 }));
-      const tailGeo = tGeo(new THREE.SphereGeometry(0.22, 14, 12));
-      [-0.48, 0.48].forEach((px) => {
-        const band = new THREE.Mesh(tGeo(new THREE.TorusGeometry(0.12, 0.04, 8, 16)), bandMat);
-        band.position.set(px * 0.88, 0.08, -0.08);
-        band.rotation.y = Math.PI / 2;
-        const tail = new THREE.Mesh(tailGeo, hairMat);
-        tail.scale.set(0.95, 1.3, 0.95);
-        tail.position.set(px * 1.15, -0.06, -0.1);
-        headPivot.add(band, tail);
+    // Sculpted hair cap + optional pigtails
+    const hairCap = new THREE.Mesh(
+      trackGeo(new THREE.SphereGeometry(0.405, 22, 14, 0, Math.PI * 2, 0, Math.PI * 0.58)),
+      hairMat
+    );
+    hairCap.position.y = 0.05;
+    hairCap.castShadow = true;
+    headGrp.add(hairCap);
+    if (isGirl) {
+      [-0.4, 0.4].forEach((px) => {
+        const tail = makeSphere(0.16, 14, 12, hairMat);
+        tail.position.set(px, -0.02, -0.08);
+        tail.scale.set(0.9, 1.35, 0.9);
+        headGrp.add(tail);
       });
+    } else {
+      const tuft = makeSphere(0.16, 12, 10, hairMat);
+      tuft.position.set(0.08, 0.36, 0.16);
+      tuft.scale.set(1.25, 0.65, 1.0);
+      headGrp.add(tuft);
     }
 
-    // Articulated waving arms
-    const armGeo = tGeo(new THREE.CylinderGeometry(0.1, 0.09, 0.62, 12));
-    const handGeo = tGeo(new THREE.SphereGeometry(0.11, 12, 12));
+    // Arms (pivoted at shoulders)
+    const armL = new THREE.Group();
+    armL.position.set(-0.4, 1.56, 0);
+    const armLM = makeCyl(0.085, 0.075, 0.58, 10, shirtMat);
+    armLM.position.y = -0.26;
+    const handL = makeSphere(0.085, 12, 10, skinMat);
+    handL.position.y = -0.58;
+    armL.add(armLM, handL);
 
-    const leftArm = new THREE.Group();
-    leftArm.position.set(-0.46, 1.44, 0);
-    const lArmM = new THREE.Mesh(armGeo, shirtMat);
-    lArmM.position.y = -0.26;
-    const lHand = new THREE.Mesh(handGeo, skinMat);
-    lHand.position.y = -0.58;
-    leftArm.add(lArmM, lHand);
+    const armR = new THREE.Group();
+    armR.position.set(0.4, 1.56, 0);
+    const armRM = makeCyl(0.085, 0.075, 0.58, 10, shirtMat);
+    armRM.position.y = -0.26;
+    const handR = makeSphere(0.085, 12, 10, skinMat);
+    handR.position.y = -0.58;
+    armR.add(armRM, handR);
 
-    const rightArm = new THREE.Group();
-    rightArm.position.set(0.46, 1.44, 0);
-    const rArmM = new THREE.Mesh(armGeo, shirtMat);
-    rArmM.position.y = -0.26;
-    const rHand = new THREE.Mesh(handGeo, skinMat);
-    rHand.position.y = -0.58;
-    rightArm.add(rArmM, rHand);
-
-    g.add(torso, lLeg, rLeg, lShoe, rShoe, headPivot, leftArm, rightArm);
-    return { group: g, headPivot, leftArm, rightArm };
+    grp.add(legL, legR, torso, neck, headGrp, armL, armR);
+    return { group: grp, head: headGrp, armL, armR, legL, legR, torso };
   }
 
-  function createPuppyLuna() {
-    const g = new THREE.Group();
-    const furMat = tMat(new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.78 }));
-    const earMat = tMat(new THREE.MeshStandardMaterial({ color: 0xb45309, roughness: 0.82 }));
-    const collarMat = tMat(new THREE.MeshStandardMaterial({ color: 0xef4444, roughness: 0.45 }));
-    const darkMat = tMat(new THREE.MeshBasicMaterial({ color: 0x111827 }));
+  function buildPuppyLuna() {
+    const grp = new THREE.Group();
+    const furMat = trackMat(new THREE.MeshStandardMaterial({ color: '#d49a6a', roughness: 0.88 }));
+    const darkFur = trackMat(new THREE.MeshStandardMaterial({ color: '#7c4d2b', roughness: 0.88 }));
+    const collarMat = trackMat(new THREE.MeshStandardMaterial({ color: '#e11d48', roughness: 0.45, metalness: 0.1 }));
 
-    const body = new THREE.Mesh(tGeo(new THREE.SphereGeometry(0.36, 16, 14)), furMat);
-    body.scale.set(0.95, 0.82, 1.45);
-    body.position.set(0, 0.46, 0);
-    body.castShadow = true;
+    const body = makeBox(0.44, 0.36, 0.82, furMat);
+    body.position.y = 0.48;
+    const head = makeSphere(0.24, 16, 14, furMat);
+    head.position.set(0, 0.72, 0.44);
+    const snout = makeBox(0.18, 0.14, 0.22, trackMat(new THREE.MeshStandardMaterial({ color: '#f5dfc8', roughness: 0.78 })));
+    snout.position.set(0, -0.05, 0.2);
+    const nose = makeSphere(0.045, 10, 8, trackMat(new THREE.MeshStandardMaterial({ color: '#111827', roughness: 0.2 })));
+    nose.position.set(0, 0, 0.11);
+    snout.add(nose);
+    head.add(snout);
 
-    const head = new THREE.Mesh(tGeo(new THREE.SphereGeometry(0.3, 16, 14)), furMat);
-    head.position.set(0, 0.78, 0.42);
-    const snout = new THREE.Mesh(tGeo(new THREE.SphereGeometry(0.14, 12, 12)), tMat(new THREE.MeshStandardMaterial({ color: 0xfef3c7, roughness: 0.7 })));
-    snout.position.set(0, 0.72, 0.68);
-    const nose = new THREE.Mesh(tGeo(new THREE.SphereGeometry(0.055, 10, 10)), darkMat);
-    nose.position.set(0, 0.77, 0.79);
-
-    [-0.11, 0.11].forEach((ex) => {
-      const eye = new THREE.Mesh(tGeo(new THREE.SphereGeometry(0.045, 10, 10)), darkMat);
-      eye.position.set(ex, 0.84, 0.67);
-      g.add(eye);
+    [-0.17, 0.17].forEach((ex) => {
+      const ear = makeBox(0.08, 0.24, 0.14, darkFur);
+      ear.position.set(ex, 0.04, -0.02);
+      ear.rotation.z = ex < 0 ? 0.35 : -0.35;
+      head.add(ear);
+      const eye = makeSphere(0.032, 8, 8, trackMat(new THREE.MeshPhysicalMaterial({ color: '#111827', clearcoat: 1 })));
+      eye.position.set(ex * 0.52, 0.05, 0.2);
+      head.add(eye);
     });
 
-    // Floppy ears
-    const earGeo = tGeo(new THREE.SphereGeometry(0.14, 12, 10));
-    [-0.27, 0.27].forEach((ex) => {
-      const ear = new THREE.Mesh(earGeo, earMat);
-      ear.scale.set(0.55, 1.45, 0.85);
-      ear.position.set(ex, 0.72, 0.36);
-      ear.rotation.z = ex > 0 ? -0.25 : 0.25;
-      g.add(ear);
-    });
+    const collar = new THREE.Mesh(trackGeo(new THREE.TorusGeometry(0.18, 0.035, 8, 18)), collarMat);
+    collar.position.set(0, 0.62, 0.32);
+    collar.rotation.x = Math.PI * 0.42;
 
-    const collar = new THREE.Mesh(tGeo(new THREE.TorusGeometry(0.24, 0.05, 8, 18)), collarMat);
-    collar.rotation.x = Math.PI / 2;
-    collar.position.set(0, 0.58, 0.26);
-
-    // 4 cute paws
-    const pawGeo = tGeo(new THREE.CylinderGeometry(0.08, 0.07, 0.34, 10));
-    [[-0.18, 0.26], [0.18, 0.26], [-0.18, -0.26], [0.18, -0.26]].forEach(([px, pz]) => {
-      const paw = new THREE.Mesh(pawGeo, furMat);
-      paw.position.set(px, 0.17, pz);
-      g.add(paw);
-    });
-
-    // Wagging tail pivot!
-    const tailPivot = new THREE.Group();
-    tailPivot.position.set(0, 0.56, -0.46);
-    const tail = new THREE.Mesh(tGeo(new THREE.CylinderGeometry(0.045, 0.07, 0.38, 10)), earMat);
-    tail.position.set(0, 0.16, -0.06);
+    const tail = makeCyl(0.04, 0.025, 0.34, 8, darkFur);
+    tail.position.set(0, 0.62, -0.46);
     tail.rotation.x = -0.55;
-    tailPivot.add(tail);
 
-    g.add(body, head, snout, nose, collar, tailPivot);
-    return { group: g, tailPivot };
-  }
-
-  function createParrotPippo() {
-    const g = new THREE.Group();
-    const blueMat = tMat(new THREE.MeshStandardMaterial({ color: 0x06b6d4, roughness: 0.45 }));
-    const goldMat = tMat(new THREE.MeshStandardMaterial({ color: 0xfbbf24, roughness: 0.45 }));
-    const redMat = tMat(new THREE.MeshStandardMaterial({ color: 0xef4444, roughness: 0.45 }));
-    const darkMat = tMat(new THREE.MeshBasicMaterial({ color: 0x111827 }));
-
-    const body = new THREE.Mesh(tGeo(new THREE.SphereGeometry(0.32, 16, 14)), blueMat);
-    body.scale.set(0.85, 0.9, 1.25);
-    const belly = new THREE.Mesh(tGeo(new THREE.SphereGeometry(0.25, 14, 12)), goldMat);
-    belly.position.set(0, -0.08, 0.12);
-    const head = new THREE.Mesh(tGeo(new THREE.SphereGeometry(0.24, 16, 14)), blueMat);
-    head.position.set(0, 0.26, 0.24);
-    const beak = new THREE.Mesh(tGeo(new THREE.ConeGeometry(0.09, 0.24, 12)), goldMat);
-    beak.rotation.x = Math.PI / 2;
-    beak.position.set(0, 0.23, 0.48);
-    const crest = new THREE.Mesh(tGeo(new THREE.ConeGeometry(0.08, 0.24, 8)), redMat);
-    crest.position.set(0, 0.5, 0.2);
-    crest.rotation.x = -0.3;
-
-    [-0.14, 0.14].forEach((ex) => {
-      const eye = new THREE.Mesh(tGeo(new THREE.SphereGeometry(0.042, 10, 10)), darkMat);
-      eye.position.set(ex, 0.3, 0.4);
-      g.add(eye);
+    const legs = [];
+    [
+      [-0.14, 0.32, 0.28],
+      [0.14, 0.32, 0.28],
+      [-0.14, 0.32, -0.28],
+      [0.14, 0.32, -0.28],
+    ].forEach(([lx, ly, lz]) => {
+      const leg = makeCyl(0.055, 0.05, 0.36, 8, furMat);
+      leg.position.set(lx, ly, lz);
+      leg.position.y -= 0.14;
+      grp.add(leg);
+      legs.push(leg);
     });
 
-    // Flapping wings!
-    const wingGeo = tGeo(new THREE.BoxGeometry(0.62, 0.06, 0.32));
-    const leftWing = new THREE.Group();
-    leftWing.position.set(-0.24, 0.08, 0);
-    const lW = new THREE.Mesh(wingGeo, blueMat);
-    lW.position.x = -0.3;
-    leftWing.add(lW);
-
-    const rightWing = new THREE.Group();
-    rightWing.position.set(0.24, 0.08, 0);
-    const rW = new THREE.Mesh(wingGeo, blueMat);
-    rW.position.x = 0.3;
-    rightWing.add(rW);
-
-    const tail = new THREE.Mesh(tGeo(new THREE.ConeGeometry(0.12, 0.46, 10)), redMat);
-    tail.rotation.x = -Math.PI / 2 - 0.2;
-    tail.position.set(0, -0.05, -0.5);
-
-    g.add(body, belly, head, beak, crest, leftWing, rightWing, tail);
-    return { group: g, leftWing, rightWing };
+    grp.add(body, head, collar, tail);
+    return { group: grp, head, tail, legs };
   }
 
-  function createStorybookTree(x, y, z, scale = 1) {
-    const g = new THREE.Group();
-    g.position.set(x, y, z);
-    g.scale.setScalar(scale);
-    const trunk = new THREE.Mesh(
-      tGeo(new THREE.CylinderGeometry(0.24, 0.36, 2.4, 12)),
-      tMat(new THREE.MeshStandardMaterial({ color: 0x854d0e, roughness: 0.88 }))
-    );
-    trunk.position.y = 1.2;
-    trunk.castShadow = true;
+  function buildParrotPippo() {
+    const grp = new THREE.Group();
+    const greenMat = trackMat(new THREE.MeshStandardMaterial({ color: '#16a34a', roughness: 0.45, metalness: 0.08 }));
+    const blueMat = trackMat(new THREE.MeshStandardMaterial({ color: '#0284c7', roughness: 0.42, metalness: 0.1 }));
+    const yellowMat = trackMat(new THREE.MeshStandardMaterial({ color: '#facc15', roughness: 0.38 }));
+    const redMat = trackMat(new THREE.MeshStandardMaterial({ color: '#ef4444', roughness: 0.45 }));
 
-    const leafMat1 = tMat(new THREE.MeshStandardMaterial({ color: 0x22c55e, roughness: 0.72 }));
-    const leafMat2 = tMat(new THREE.MeshStandardMaterial({ color: 0x4ade80, roughness: 0.72 }));
-    const c1 = new THREE.Mesh(tGeo(new THREE.SphereGeometry(1.35, 16, 14)), leafMat1);
-    c1.position.set(0, 2.9, 0);
-    c1.castShadow = true;
-    const c2 = new THREE.Mesh(tGeo(new THREE.SphereGeometry(0.95, 14, 12)), leafMat2);
-    c2.position.set(0.75, 2.6, 0.4);
-    const c3 = new THREE.Mesh(tGeo(new THREE.SphereGeometry(0.9, 14, 12)), leafMat2);
-    c3.position.set(-0.7, 2.7, -0.2);
+    const body = makeSphere(0.24, 14, 12, greenMat);
+    body.scale.set(0.9, 1.35, 0.9);
+    const head = makeSphere(0.16, 14, 12, redMat);
+    head.position.set(0, 0.3, 0.08);
+    const beak = makeCyl(0.015, 0.065, 0.16, 8, yellowMat);
+    beak.position.set(0, -0.01, 0.17);
+    beak.rotation.x = Math.PI * 0.56;
+    head.add(beak);
 
-    g.add(trunk, c1, c2, c3);
-    return g;
+    const crest = makeBox(0.05, 0.16, 0.12, yellowMat);
+    crest.position.set(0, 0.17, -0.02);
+    head.add(crest);
+
+    const wingL = new THREE.Group();
+    wingL.position.set(-0.2, 0.06, 0);
+    const wingLM = makeBox(0.54, 0.06, 0.28, blueMat);
+    wingLM.position.x = -0.27;
+    wingL.add(wingLM);
+
+    const wingR = new THREE.Group();
+    wingR.position.set(0.2, 0.06, 0);
+    const wingRM = makeBox(0.54, 0.06, 0.28, blueMat);
+    wingRM.position.x = 0.27;
+    wingR.add(wingRM);
+
+    const tail = makeBox(0.18, 0.04, 0.38, yellowMat);
+    tail.position.set(0, -0.26, -0.2);
+    tail.rotation.x = 0.55;
+
+    grp.add(body, head, wingL, wingR, tail);
+    return { group: grp, wingL, wingR };
   }
 
-  function createBubbleSprite(THREEInstance, text, bgColor, borderColor, textColor, scaleX = 4.8) {
-    const canvas = document.createElement('canvas');
-    canvas.width = 640;
-    canvas.height = 176;
-    paintBubbleSprite(canvas, text, bgColor, borderColor, textColor);
-    const texture = tTex(new THREEInstance.CanvasTexture(canvas));
-    texture.colorSpace = THREEInstance.SRGBColorSpace;
-    const material = tMat(new THREEInstance.SpriteMaterial({ map: texture, transparent: true, depthTest: false, opacity: 0 }));
-    const sprite = new THREEInstance.Sprite(material);
-    sprite.scale.set(scaleX, scaleX * (176 / 640), 1);
-    return { sprite, canvas, texture, material };
-  }
-
-  function buildProps() {
-    // 1. Strawberry & Vanilla 3D Ice Cream Cone (Ch 1-3)
-    iceCreamGroup = new THREE.Group();
-    iceCreamGroup.position.set(-3.1, 3.1, 3.2);
-    const cone = new THREE.Mesh(
-      tGeo(new THREE.ConeGeometry(0.36, 0.95, 16)),
-      tMat(new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.75 }))
+  function buildMedallion(text, bg, border) {
+    const grp = new THREE.Group();
+    const rimMat = trackMat(new THREE.MeshPhysicalMaterial({ color: '#f59e0b', metalness: 0.78, roughness: 0.22, clearcoat: 0.7 }));
+    const disc = makeCyl(0.76, 0.76, 0.14, 28, rimMat);
+    disc.rotation.x = Math.PI * 0.5;
+    const faceTex = trackTex(makeTextBadgeTexture(THREE, text, bg, border, '#0f172a', 512, 512, 165));
+    const faceMat = trackMat(
+      new THREE.MeshBasicMaterial({ map: faceTex, transparent: true, depthWrite: false })
     );
-    cone.rotation.x = Math.PI;
-    cone.position.y = -0.35;
-    const scoop1 = new THREE.Mesh(
-      tGeo(new THREE.SphereGeometry(0.36, 18, 16)),
-      tMat(new THREE.MeshStandardMaterial({ color: 0xf472b6, roughness: 0.45 }))
-    );
-    scoop1.position.set(0, 0.22, 0);
-    const scoop2 = new THREE.Mesh(
-      tGeo(new THREE.SphereGeometry(0.3, 18, 16)),
-      tMat(new THREE.MeshStandardMaterial({ color: 0xfef3c7, roughness: 0.42 }))
-    );
-    scoop2.position.set(0.05, 0.58, 0);
-    const cherry = new THREE.Mesh(
-      tGeo(new THREE.SphereGeometry(0.1, 12, 12)),
-      tMat(new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.25 }))
-    );
-    cherry.position.set(0.05, 0.88, 0);
-    iceCreamGroup.add(cone, scoop1, scoop2, cherry);
-    root.add(iceCreamGroup);
-
-    // 2. Red School Backpack (Ch 4: "Il mio zaino è rosso!")
-    backpackGroup = new THREE.Group();
-    backpackGroup.position.set(3.2, 2.55, 3.4);
-    const redPackMat = tMat(new THREE.MeshStandardMaterial({ color: 0xef4444, roughness: 0.55 }));
-    const zipMat = tMat(new THREE.MeshStandardMaterial({ color: 0xfbbf24, roughness: 0.35, metalness: 0.4 }));
-    const packBody = new THREE.Mesh(tGeo(new THREE.BoxGeometry(0.86, 1.05, 0.44)), redPackMat);
-    const packTop = new THREE.Mesh(tGeo(new THREE.CylinderGeometry(0.43, 0.43, 0.44, 16)), redPackMat);
-    packTop.rotation.x = Math.PI / 2;
-    packTop.position.y = 0.48;
-    const pocket = new THREE.Mesh(tGeo(new THREE.BoxGeometry(0.64, 0.44, 0.16)), tMat(new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.55 })));
-    pocket.position.set(0, -0.22, 0.26);
-    const zipper = new THREE.Mesh(tGeo(new THREE.BoxGeometry(0.56, 0.06, 0.18)), zipMat);
-    zipper.position.set(0, -0.02, 0.27);
-    const handle = new THREE.Mesh(tGeo(new THREE.TorusGeometry(0.16, 0.045, 8, 16, Math.PI)), zipMat);
-    handle.position.set(0, 0.9, 0);
-    backpackGroup.add(packBody, packTop, pocket, zipper, handle);
-    root.add(backpackGroup);
-
-    // 3. Cute Blue Jacket Prop (Ch 5: "Metti la giacca!")
-    jacketGroup = new THREE.Group();
-    jacketGroup.position.set(0, 2.75, 4.0);
-    const blueCoatMat = tMat(new THREE.MeshStandardMaterial({ color: 0x2563eb, roughness: 0.6 }));
-    const cuffMat = tMat(new THREE.MeshStandardMaterial({ color: 0xfbbf24, roughness: 0.5 }));
-    const coatTorso = new THREE.Mesh(tGeo(new THREE.BoxGeometry(0.95, 1.05, 0.36)), blueCoatMat);
-    const lSleeve = new THREE.Mesh(tGeo(new THREE.CylinderGeometry(0.16, 0.14, 0.82, 12)), blueCoatMat);
-    lSleeve.position.set(-0.66, -0.02, 0);
-    lSleeve.rotation.z = -0.35;
-    const rSleeve = new THREE.Mesh(tGeo(new THREE.CylinderGeometry(0.16, 0.14, 0.82, 12)), blueCoatMat);
-    rSleeve.position.set(0.66, -0.02, 0);
-    rSleeve.rotation.z = 0.35;
-    const zipLine = new THREE.Mesh(tGeo(new THREE.BoxGeometry(0.08, 1.02, 0.39)), cuffMat);
-    jacketGroup.add(coatTorso, lSleeve, rSleeve, zipLine);
-    root.add(jacketGroup);
-
-    // 4. Giant 3D Glowing Punctuation Marks (: and « ») for Ch 2!
-    punctGroup = new THREE.Group();
-    const pinkMat = tMat(new THREE.MeshStandardMaterial({ color: 0xec4899, emissive: 0xbe185d, emissiveIntensity: 0.35, roughness: 0.3 }));
-    const goldMat = tMat(new THREE.MeshStandardMaterial({ color: 0xf59e0b, emissive: 0xd97706, emissiveIntensity: 0.35, roughness: 0.3 }));
-
-    // Giant Colon (left side of board)
-    const dot1 = new THREE.Mesh(tGeo(new THREE.SphereGeometry(0.32, 18, 16)), pinkMat);
-    dot1.position.set(-5.6, 6.75, 2.2);
-    const dot2 = new THREE.Mesh(tGeo(new THREE.SphereGeometry(0.32, 18, 16)), pinkMat);
-    dot2.position.set(-5.6, 5.75, 2.2);
-
-    // Giant Closing Guillemets » (right side of board)
-    const barGeo = tGeo(new THREE.BoxGeometry(0.62, 0.18, 0.22));
-    [0, 0.42].forEach((ox) => {
-      const topBar = new THREE.Mesh(barGeo, goldMat);
-      topBar.position.set(5.45 + ox, 6.45, 2.2);
-      topBar.rotation.z = -0.58;
-      const botBar = new THREE.Mesh(barGeo, goldMat);
-      botBar.position.set(5.45 + ox, 6.08, 2.2);
-      botBar.rotation.z = 0.58;
-      punctGroup.add(topBar, botBar);
-    });
-    punctGroup.add(dot1, dot2);
-    root.add(punctGroup);
-
-    // 5. Giant 3D Bouncing Question Mark (?) for Ch 5a
-    questionMarkGroup = new THREE.Group();
-    questionMarkGroup.position.set(-5.6, 6.2, 2.3);
-    const qHook = new THREE.Mesh(tGeo(new THREE.TorusGeometry(0.42, 0.14, 12, 24, Math.PI * 1.35)), pinkMat);
-    qHook.position.set(0, 0.35, 0);
-    qHook.rotation.z = -0.35;
-    const qStem = new THREE.Mesh(tGeo(new THREE.CylinderGeometry(0.13, 0.13, 0.45, 12)), pinkMat);
-    qStem.position.set(0, -0.22, 0);
-    const qDot = new THREE.Mesh(tGeo(new THREE.SphereGeometry(0.17, 14, 14)), pinkMat);
-    qDot.position.set(0, -0.74, 0);
-    questionMarkGroup.add(qHook, qStem, qDot);
-    root.add(questionMarkGroup);
-  }
-
-  function buildRainbowBridge() {
-    bridgeGroup = new THREE.Group();
-    bridgeGroup.position.set(0, 1.0, 0.2);
-
-    const rainbowCols = [0xef4444, 0xf97316, 0xfacc15, 0x22c55e, 0x38bdf8];
-    rainbowCols.forEach((col, i) => {
-      const r = 4.65 - i * 0.18;
-      const arc = new THREE.Mesh(
-        tGeo(new THREE.TorusGeometry(r, 0.095, 12, 48, Math.PI)),
-        tMat(new THREE.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: 0.22, roughness: 0.35 }))
-      );
-      bridgeGroup.add(arc);
-    });
-
-    // Keystone glowing word badge ("CHE" / "SE" / "DI")
-    bridgeCanvas = document.createElement('canvas');
-    bridgeCanvas.width = 360;
-    bridgeCanvas.height = 180;
-    bridgeTex = tTex(new THREE.CanvasTexture(bridgeCanvas));
-    bridgeTex.colorSpace = THREE.SRGBColorSpace;
-    const bMat = tMat(new THREE.SpriteMaterial({ map: bridgeTex, transparent: true, depthTest: false, opacity: 1 }));
-    bridgeBadge = new THREE.Sprite(bMat);
-    bridgeBadge.scale.set(2.5, 1.25, 1);
-    bridgeBadge.position.set(0, 2.7, 0.55);
-    bridgeGroup.add(bridgeBadge);
-
-    root.add(bridgeGroup);
-  }
-
-  function buildStoryBoard() {
-    boardGroup = new THREE.Group();
-    boardGroup.position.set(0, 6.95, 2.0);
-
-    boardCanvas = document.createElement('canvas');
-    boardCanvas.width = 1120;
-    boardCanvas.height = 624;
-    boardTex = tTex(new THREE.CanvasTexture(boardCanvas));
-    boardTex.colorSpace = THREE.SRGBColorSpace;
-    boardTex.anisotropy = maxAniso;
-    boardMat = tMat(
-      new THREE.MeshBasicMaterial({
-        map: boardTex,
-        transparent: true,
-        opacity: 1,
-        side: THREE.DoubleSide,
-      })
-    );
-    const plane = new THREE.Mesh(tGeo(new THREE.PlaneGeometry(8.0, 4.46)), boardMat);
-    boardGroup.add(plane);
-    root.add(boardGroup);
-  }
-
-  function refreshCanvases(slideIdx, lang, bridgeWord) {
-    const isEn = lang === 'en';
-    if (slideIdx !== lastSlide || lang !== lastLang) {
-      drawStoryBoardCanvas(boardCanvas, slideIdx, lang);
-      boardTex.needsUpdate = true;
-
-      // Update character speech bubbles to match current chapter & language
-      if (slideIdx <= 1) {
-        paintBubbleSprite(
-          leoBubble.canvas,
-          isEn ? '«I want an ice cream!»' : '«Voglio un gelato!»',
-          '#FFFFFF',
-          '#0EA5E9',
-          '#0F172A'
-        );
-        paintBubbleSprite(
-          miaBubble.canvas,
-          isEn ? '«Me too, strawberry!»' : '«Anch’io, alla fragola!»',
-          '#FFFBEB',
-          '#F59E0B',
-          '#78350F'
-        );
-      } else if (slideIdx === 2) {
-        paintBubbleSprite(
-          leoBubble.canvas,
-          isEn ? '«I want an ice cream!»' : '«Voglio un gelato!»',
-          '#FFFFFF',
-          '#0EA5E9',
-          '#0F172A'
-        );
-        paintBubbleSprite(
-          miaBubble.canvas,
-          isEn ? 'Leo says that he wants ice cream!' : 'Leo dice che vuole un gelato!',
-          '#ECFDF5',
-          '#10B981',
-          '#065F46'
-        );
-      } else if (slideIdx === 3) {
-        paintBubbleSprite(
-          leoBubble.canvas,
-          isEn ? 'Mia says that her bag is red!' : 'Mia dice che il suo zaino è rosso!',
-          '#ECFDF5',
-          '#10B981',
-          '#065F46'
-        );
-        paintBubbleSprite(
-          miaBubble.canvas,
-          isEn ? '«My backpack is red!»' : '«Il mio zaino è rosso!»',
-          '#FFFFFF',
-          '#8B5CF6',
-          '#4C1D95'
-        );
-      } else if (slideIdx === 4) {
-        paintBubbleSprite(
-          leoBubble.canvas,
-          isEn ? '«Are you coming to the park?»' : '«Vieni al parco?»',
-          '#FFFFFF',
-          '#06B6D4',
-          '#0E7490'
-        );
-        paintBubbleSprite(
-          miaBubble.canvas,
-          isEn ? 'Leo asks if I am coming!' : 'Leo chiede se vengo al parco!',
-          '#ECFDF5',
-          '#10B981',
-          '#065F46'
-        );
-      } else if (slideIdx === 5) {
-        paintBubbleSprite(
-          leoBubble.canvas,
-          isEn ? 'Mom told me to put on my jacket!' : 'La mamma mi ha detto di mettere la giacca!',
-          '#ECFDF5',
-          '#10B981',
-          '#065F46'
-        );
-        paintBubbleSprite(
-          miaBubble.canvas,
-          isEn ? '«Put on your jacket!»' : '«Metti la giacca!»',
-          '#FFF7ED',
-          '#F97316',
-          '#9A3412'
-        );
-      } else {
-        paintBubbleSprite(
-          leoBubble.canvas,
-          isEn ? 'Mia exclaims that her dog runs fast!' : 'Mia esclama che il suo cane corre veloce!',
-          '#ECFDF5',
-          '#10B981',
-          '#065F46'
-        );
-        paintBubbleSprite(
-          miaBubble.canvas,
-          isEn ? '«My dog runs fast!»' : '«Il mio cane corre veloce!»',
-          '#FFFFFF',
-          '#EC4899',
-          '#9D174D'
-        );
-      }
-      leoBubble.texture.needsUpdate = true;
-      miaBubble.texture.needsUpdate = true;
-    }
-
-    if (bridgeWord !== lastBridgeWord || lang !== lastLang) {
-      const col = bridgeWord === 'SE' || bridgeWord === 'IF' ? '#06B6D4' : bridgeWord === 'DI' || bridgeWord === 'TO' ? '#F97316' : '#F59E0B';
-      paintBridgeBadge(bridgeCanvas, bridgeWord, col);
-      bridgeTex.needsUpdate = true;
-    }
-
-    lastSlide = slideIdx;
-    lastLang = lang;
-    lastBridgeWord = bridgeWord;
+    const faceF = new THREE.Mesh(trackGeo(new THREE.PlaneGeometry(1.36, 1.36)), faceMat);
+    faceF.position.z = 0.085;
+    const faceB = new THREE.Mesh(trackGeo(new THREE.PlaneGeometry(1.36, 1.36)), faceMat);
+    faceB.position.z = -0.085;
+    faceB.rotation.y = Math.PI;
+    grp.add(disc, faceF, faceB);
+    return grp;
   }
 
   function init() {
-    // Cheerful bright sunny sky!
-    scene.background = new THREE.Color(0x66c4ff);
-    scene.fog = new THREE.FogExp2(0x9bd8ff, 0.0068);
+    prevBackground = scene.background;
+    prevFog = scene.fog;
 
-    const hemi = new THREE.HemisphereLight(0xfffbeb, 0x4ade80, 1.15);
-    const sunLight = new THREE.DirectionalLight(0xfff4d6, 1.9);
-    sunLight.position.set(16, 26, 18);
-    sunLight.castShadow = true;
-    sunLight.shadow.mapSize.set(1024, 1024);
-    sunLight.shadow.camera.left = -18;
-    sunLight.shadow.camera.right = 18;
-    sunLight.shadow.camera.top = 18;
-    sunLight.shadow.camera.bottom = -18;
-    sunLight.shadow.bias = -0.0005;
-    root.add(hemi, sunLight);
+    // Atmosphere: golden-hour twilight horizon fog matching Sky Dome
+    scene.background = new THREE.Color('#223247');
+    scene.fog = new THREE.FogExp2('#455a74', 0.011);
 
-    // Raised bright green park knoll (keeps Leo, Mia & Luna safely above subtitles!)
-    const meadowTex = tTex(makeMeadowTexture(THREE));
-    const meadowMat = tMat(new THREE.MeshStandardMaterial({ map: meadowTex, roughness: 0.92 }));
-    const knoll = new THREE.Mesh(tGeo(new THREE.CylinderGeometry(16, 19, 2.0, 48)), meadowMat);
-    knoll.position.set(0, 0.0, 1.5);
-    knoll.receiveShadow = true;
-    root.add(knoll);
+    // -----------------------------------------------------------------------
+    // 1. Custom GLSL Golden-Hour Sky Dome
+    // -----------------------------------------------------------------------
+    skyMat = trackMat(
+      new THREE.ShaderMaterial({
+        side: THREE.BackSide,
+        depthWrite: false,
+        uniforms: {
+          uTime: { value: 0 },
+          uSunDir: { value: new THREE.Vector3(-0.48, 0.34, -0.81).normalize() },
+        },
+        vertexShader: `
+          varying vec3 vWorldPos;
+          void main() {
+            vec4 wp = modelMatrix * vec4(position, 1.0);
+            vWorldPos = wp.xyz;
+            gl_Position = projectionMatrix * viewMatrix * wp;
+          }
+        `,
+        fragmentShader: `
+          uniform float uTime;
+          uniform vec3 uSunDir;
+          varying vec3 vWorldPos;
+          float hash21(vec2 p) {
+            p = fract(p * vec2(123.34, 456.21));
+            p += dot(p, p + 45.32);
+            return fract(p.x * p.y);
+          }
+          float noise(vec2 p) {
+            vec2 i = floor(p);
+            vec2 f = fract(p);
+            f = f * f * (3.0 - 2.0 * f);
+            float a = hash21(i);
+            float b = hash21(i + vec2(1.0, 0.0));
+            float c = hash21(i + vec2(0.0, 1.0));
+            float d = hash21(i + vec2(1.0, 1.0));
+            return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+          }
+          void main() {
+            vec3 dir = normalize(vWorldPos);
+            float h = clamp(dir.y * 0.5 + 0.5, 0.0, 1.0);
+            vec3 zenith = vec3(0.09, 0.22, 0.44);
+            vec3 midSky = vec3(0.28, 0.50, 0.72);
+            vec3 horizon = vec3(0.95, 0.68, 0.46);
+            vec3 col = mix(horizon, midSky, smoothstep(0.45, 0.68, h));
+            col = mix(col, zenith, smoothstep(0.64, 0.96, h));
 
-    // Outer lush meadow floor
-    const outerGrass = new THREE.Mesh(
-      tGeo(new THREE.CircleGeometry(75, 48)),
-      tMat(new THREE.MeshStandardMaterial({ color: 0x34d399, roughness: 0.95 }))
+            // Solar disk & warm scatter
+            float sunDot = max(dot(dir, uSunDir), 0.0);
+            col += vec3(1.0, 0.72, 0.36) * pow(sunDot, 10.0) * 0.42;
+            col += vec3(1.0, 0.94, 0.76) * smoothstep(0.994, 0.999, sunDot) * 1.4;
+
+            // Soft drifting clouds
+            if (dir.y > 0.04) {
+              vec2 uv = dir.xz / (dir.y + 0.18) * 1.6 + vec2(uTime * 0.012, uTime * 0.004);
+              float n = noise(uv) * 0.6 + noise(uv * 2.3 + 4.1) * 0.4;
+              float c = smoothstep(0.54, 0.82, n) * smoothstep(0.04, 0.22, dir.y);
+              vec3 cloudCol = mix(vec3(0.98, 0.82, 0.68), vec3(1.0, 0.96, 0.9), sunDot * 0.65);
+              col = mix(col, cloudCol, c * 0.45);
+            }
+            gl_FragColor = vec4(col, 1.0);
+          }
+        `,
+      })
     );
-    outerGrass.rotation.x = -Math.PI / 2;
-    outerGrass.position.y = -0.95;
-    root.add(outerGrass);
+    const skyDome = new THREE.Mesh(trackGeo(new THREE.SphereGeometry(140, 32, 24)), skyMat);
+    root.add(skyDome);
 
-    // Soft rolling background storybook hills
-    const hillMat = tMat(new THREE.MeshStandardMaterial({ color: 0x22c55e, roughness: 0.92 }));
-    [[-16, -2.2, -16, 12, 5.5], [14, -2.0, -18, 14, 6.2], [0, -2.6, -22, 18, 5.8]].forEach(([hx, hy, hz, hr, hh]) => {
-      const hill = new THREE.Mesh(tGeo(new THREE.SphereGeometry(hr, 24, 16)), hillMat);
-      hill.scale.set(1.2, hh / hr, 0.8);
-      hill.position.set(hx, hy, hz);
-      root.add(hill);
-    });
+    // -----------------------------------------------------------------------
+    // 2. Multi-Point Cinematic Lighting with Soft Shadows
+    // -----------------------------------------------------------------------
+    const hemi = new THREE.HemisphereLight('#bfd9f5', '#2c422c', 0.85);
+    root.add(hemi);
 
-    // Cheerful rotating Golden Sun in the upper-right sky
-    sunGroup = new THREE.Group();
-    sunGroup.position.set(14.5, 13.5, -20);
-    const sunMat = tMat(new THREE.MeshBasicMaterial({ color: 0xfde047 }));
-    const sunCore = new THREE.Mesh(tGeo(new THREE.SphereGeometry(2.1, 24, 24)), sunMat);
-    sunGroup.add(sunCore);
-    const rayGeo = tGeo(new THREE.ConeGeometry(0.42, 1.45, 8));
-    const rayMat = tMat(new THREE.MeshBasicMaterial({ color: 0xfacc15 }));
-    for (let i = 0; i < 10; i += 1) {
-      const a = (i / 10) * Math.PI * 2;
-      const ray = new THREE.Mesh(rayGeo, rayMat);
-      ray.position.set(Math.cos(a) * 2.9, Math.sin(a) * 2.9, 0);
-      ray.rotation.z = a - Math.PI / 2;
-      sunGroup.add(ray);
+    keyLight = new THREE.DirectionalLight('#ffd7a1', 2.35);
+    keyLight.position.set(-16, 22, 16);
+    keyLight.castShadow = true;
+    keyLight.shadow.mapSize.width = 2048;
+    keyLight.shadow.mapSize.height = 2048;
+    keyLight.shadow.camera.near = 4;
+    keyLight.shadow.camera.far = 75;
+    keyLight.shadow.camera.left = -24;
+    keyLight.shadow.camera.right = 24;
+    keyLight.shadow.camera.top = 24;
+    keyLight.shadow.camera.bottom = -24;
+    keyLight.shadow.bias = -0.0005;
+    keyLight.shadow.normalBias = 0.02;
+    root.add(keyLight);
+
+    const rimLight = new THREE.DirectionalLight('#7dd3fc', 1.1);
+    rimLight.position.set(18, 12, -20);
+    root.add(rimLight);
+
+    accentBoardLight = new THREE.PointLight('#ffd166', 1.6, 18, 1.6);
+    accentBoardLight.position.set(0, 6.4, 0.2);
+    root.add(accentBoardLight);
+
+    bridgeGlowLight = new THREE.PointLight('#38bdf8', 0.8, 14, 1.5);
+    bridgeGlowLight.position.set(0, 2.8, 1.6);
+    root.add(bridgeGlowLight);
+
+    accentBackpackLight = new THREE.PointLight('#fb7185', 0.9, 10, 1.5);
+    accentBackpackLight.position.set(4.2, 4.0, 2.4);
+    root.add(accentBackpackLight);
+
+    // -----------------------------------------------------------------------
+    // 3. Procedural PBR Textures
+    // -----------------------------------------------------------------------
+    const grassTex = trackTex(makeGrassTexture(THREE));
+    const woodDarkTex = trackTex(makeWoodTexture(THREE, '#6b4024', '#3d2212', '#8c5733'));
+    const woodLightTex = trackTex(makeWoodTexture(THREE, '#a87444', '#704926', '#c99765'));
+    const cobbleTex = trackTex(makeCobbleTexture(THREE));
+    const barkTex = trackTex(makeBarkTexture(THREE));
+    const awningTex = trackTex(makeFabricTexture(THREE, '#fff8eb', '#e11d48', true));
+    const leoShirtTex = trackTex(makeFabricTexture(THREE, '#2563eb', '#60a5fa', false));
+    const miaShirtTex = trackTex(makeFabricTexture(THREE, '#ec4899', '#fbcfe8', false));
+    const redBagTex = trackTex(makeFabricTexture(THREE, '#dc2626', '#991b1b', false));
+    const bokehTex = trackTex(makeBokehSprite(THREE));
+
+    // -----------------------------------------------------------------------
+    // 4. Sculpted Park Terrain (96×96 heightmap) + GLSL Brook + Cobble Path
+    // -----------------------------------------------------------------------
+    const terrainGeo = trackGeo(new THREE.PlaneGeometry(92, 92, 96, 96));
+    terrainGeo.rotateX(-Math.PI * 0.5);
+    const pos = terrainGeo.attributes.position;
+    for (let i = 0; i < pos.count; i += 1) {
+      const vx = pos.getX(i);
+      const vz = pos.getZ(i);
+      pos.setY(i, terrainHeight(vx, vz));
     }
-    root.add(sunGroup);
+    terrainGeo.computeVertexNormals();
+    const terrainMat = trackMat(
+      new THREE.MeshStandardMaterial({
+        map: grassTex,
+        bumpMap: grassTex,
+        bumpScale: 0.14,
+        roughness: 0.92,
+        metalness: 0.02,
+      })
+    );
+    const terrain = new THREE.Mesh(terrainGeo, terrainMat);
+    terrain.receiveShadow = true;
+    root.add(terrain);
 
-    // Fluffy floating 3D White Clouds
-    const cloudMat = tMat(new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.85 }));
-    const puffGeo = tGeo(new THREE.SphereGeometry(1, 14, 12));
-    [
-      [-14, 12.2, -14, 1.3],
-      [-4, 13.4, -18, 1.5],
-      [7, 12.6, -15, 1.2],
-      [16, 11.4, -12, 1.1],
-      [-18, 10.6, -9, 1.0],
-    ].forEach(([cx, cy, cz, s], idx) => {
-      const cg = new THREE.Group();
-      cg.position.set(cx, cy, cz);
-      cg.scale.setScalar(s);
-      [[-0.9, 0, 0, 0.85], [0, 0.35, 0, 1.15], [0.95, 0.05, 0, 0.88], [0.2, -0.1, 0.45, 0.78]].forEach(([px, py, pz, pr]) => {
-        const p = new THREE.Mesh(puffGeo, cloudMat);
-        p.position.set(px, py, pz);
-        p.scale.setScalar(pr);
-        cg.add(p);
+    // Custom GLSL shimmering stream
+    waterMat = trackMat(
+      new THREE.ShaderMaterial({
+        transparent: true,
+        uniforms: { uTime: { value: 0 } },
+        vertexShader: `
+          varying vec2 vUv;
+          varying vec3 vWorld;
+          uniform float uTime;
+          void main() {
+            vUv = uv;
+            vec3 p = position;
+            p.z += sin(p.y * 0.7 + uTime * 2.1) * 0.025 + cos(p.x * 1.1 + uTime * 1.7) * 0.02;
+            vec4 wp = modelMatrix * vec4(p, 1.0);
+            vWorld = wp.xyz;
+            gl_Position = projectionMatrix * viewMatrix * wp;
+          }
+        `,
+        fragmentShader: `
+          uniform float uTime;
+          varying vec2 vUv;
+          varying vec3 vWorld;
+          void main() {
+            float rip1 = sin(vWorld.z * 2.4 - uTime * 2.6 + sin(vWorld.x * 2.0) * 1.2);
+            float rip2 = cos(vWorld.x * 3.8 + uTime * 1.9);
+            float spark = smoothstep(0.75, 1.0, rip1 * 0.55 + rip2 * 0.45);
+            vec3 deep = vec3(0.06, 0.36, 0.58);
+            vec3 shallow = vec3(0.24, 0.72, 0.88);
+            float edge = abs(vUv.x - 0.5) * 2.0;
+            vec3 col = mix(deep, shallow, smoothstep(0.2, 0.95, edge));
+            col += vec3(0.95, 0.92, 0.82) * spark * 0.55;
+            gl_FragColor = vec4(col, 0.84);
+          }
+        `,
+      })
+    );
+    const streamGeo = trackGeo(new THREE.PlaneGeometry(4.4, 58, 12, 48));
+    streamGeo.rotateX(-Math.PI * 0.5);
+    const streamPos = streamGeo.attributes.position;
+    for (let i = 0; i < streamPos.count; i += 1) {
+      const sz = streamPos.getZ(i);
+      streamPos.setX(i, streamPos.getX(i) + Math.sin(sz * 0.14) * 1.4);
+    }
+    streamGeo.computeVertexNormals();
+    const stream = new THREE.Mesh(streamGeo, waterMat);
+    stream.position.y = -0.18;
+    stream.receiveShadow = true;
+    root.add(stream);
+
+    // Cobblestone plaza walkway
+    const pathMat = trackMat(
+      new THREE.MeshStandardMaterial({
+        map: cobbleTex,
+        bumpMap: cobbleTex,
+        bumpScale: 0.08,
+        roughness: 0.82,
+        metalness: 0.06,
+      })
+    );
+    const pathL = new THREE.Mesh(trackGeo(new THREE.BoxGeometry(7.2, 0.14, 7.6)), pathMat);
+    pathL.position.set(-4.6, 0.04, 2.2);
+    pathL.receiveShadow = true;
+    const pathR = new THREE.Mesh(trackGeo(new THREE.BoxGeometry(7.2, 0.14, 7.6)), pathMat);
+    pathR.position.set(4.6, 0.04, 2.2);
+    pathR.receiveShadow = true;
+    root.add(pathL, pathR);
+
+    // -----------------------------------------------------------------------
+    // 5. Rainbow Glass & Timber Magic Bridge (Centerpiece)
+    // -----------------------------------------------------------------------
+    bridgeGroup = new THREE.Group();
+    bridgeGroup.position.set(0, 0.05, 1.8);
+    const deckWoodMat = trackMat(new THREE.MeshStandardMaterial({ map: woodLightTex, roughness: 0.72 }));
+    for (let p = -6; p <= 6; p += 1) {
+      const u = p / 6;
+      const archY = (1 - u * u) * 0.72;
+      const plank = makeBox(0.42, 0.12, 2.65, deckWoodMat);
+      plank.position.set(u * 2.55, archY + 0.18, 0);
+      plank.rotation.z = -u * 0.28;
+      bridgeGroup.add(plank);
+    }
+
+    // Translucent glass rainbow arches
+    const rainbowCols = ['#ef4444', '#f97316', '#facc15', '#22c55e', '#38bdf8'];
+    [-1.28, 1.28].forEach((rz) => {
+      rainbowCols.forEach((col, i) => {
+        const archMat = trackMat(
+          new THREE.MeshPhysicalMaterial({
+            color: col,
+            emissive: col,
+            emissiveIntensity: 0.28,
+            transparent: true,
+            opacity: 0.78,
+            roughness: 0.18,
+            metalness: 0.1,
+            clearcoat: 1.0,
+          })
+        );
+        const arch = new THREE.Mesh(
+          trackGeo(new THREE.TorusGeometry(2.65 - i * 0.14, 0.065, 10, 42, Math.PI)),
+          archMat
+        );
+        arch.position.set(0, 0.2, rz);
+        arch.castShadow = true;
+        bridgeGroup.add(arch);
       });
-      root.add(cg);
-      clouds.push({ group: cg, baseX: cx, speed: 0.25 + (idx % 3) * 0.12 });
+    });
+    root.add(bridgeGroup);
+
+    // -----------------------------------------------------------------------
+    // 6. Carved Wooden Storybook Board + Flanking Lanterns
+    // -----------------------------------------------------------------------
+    boardCanvas = document.createElement('canvas');
+    boardCanvas.width = 1536;
+    boardCanvas.height = 768;
+    boardCtx = boardCanvas.getContext('2d');
+    boardTex = trackTex(new THREE.CanvasTexture(boardCanvas));
+    boardTex.colorSpace = THREE.SRGBColorSpace;
+    drawStorybookBoard(boardCtx, 1536, 768, 0, 'it', 0);
+    boardTex.needsUpdate = true;
+
+    const frameWoodMat = trackMat(new THREE.MeshStandardMaterial({ map: woodDarkTex, roughness: 0.65, metalness: 0.08 }));
+    const brassMat = trackMat(new THREE.MeshPhysicalMaterial({ color: '#eab308', metalness: 0.85, roughness: 0.22, clearcoat: 0.6 }));
+
+    const boardGroup = new THREE.Group();
+    boardGroup.position.set(0, 5.1, -2.5);
+    const frameBack = makeBox(11.4, 5.9, 0.42, frameWoodMat);
+    const screen = new THREE.Mesh(
+      trackGeo(new THREE.PlaneGeometry(10.6, 5.3)),
+      trackMat(new THREE.MeshBasicMaterial({ map: boardTex }))
+    );
+    screen.position.z = 0.23;
+    // Decorative brass corner brackets
+    [
+      [-5.35, 2.6],
+      [5.35, 2.6],
+      [-5.35, -2.6],
+      [5.35, -2.6],
+    ].forEach(([bx, by]) => {
+      const stud = makeSphere(0.18, 12, 10, brassMat);
+      stud.position.set(bx, by, 0.24);
+      boardGroup.add(stud);
+    });
+    // Support posts
+    [-4.9, 4.9].forEach((px) => {
+      const post = makeCyl(0.24, 0.3, 6.2, 12, frameWoodMat);
+      post.position.set(px, -3.1, 0);
+      boardGroup.add(post);
+    });
+    boardGroup.add(frameBack, screen);
+    root.add(boardGroup);
+
+    // -----------------------------------------------------------------------
+    // 7. Rich Contextual Park Props (Kiosk, Benches, Lampposts, Trees, Boulders)
+    // -----------------------------------------------------------------------
+    // Artisanal Ice-Cream Kiosk (left-back)
+    const kiosk = new THREE.Group();
+    kiosk.position.set(-9.6, terrainHeight(-9.6, -3.4), -3.4);
+    kiosk.rotation.y = 0.42;
+    const kioskBase = makeBox(3.4, 1.5, 2.2, trackMat(new THREE.MeshStandardMaterial({ map: woodLightTex, roughness: 0.72 })));
+    kioskBase.position.y = 0.75;
+    const kioskCounter = makeBox(3.7, 0.16, 2.5, trackMat(new THREE.MeshStandardMaterial({ color: '#fef3c7', roughness: 0.35 })));
+    kioskCounter.position.y = 1.56;
+    const awning = makeBox(4.0, 0.22, 2.9, trackMat(new THREE.MeshStandardMaterial({ map: awningTex, roughness: 0.78 })));
+    awning.position.set(0, 3.25, 0.18);
+    awning.rotation.x = 0.22;
+    [
+      [-1.5, -0.9],
+      [1.5, -0.9],
+      [-1.5, 0.9],
+      [1.5, 0.9],
+    ].forEach(([cx, cz]) => {
+      const pole = makeCyl(0.08, 0.08, 1.75, 8, brassMat);
+      pole.position.set(cx, 2.4, cz);
+      kiosk.add(pole);
+    });
+    // Giant decorative ice-cream sign on kiosk roof
+    const coneSign = makeCyl(0.26, 0.04, 0.72, 12, trackMat(new THREE.MeshStandardMaterial({ color: '#d97706', roughness: 0.7 })));
+    coneSign.position.set(0, 3.9, 0);
+    const scoop1 = makeSphere(0.3, 14, 12, trackMat(new THREE.MeshPhysicalMaterial({ color: '#f472b6', roughness: 0.25, clearcoat: 0.5 })));
+    scoop1.position.set(0, 4.35, 0);
+    kiosk.add(kioskBase, kioskCounter, awning, coneSign, scoop1);
+    root.add(kiosk);
+
+    // Park benches
+    const ironMat = trackMat(new THREE.MeshStandardMaterial({ color: '#1f2937', metalness: 0.72, roughness: 0.38 }));
+    function addBench(x, z, rotY) {
+      const b = new THREE.Group();
+      b.position.set(x, 0.1, z);
+      b.rotation.y = rotY;
+      const seat = makeBox(2.4, 0.12, 0.72, deckWoodMat);
+      seat.position.y = 0.56;
+      const back = makeBox(2.4, 0.58, 0.1, deckWoodMat);
+      back.position.set(0, 0.96, -0.32);
+      back.rotation.x = -0.18;
+      [-0.95, 0.95].forEach((lx) => {
+        const legF = makeBox(0.1, 0.56, 0.08, ironMat);
+        legF.position.set(lx, 0.28, 0.26);
+        const legB = makeBox(0.1, 0.95, 0.08, ironMat);
+        legB.position.set(lx, 0.48, -0.26);
+        b.add(legF, legB);
+      });
+      b.add(seat, back);
+      root.add(b);
+      return b;
+    }
+    const benchLeft = addBench(-4.8, 3.6, 0.25);
+    addBench(4.8, 4.2, -0.35);
+
+    // Vintage bronze lampposts with glowing amber glass lanterns
+    const lanternGlassMat = trackMat(
+      new THREE.MeshPhysicalMaterial({
+        color: '#fef08a',
+        emissive: '#f59e0b',
+        emissiveIntensity: 1.5,
+        transparent: true,
+        opacity: 0.9,
+        roughness: 0.15,
+      })
+    );
+    [
+      [-7.2, 0.4],
+      [7.2, 0.4],
+      [-7.0, 5.2],
+      [7.0, 5.2],
+    ].forEach(([lx, lz]) => {
+      const lamp = new THREE.Group();
+      lamp.position.set(lx, 0.05, lz);
+      const pole = makeCyl(0.08, 0.14, 4.2, 10, ironMat);
+      pole.position.y = 2.1;
+      const globe = makeSphere(0.28, 14, 12, lanternGlassMat);
+      globe.position.y = 4.35;
+      const cap = makeCyl(0.04, 0.34, 0.24, 10, ironMat);
+      cap.position.y = 4.65;
+      const pl = new THREE.PointLight('#ffbf69', 1.15, 11, 1.7);
+      pl.position.y = 4.35;
+      lanternLights.push(pl);
+      lamp.add(pole, globe, cap, pl);
+      root.add(lamp);
     });
 
-    // Storybook Lollipop Trees framing the park
-    root.add(createStorybookTree(-11.2, 1.0, -3.5, 1.15));
-    root.add(createStorybookTree(11.4, 1.0, -3.0, 1.2));
-    root.add(createStorybookTree(-8.6, 1.0, -8.5, 1.0));
-    root.add(createStorybookTree(8.8, 1.0, -8.8, 1.05));
+    // Organic multi-layered trees swaying in the wind
+    const barkMat = trackMat(new THREE.MeshStandardMaterial({ map: barkTex, roughness: 0.95 }));
+    const leafColors = ['#2d6a3e', '#3f8c49', '#6ca84c'];
+    const leafMats = leafColors.map((c) => trackMat(new THREE.MeshStandardMaterial({ color: c, roughness: 0.76 })));
+    const treeCoords = [
+      [-12.5, -8.5, 1.3],
+      [-7.5, -10.5, 1.15],
+      [8.2, -9.8, 1.35],
+      [13.0, -7.2, 1.2],
+      [-14.5, 2.5, 1.1],
+      [14.2, 3.0, 1.25],
+      [-12.0, 9.2, 1.05],
+      [11.8, 9.8, 1.18],
+      [-19.5, -2.5, 1.45],
+      [19.2, -1.8, 1.4],
+    ];
+    treeCoords.forEach(([tx, tz, scale], idx) => {
+      const tGrp = new THREE.Group();
+      tGrp.position.set(tx, terrainHeight(tx, tz), tz);
+      const trunk = makeCyl(0.22 * scale, 0.38 * scale, 3.2 * scale, 10, barkMat);
+      trunk.position.y = 1.6 * scale;
+      tGrp.add(trunk);
 
-    // Colorful meadow daisies & flowers
-    const flowerCols = [0xfef08a, 0xf472b6, 0x38bdf8, 0xfb923c, 0xc084fc];
-    const petalGeo = tGeo(new THREE.SphereGeometry(0.14, 10, 8));
-    for (let i = 0; i < 24; i += 1) {
-      const ang = (i / 24) * Math.PI * 2;
-      const rad = 6.2 + hash(i * 4.7) * 5.8;
-      const f = new THREE.Mesh(
-        petalGeo,
-        tMat(new THREE.MeshStandardMaterial({ color: flowerCols[i % flowerCols.length], roughness: 0.5 }))
-      );
-      f.scale.set(1.2, 0.5, 1.2);
-      f.position.set(Math.cos(ang) * rad, 1.08, 1.5 + Math.sin(ang) * rad * 0.75);
-      root.add(f);
-    }
+      const canopy = new THREE.Group();
+      canopy.position.y = 3.4 * scale;
+      [
+        [0, 0.4, 0, 1.65],
+        [-0.85, -0.1, 0.4, 1.15],
+        [0.85, -0.05, -0.35, 1.18],
+        [0.1, 1.1, -0.1, 1.05],
+      ].forEach(([cx, cy, cz, cr], ci) => {
+        const puff = makeSphere(cr * scale, 14, 12, leafMats[(idx + ci) % leafMats.length]);
+        puff.position.set(cx * scale, cy * scale, cz * scale);
+        canopy.add(puff);
+      });
+      tGrp.add(canopy);
+      root.add(tGrp);
+      trees.push({ canopy, phase: idx * 0.9 });
+    });
 
-    // Characters standing on the sunny park knoll (y = 1.0!)
-    leo = createKidCharacter({ shirtColor: 0x0ea5e9, pantsColor: 0x1d4ed8, hairColor: 0x451a03, hasCap: true, hasPigtails: false });
-    leo.group.position.set(-5.0, 1.0, 2.8);
-    leo.group.rotation.y = 0.42;
+    // Mossy boulders & wildflowers
+    const stoneMat = trackMat(new THREE.MeshStandardMaterial({ color: '#6b7280', roughness: 0.9 }));
+    [
+      [-2.8, -0.6, 0.55],
+      [2.6, 4.6, 0.45],
+      [-2.4, 5.2, 0.38],
+      [8.6, 2.0, 0.6],
+    ].forEach(([rx, rz, rs], i) => {
+      const rock = makeSphere(rs, 10, 8, stoneMat);
+      rock.scale.set(1.25, 0.72, 1.0);
+      rock.position.set(rx, terrainHeight(rx, rz) + rs * 0.3, rz);
+      rock.rotation.y = i * 1.4;
+      root.add(rock);
+    });
+
+    // -----------------------------------------------------------------------
+    // 8. Characters (Leo, Mia, Luna, Pippo) & Detailed Story Props
+    // -----------------------------------------------------------------------
+    leo = buildChildCharacter({
+      shirtTex: leoShirtTex,
+      pantsColor: '#1e3a5f',
+      hairColor: '#452719',
+      skinColor: '#f6c8a8',
+      isGirl: false,
+    });
+    leo.group.position.set(-2.9, 0.11, 2.6);
+    leo.group.rotation.y = 0.55;
     root.add(leo.group);
 
-    mia = createKidCharacter({ shirtColor: 0xfacc15, pantsColor: 0xec4899, hairColor: 0xd97706, hasCap: false, hasPigtails: true });
-    mia.group.position.set(5.0, 1.0, 2.8);
-    mia.group.rotation.y = -0.42;
+    mia = buildChildCharacter({
+      shirtTex: miaShirtTex,
+      pantsColor: '#334155',
+      hairColor: '#291c14',
+      skinColor: '#f2c1a0',
+      isGirl: true,
+    });
+    mia.group.position.set(2.9, 0.11, 2.6);
+    mia.group.rotation.y = -0.55;
     root.add(mia.group);
 
-    luna = createPuppyLuna();
-    luna.group.position.set(2.4, 1.0, 4.4);
-    luna.group.rotation.y = -0.35;
+    // Floating translucent speech bubbles above Leo & Mia
+    const bubbleLeoTex = trackTex(makeTextBadgeTexture(THREE, ': « Gelato! »', 'rgba(255,253,245,0.95)', '#0284c7', '#0f172a', 512, 180, 62));
+    bubbleLeo = new THREE.Mesh(
+      trackGeo(new THREE.PlaneGeometry(2.6, 0.92)),
+      trackMat(new THREE.MeshBasicMaterial({ map: bubbleLeoTex, transparent: true }))
+    );
+    bubbleLeo.position.set(-2.9, 3.6, 2.6);
+    root.add(bubbleLeo);
+
+    const bubbleMiaTex = trackTex(makeTextBadgeTexture(THREE, 'che • se • di', 'rgba(236,253,245,0.95)', '#059669', '#065f46', 512, 180, 58));
+    bubbleMia = new THREE.Mesh(
+      trackGeo(new THREE.PlaneGeometry(2.5, 0.88)),
+      trackMat(new THREE.MeshBasicMaterial({ map: bubbleMiaTex, transparent: true }))
+    );
+    bubbleMia.position.set(2.9, 3.6, 2.6);
+    root.add(bubbleMia);
+
+    // Puppy Luna
+    luna = buildPuppyLuna();
+    luna.group.position.set(-1.6, 0.11, 4.4);
+    luna.group.rotation.y = 0.6;
     root.add(luna.group);
 
-    pippo = createParrotPippo();
-    pippo.group.position.set(-4.2, 4.2, 2.2);
+    // Parrot Pippo
+    pippo = buildParrotPippo();
+    pippo.group.position.set(-2.6, 3.8, 1.8);
     root.add(pippo.group);
 
-    // Character comic speech bubbles (framed outside central board with zero overlap)
-    leoBubble = createBubbleSprite(THREE, '«Voglio un gelato!»', '#FFFFFF', '#0EA5E9', '#0F172A', 4.0);
-    leoBubble.sprite.position.set(-6.15, 4.15, 3.0);
-    root.add(leoBubble.sprite);
+    // Sculpted 3D crystal-gold punctuation (: « »)
+    punctGroup = new THREE.Group();
+    const goldCrystalMat = trackMat(
+      new THREE.MeshPhysicalMaterial({
+        color: '#facc15',
+        emissive: '#f59e0b',
+        emissiveIntensity: 0.45,
+        metalness: 0.55,
+        roughness: 0.14,
+        clearcoat: 1.0,
+      })
+    );
+    const dotTop = makeSphere(0.18, 16, 14, goldCrystalMat);
+    dotTop.position.set(-2.4, 3.75, 0.6);
+    const dotBot = makeSphere(0.18, 16, 14, goldCrystalMat);
+    dotBot.position.set(-2.4, 3.15, 0.6);
+    const openQuoteTex = trackTex(makeTextBadgeTexture(THREE, '«', 'rgba(224,242,254,0.92)', '#0284c7', '#e11d48', 256, 256, 170));
+    const closeQuoteTex = trackTex(makeTextBadgeTexture(THREE, '»', 'rgba(224,242,254,0.92)', '#0284c7', '#e11d48', 256, 256, 170));
+    const openQ = new THREE.Mesh(
+      trackGeo(new THREE.PlaneGeometry(1.15, 1.15)),
+      trackMat(new THREE.MeshBasicMaterial({ map: openQuoteTex, transparent: true }))
+    );
+    openQ.position.set(-1.35, 3.45, 0.6);
+    const closeQ = new THREE.Mesh(
+      trackGeo(new THREE.PlaneGeometry(1.15, 1.15)),
+      trackMat(new THREE.MeshBasicMaterial({ map: closeQuoteTex, transparent: true }))
+    );
+    closeQ.position.set(1.35, 3.45, 0.6);
+    punctGroup.add(dotTop, dotBot, openQ, closeQ);
+    root.add(punctGroup);
 
-    miaBubble = createBubbleSprite(THREE, '«Anch’io!»', '#FFFBEB', '#F59E0B', '#78350F', 4.0);
-    miaBubble.sprite.position.set(6.15, 4.15, 3.0);
-    root.add(miaBubble.sprite);
+    // Bridge medallions ("che", "se", "di")
+    medallionChe = buildMedallion('che', '#dcfce7', '#059669');
+    medallionChe.position.set(0, 3.35, 1.8);
+    medallionSe = buildMedallion('se', '#e0f2fe', '#0284c7');
+    medallionSe.position.set(-2.4, 3.35, 1.2);
+    medallionDi = buildMedallion('di', '#fef3c7', '#d97706');
+    medallionDi.position.set(2.4, 3.35, 1.2);
+    root.add(medallionChe, medallionSe, medallionDi);
 
-    // Props, Rainbow Bridge, Hero Storybook Board
-    buildProps();
-    buildRainbowBridge();
-    buildStoryBoard();
+    // Floating crystal Question Mark "?"
+    const qTex = trackTex(makeTextBadgeTexture(THREE, '?', 'rgba(224,242,254,0.94)', '#0284c7', '#0369a1', 256, 256, 175));
+    questionMarkMesh = new THREE.Mesh(
+      trackGeo(new THREE.PlaneGeometry(1.5, 1.5)),
+      trackMat(new THREE.MeshBasicMaterial({ map: qTex, transparent: true }))
+    );
+    questionMarkMesh.position.set(-2.4, 3.6, 0.4);
+    root.add(questionMarkMesh);
 
-    // Celebration Rainbow Confetti (Ch 6 Finale!)
-    const confGeo = tGeo(new THREE.PlaneGeometry(0.26, 0.16));
-    const confCols = [0xef4444, 0xf59e0b, 0x22c55e, 0x38bdf8, 0xa855f7, 0xec4899];
-    for (let i = 0; i < 84; i += 1) {
-      const mat = tMat(new THREE.MeshBasicMaterial({ color: confCols[i % confCols.length], side: THREE.DoubleSide, transparent: true, opacity: 0 }));
-      const m = new THREE.Mesh(confGeo, mat);
-      root.add(m);
-      confettiPieces.push({
-        mesh: m,
-        mat,
-        bx: (hash(i * 3.1) - 0.5) * 16,
-        by: 4 + hash(i * 5.7) * 9,
-        bz: -1 + hash(i * 7.3) * 8,
-        fall: 1.6 + hash(i * 9.1) * 2.2,
-        spin: 3 + hash(i * 11.3) * 5,
-      });
+    // Detailed 3D Red Backpack on glowing pedestal (Ch 4: mio -> suo)
+    const ped = makeCyl(0.85, 1.05, 0.55, 20, trackMat(new THREE.MeshStandardMaterial({ color: '#e2e8f0', roughness: 0.45, metalness: 0.1 })));
+    ped.position.set(4.2, 0.3, 2.0);
+    root.add(ped);
+
+    backpackGroup = new THREE.Group();
+    backpackGroup.position.set(4.2, 2.25, 2.0);
+    const bagMat = trackMat(new THREE.MeshStandardMaterial({ map: redBagTex, roughness: 0.68, metalness: 0.04 }));
+    const bagBody = makeBox(1.15, 1.38, 0.68, bagMat);
+    const bagPocket = makeBox(0.88, 0.58, 0.24, trackMat(new THREE.MeshStandardMaterial({ color: '#b91c1c', roughness: 0.65 })));
+    bagPocket.position.set(0, -0.22, 0.38);
+    const zipper = makeBox(0.82, 0.06, 0.06, brassMat);
+    zipper.position.set(0, 0.02, 0.5);
+    const handle = new THREE.Mesh(trackGeo(new THREE.TorusGeometry(0.2, 0.05, 8, 16, Math.PI)), bagMat);
+    handle.position.y = 0.7;
+    [-0.3, 0.3].forEach((sx) => {
+      const strap = makeBox(0.14, 1.08, 0.14, trackMat(new THREE.MeshStandardMaterial({ color: '#1e293b', roughness: 0.8 })));
+      strap.position.set(sx, 0, -0.38);
+      backpackGroup.add(strap);
+    });
+    tmpTagTexMio = trackTex(makeTextBadgeTexture(THREE, 'il MIO zaino', '#ede9fe', '#7c3aed', '#4c1d95', 512, 160, 58));
+    tmpTagTexSuo = trackTex(makeTextBadgeTexture(THREE, 'il SUO zaino', '#dcfce7', '#059669', '#065f46', 512, 160, 58));
+    backpackTagMesh = new THREE.Mesh(
+      trackGeo(new THREE.PlaneGeometry(1.9, 0.6)),
+      trackMat(new THREE.MeshBasicMaterial({ map: tmpTagTexMio, transparent: true }))
+    );
+    backpackTagMesh.position.set(0, 1.18, 0.1);
+    currentTagIsSuo = false;
+    backpackGroup.add(bagBody, bagPocket, zipper, handle, backpackTagMesh);
+    root.add(backpackGroup);
+
+    // Folded/draped 3D Jacket prop on the left bench (Ch 5: commands "di")
+    jacketGroup = new THREE.Group();
+    jacketGroup.position.set(-4.8, 0.85, 3.6);
+    const jMat = trackMat(new THREE.MeshStandardMaterial({ color: '#0284c7', roughness: 0.75 }));
+    const jTrim = trackMat(new THREE.MeshStandardMaterial({ color: '#facc15', roughness: 0.55 }));
+    const jBody = makeBox(0.92, 0.32, 0.62, jMat);
+    const jSleeveL = makeBox(0.42, 0.2, 0.28, jMat);
+    jSleeveL.position.set(-0.52, -0.05, 0.18);
+    jSleeveL.rotation.y = 0.4;
+    const jCollar = makeBox(0.56, 0.12, 0.24, jTrim);
+    jCollar.position.set(0, 0.18, -0.18);
+    jacketGroup.add(jBody, jSleeveL, jCollar);
+    root.add(jacketGroup);
+
+    // Floating Ice Cream Cone prop near Leo (Ch 3)
+    iceCreamGroup = new THREE.Group();
+    iceCreamGroup.position.set(-1.6, 2.2, 2.8);
+    const icCone = makeCyl(0.18, 0.02, 0.48, 12, trackMat(new THREE.MeshStandardMaterial({ color: '#d97706', roughness: 0.72 })));
+    icCone.position.y = -0.22;
+    const icSc1 = makeSphere(0.2, 14, 12, trackMat(new THREE.MeshPhysicalMaterial({ color: '#f472b6', roughness: 0.22, clearcoat: 0.6 })));
+    icSc1.position.y = 0.08;
+    const icSc2 = makeSphere(0.16, 14, 12, trackMat(new THREE.MeshPhysicalMaterial({ color: '#fef3c7', roughness: 0.25, clearcoat: 0.5 })));
+    icSc2.position.set(0, 0.29, 0);
+    iceCreamGroup.add(icCone, icSc1, icSc2);
+    root.add(iceCreamGroup);
+
+    // -----------------------------------------------------------------------
+    // 9. Living Atmosphere: 420 Golden Motes, 5 Butterflies, 60 Confetti
+    // -----------------------------------------------------------------------
+    const moteCount = 420;
+    const motePositions = new Float32Array(moteCount * 3);
+    for (let i = 0; i < moteCount; i += 1) {
+      motePositions[i * 3] = (hash(i * 3.7) - 0.5) * 44;
+      motePositions[i * 3 + 1] = 0.6 + hash(i * 5.3) * 11.5;
+      motePositions[i * 3 + 2] = (hash(i * 7.1) - 0.5) * 34;
+    }
+    const moteGeo = trackGeo(new THREE.BufferGeometry());
+    moteGeo.setAttribute('position', new THREE.BufferAttribute(motePositions, 3));
+    const moteMat = trackMat(
+      new THREE.PointsMaterial({
+        map: bokehTex,
+        size: 0.26,
+        transparent: true,
+        opacity: 0.72,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+      })
+    );
+    motesPoints = new THREE.Points(moteGeo, moteMat);
+    root.add(motesPoints);
+
+    // Butterflies
+    const bfColors = ['#facc15', '#f472b6', '#38bdf8', '#a78bfa', '#fb923c'];
+    for (let i = 0; i < 5; i += 1) {
+      const bf = new THREE.Group();
+      const wm = trackMat(new THREE.MeshStandardMaterial({ color: bfColors[i], side: THREE.DoubleSide, roughness: 0.35 }));
+      const wL = new THREE.Mesh(trackGeo(new THREE.CircleGeometry(0.14, 8)), wm);
+      wL.position.x = -0.09;
+      const wR = new THREE.Mesh(trackGeo(new THREE.CircleGeometry(0.14, 8)), wm);
+      wR.position.x = 0.09;
+      bf.add(wL, wR);
+      root.add(bf);
+      butterflies.push({ group: bf, wL, wR, phase: i * 1.4, rad: 4.5 + i * 1.6, h: 2.2 + (i % 3) * 0.75 });
     }
 
-    refreshCanvases(0, 'it', 'CHE');
+    // Celebratory Confetti (Ch 6 finale)
+    confettiGroup = new THREE.Group();
+    const confColors = ['#ef4444', '#facc15', '#22c55e', '#38bdf8', '#ec4899', '#a855f7'];
+    for (let i = 0; i < 60; i += 1) {
+      const cm = trackMat(
+        new THREE.MeshStandardMaterial({
+          color: confColors[i % confColors.length],
+          metalness: 0.45,
+          roughness: 0.28,
+          side: THREE.DoubleSide,
+        })
+      );
+      const piece = new THREE.Mesh(trackGeo(new THREE.PlaneGeometry(0.24, 0.14)), cm);
+      confettiGroup.add(piece);
+      confettiItems.push({
+        mesh: piece,
+        ox: (hash(i * 11.1) - 0.5) * 14,
+        oz: (hash(i * 13.3) - 0.5) * 8 + 1.5,
+        speed: 1.8 + hash(i * 4.7) * 2.4,
+        spin: 3.0 + hash(i * 8.9) * 4.5,
+        delay: hash(i * 2.3) * 1.2,
+      });
+    }
+    root.add(confettiGroup);
+
     scene.add(root);
   }
 
-  function update(timeSec, _dt, state = {}) {
+  function update(timeSec, dt, state = {}) {
     const lang = state.lang === 'en' ? 'en' : 'it';
-    const isEn = lang === 'en';
+    const chapterIndex = Number.isFinite(state.chapterIndex) ? state.chapterIndex : 0;
 
-    // 1. Determine current storybook board slide & bridge word
-    let slideIdx = 0;
-    if (timeSec >= 104.0) slideIdx = 7; // Challenge Solution!
-    else if (timeSec >= 94.0) slideIdx = 6; // Challenge Prompt!
-    else if (timeSec >= 83.2) slideIdx = 5; // Commands ("di")
-    else if (timeSec >= 73.0) slideIdx = 4; // Questions ("se")
-    else if (timeSec >= 54.0) slideIdx = 3; // Pronouns ("mio -> suo")
-    else if (timeSec >= 35.0) slideIdx = 2; // Magic Bridge ("che")
-    else if (timeSec >= 17.0) slideIdx = 1; // Direct Speech (: « »)
+    // 1. Update shaders
+    if (skyMat) skyMat.uniforms.uTime.value = timeSec;
+    if (waterMat) waterMat.uniforms.uTime.value = timeSec;
 
-    let bridgeWord = isEn ? 'THAT' : 'CHE';
-    if (slideIdx === 4) bridgeWord = isEn ? 'IF' : 'SE';
-    else if (slideIdx === 5) bridgeWord = isEn ? 'TO' : 'DI';
-
-    refreshCanvases(slideIdx, lang, bridgeWord);
-
-    // 2. Cheerful Sun & Floating Clouds
-    if (sunGroup) {
-      sunGroup.rotation.z = timeSec * 0.28;
+    // 2. Refresh storybook board texture only when key changes
+    const phaseKey = chapterIndex === 3 ? (timeSec >= 64.5 ? 'suo' : 'mio') : chapterIndex === 5 ? (timeSec >= 104.0 ? 'win' : 'ask') : 'std';
+    const boardKey = `${chapterIndex}|${lang}|${phaseKey}`;
+    if (boardKey !== lastBoardKey && boardCtx && boardTex) {
+      drawStorybookBoard(boardCtx, 1536, 768, chapterIndex, lang, timeSec);
+      boardTex.needsUpdate = true;
+      lastBoardKey = boardKey;
     }
-    clouds.forEach((c) => {
-      c.group.position.x = c.baseX + Math.sin(timeSec * 0.14 * c.speed) * 2.4;
+
+    // 3. Ambient wind sway on trees
+    trees.forEach((tr) => {
+      tr.canopy.rotation.z = Math.sin(timeSec * 1.15 + tr.phase) * 0.04;
+      tr.canopy.rotation.x = Math.cos(timeSec * 0.85 + tr.phase) * 0.025;
     });
 
-    // 3. Expressive Bouncy Characters (Leo, Mia, Luna, Pippo!)
-    const celebrate = timeSec >= 104.0;
-    const hopLeo = celebrate ? Math.abs(Math.sin(timeSec * 6.5)) * 0.62 : Math.abs(Math.sin(timeSec * 2.4)) * 0.08;
-    const hopMia = celebrate ? Math.abs(Math.sin(timeSec * 6.5 + 0.8)) * 0.62 : Math.abs(Math.sin(timeSec * 2.4 + 1.1)) * 0.08;
+    // 4. Gentle lantern flicker & dynamic chapter accent lights
+    lanternLights.forEach((pl, i) => {
+      pl.intensity = 1.05 + Math.sin(timeSec * 3.4 + i * 1.9) * 0.14;
+    });
+    if (bridgeGlowLight) {
+      bridgeGlowLight.intensity = chapterIndex === 2 || chapterIndex === 4 ? 2.4 + Math.sin(timeSec * 3.2) * 0.45 : 0.75;
+    }
+    if (accentBackpackLight) {
+      accentBackpackLight.intensity = chapterIndex === 3 ? 2.3 + Math.sin(timeSec * 2.8) * 0.35 : 0.65;
+    }
 
+    // 5. Golden pollen motes gentle drift
+    if (motesPoints) {
+      motesPoints.position.y = Math.sin(timeSec * 0.45) * 0.35;
+      motesPoints.rotation.y = timeSec * 0.018;
+    }
+
+    // 6. Butterflies fluttering
+    butterflies.forEach((bf) => {
+      const ang = timeSec * 0.65 + bf.phase;
+      bf.group.position.set(
+        Math.sin(ang) * bf.rad,
+        bf.h + Math.sin(ang * 2.1) * 0.45,
+        Math.cos(ang * 0.5) * 4.5 + 1.5
+      );
+      bf.group.rotation.y = ang + Math.PI * 0.5;
+      const flap = Math.sin(timeSec * 16 + bf.phase) * 0.75;
+      bf.wL.rotation.y = flap;
+      bf.wR.rotation.y = -flap;
+    });
+
+    // 7. Character micro-animations & story choreography
     if (leo) {
-      leo.group.position.y = 1.0 + hopLeo;
-      const leoTalking = (timeSec >= 8 && timeSec < 35) || (timeSec >= 73 && timeSec < 83) || celebrate;
-      leo.rightArm.rotation.z = leoTalking ? 2.25 + Math.sin(timeSec * 7.5) * 0.35 : 0.25 + Math.sin(timeSec * 2.0) * 0.08;
-      leo.leftArm.rotation.z = celebrate ? -2.2 - Math.sin(timeSec * 7.5) * 0.3 : -0.2;
-      leo.headPivot.rotation.z = Math.sin(timeSec * 2.2) * 0.06;
+      const bounce = Math.abs(Math.sin(timeSec * 2.4)) * 0.05;
+      leo.group.position.y = 0.11 + bounce;
+      leo.head.rotation.y = Math.sin(timeSec * 1.1) * 0.12;
+      const waveBoost = chapterIndex === 0 || chapterIndex === 5 ? 0.55 : 0.18;
+      leo.armR.rotation.z = -0.25 - Math.sin(timeSec * 3.4) * waveBoost;
+      leo.armL.rotation.z = 0.18 + Math.cos(timeSec * 2.1) * 0.12;
     }
-
     if (mia) {
-      mia.group.position.y = 1.0 + hopMia;
-      const miaTalking = (timeSec >= 54 && timeSec < 73) || (timeSec >= 94) || celebrate;
-      mia.leftArm.rotation.z = miaTalking ? -2.25 - Math.sin(timeSec * 7.2) * 0.35 : -0.25 - Math.sin(timeSec * 2.0) * 0.08;
-      mia.rightArm.rotation.z = celebrate ? 2.2 + Math.sin(timeSec * 7.2) * 0.3 : 0.2;
-      mia.headPivot.rotation.z = Math.cos(timeSec * 2.1) * 0.06;
+      const bounce = Math.abs(Math.sin(timeSec * 2.2 + 1.1)) * 0.05;
+      mia.group.position.y = 0.11 + bounce;
+      mia.head.rotation.y = Math.sin(timeSec * 0.9 + 1.5) * 0.12;
+      const cheer = chapterIndex === 3 || chapterIndex === 5 ? 0.58 : 0.2;
+      mia.armL.rotation.z = 0.25 + Math.sin(timeSec * 3.1) * cheer;
+      mia.armR.rotation.z = -0.18 - Math.cos(timeSec * 2.3) * 0.12;
     }
 
-    // Puppy Luna wags tail constantly & runs happily in Ch 6 ("Il mio cane corre veloce!")
+    // Puppy Luna sprints joyfully around the cobblestone loop in Ch 6
     if (luna) {
-      luna.tailPivot.rotation.z = Math.sin(timeSec * 16.0) * 0.55;
-      if (timeSec >= 94.0) {
-        const runAng = (timeSec - 94.0) * 2.1;
-        luna.group.position.set(Math.sin(runAng) * 3.1, 1.0 + Math.abs(Math.sin(timeSec * 11)) * 0.28, 3.8 + Math.cos(runAng) * 1.2);
-        luna.group.rotation.y = Math.atan2(Math.cos(runAng) * 3.1, -Math.sin(runAng) * 1.2);
+      if (chapterIndex === 5 && timeSec >= 100) {
+        const u = timeSec - 100;
+        const lx = Math.sin(u * 1.35) * 5.2;
+        const lz = 4.6 + Math.cos(u * 1.35) * 2.2;
+        luna.group.position.set(lx, 0.11 + Math.abs(Math.sin(u * 10)) * 0.14, lz);
+        luna.group.rotation.y = Math.atan2(Math.cos(u * 1.35) * 5.2, -Math.sin(u * 1.35) * 2.2);
+        luna.legs.forEach((lg, i) => {
+          lg.rotation.x = Math.sin(u * 14 + (i % 2 === 0 ? 0 : Math.PI)) * 0.55;
+        });
       } else {
-        luna.group.position.set(2.4, 1.0 + Math.abs(Math.sin(timeSec * 4.2)) * 0.06, 4.3);
-        luna.group.rotation.y = -0.35 + Math.sin(timeSec * 1.6) * 0.14;
+        luna.group.position.set(-1.6, 0.11, 4.4);
+        luna.group.rotation.y = 0.55 + Math.sin(timeSec * 1.2) * 0.15;
+        luna.legs.forEach((lg) => {
+          lg.rotation.x = 0;
+        });
       }
+      luna.tail.rotation.z = Math.sin(timeSec * 10) * 0.48;
     }
 
-    // Parrot Pippo flies across the Rainbow Bridge during Indirect Speech transformations!
+    // Pippo the parrot flies smoothly across the Rainbow Bridge in Ch 3
     if (pippo) {
-      const flap = Math.sin(timeSec * 15.0) * 0.72;
-      pippo.leftWing.rotation.z = flap;
-      pippo.rightWing.rotation.z = -flap;
-
-      let px = -3.4;
-      let py = 4.45 + Math.sin(timeSec * 3.0) * 0.2;
-      let pz = 2.6;
-      let rotY = 0.6;
-
-      if (timeSec >= 35.5 && timeSec < 54.0) {
-        const u = clamp01((timeSec - 36.2) / 5.5);
-        px = lerp(-4.2, 4.2, easeOutCubic(u));
-        py = 3.6 + Math.sin(u * Math.PI) * 1.8;
-        pz = 1.6;
-        rotY = u < 0.95 ? Math.PI / 2 : -0.6;
-      } else if (timeSec >= 54.0 && timeSec < 73.0) {
-        const u = clamp01((timeSec - 63.5) / 4.2);
-        px = lerp(4.2, -4.2, easeOutCubic(u));
-        py = 3.6 + Math.sin(u * Math.PI) * 1.6;
-        pz = 1.6;
-        rotY = u < 0.95 ? -Math.PI / 2 : 0.6;
-      } else if (timeSec >= 73.0 && timeSec < 94.0) {
-        const u = clamp01((timeSec - 75.0) / 4.5);
-        px = lerp(-4.2, 4.2, easeOutCubic(u));
-        py = 3.6 + Math.sin(u * Math.PI) * 1.6;
-        pz = 1.6;
-        rotY = u < 0.95 ? Math.PI / 2 : -0.6;
-      } else if (timeSec >= 94.0) {
-        px = Math.sin(timeSec * 1.4) * 3.6;
-        py = 4.1 + Math.cos(timeSec * 2.8) * 0.35;
-        pz = 1.8;
-        rotY = Math.cos(timeSec * 1.4) > 0 ? Math.PI / 2 : -Math.PI / 2;
+      const flyWindow = smoothWindow(timeSec, 35.0, 38.0, 50.0, 54.0);
+      const u = clamp01((timeSec - 35.5) / 8.5);
+      if (flyWindow > 0.02) {
+        pippo.group.position.set(
+          lerp(-2.8, 2.8, easeOutCubic(u)),
+          3.9 + Math.sin(u * Math.PI) * 1.6 + Math.sin(timeSec * 4) * 0.12,
+          1.8 + Math.sin(u * Math.PI) * 0.8
+        );
+        pippo.group.rotation.y = lerp(1.1, 0.4, u);
+      } else {
+        pippo.group.position.set(-3.1, 3.6 + Math.sin(timeSec * 2.1) * 0.12, 1.4);
+        pippo.group.rotation.y = 0.65;
       }
-      pippo.group.position.set(px, py, pz);
-      pippo.group.rotation.y = rotY;
+      const flap = Math.sin(timeSec * (flyWindow > 0.1 ? 18 : 6)) * 0.68;
+      pippo.wingL.rotation.z = flap;
+      pippo.wingR.rotation.z = -flap;
     }
 
-    // 4. Rainbow Bridge visibility (rises gracefully when Indirect Speech begins at Ch 3!)
-    const bridgeW = smoothWindow(timeSec, 35.0, 36.8, 114, 120);
-    if (bridgeGroup) {
-      bridgeGroup.visible = bridgeW > 0.01;
-      const sc = easeOutBack(bridgeW);
-      bridgeGroup.scale.set(sc, sc, 1);
+    // Speech bubbles
+    if (bubbleLeo) {
+      const showB = smoothWindow(timeSec, 0.5, 1.6, 33.5, 35.2);
+      bubbleLeo.visible = showB > 0.01;
+      bubbleLeo.scale.setScalar(easeOutBack(showB));
+      bubbleLeo.position.y = 3.6 + Math.sin(timeSec * 2.2) * 0.08;
+    }
+    if (bubbleMia) {
+      const showM = smoothWindow(timeSec, 35.2, 36.8, 53.0, 54.5);
+      bubbleMia.visible = showM > 0.01;
+      bubbleMia.scale.setScalar(easeOutBack(showM));
+      bubbleMia.position.y = 3.6 + Math.cos(timeSec * 2.1) * 0.08;
     }
 
-    // 5. Story Props Pop-in Animations
-    if (iceCreamGroup) {
-      const w = smoothWindow(timeSec, 9.0, 10.2, 52.8, 54.0);
-      iceCreamGroup.visible = w > 0.01;
-      iceCreamGroup.scale.setScalar(easeOutBack(w) * 1.15);
-      iceCreamGroup.rotation.y = timeSec * 1.6;
-      iceCreamGroup.position.y = 2.95 + Math.sin(timeSec * 2.8) * 0.16;
-    }
-
-    if (backpackGroup) {
-      const w = smoothWindow(timeSec, 54.2, 55.4, 72.0, 73.2);
-      backpackGroup.visible = w > 0.01;
-      backpackGroup.scale.setScalar(easeOutBack(w) * 1.1);
-      backpackGroup.rotation.y = Math.sin(timeSec * 1.8) * 0.38;
-      backpackGroup.position.y = 2.6 + Math.sin(timeSec * 2.6) * 0.14;
-    }
-
-    if (jacketGroup) {
-      const w = smoothWindow(timeSec, 83.2, 84.4, 93.0, 94.0);
-      jacketGroup.visible = w > 0.01;
-      jacketGroup.scale.setScalar(easeOutBack(w) * 1.05);
-      jacketGroup.rotation.y = Math.sin(timeSec * 2.0) * 0.35;
-      jacketGroup.position.y = 2.75 + Math.sin(timeSec * 2.5) * 0.14;
-    }
-
+    // Sculpted 3D punctuation : « » pops in Ch 2, dissolves in Ch 3
     if (punctGroup) {
-      const w = smoothWindow(timeSec, 17.2, 18.6, 34.4, 36.0);
-      punctGroup.visible = w > 0.01;
-      punctGroup.scale.setScalar(easeOutBack(w));
-      punctGroup.position.y = Math.sin(timeSec * 3.0) * 0.14;
+      const s = smoothWindow(timeSec, 17.0, 19.0, 35.5, 38.0);
+      punctGroup.visible = s > 0.01;
+      punctGroup.scale.setScalar(Math.max(0.01, easeOutBack(s)));
+      punctGroup.position.y = Math.sin(timeSec * 2.0) * 0.12;
     }
 
-    if (questionMarkGroup) {
-      const w = smoothWindow(timeSec, 73.2, 74.4, 82.0, 83.2);
-      questionMarkGroup.visible = w > 0.01;
-      questionMarkGroup.scale.setScalar(easeOutBack(w));
-      questionMarkGroup.rotation.y = Math.sin(timeSec * 2.5) * 0.35;
-      questionMarkGroup.position.y = 6.2 + Math.sin(timeSec * 3.6) * 0.18;
+    // Bridge medallions
+    if (medallionChe) {
+      const s = smoothWindow(timeSec, 41.0, 43.2, 53.2, 54.8);
+      medallionChe.visible = s > 0.01;
+      medallionChe.scale.setScalar(Math.max(0.01, easeOutBack(s)));
+      medallionChe.rotation.y = Math.sin(timeSec * 1.4) * 0.25;
+      medallionChe.position.y = 3.35 + Math.sin(timeSec * 2.5) * 0.1;
+    }
+    if (medallionSe) {
+      const s = smoothWindow(timeSec, 75.0, 76.8, 82.6, 83.8);
+      medallionSe.visible = s > 0.01;
+      medallionSe.scale.setScalar(Math.max(0.01, easeOutBack(s)));
+      medallionSe.rotation.y = Math.sin(timeSec * 1.6) * 0.22;
+    }
+    if (medallionDi) {
+      const s = smoothWindow(timeSec, 84.0, 85.8, 93.0, 94.5);
+      medallionDi.visible = s > 0.01;
+      medallionDi.scale.setScalar(Math.max(0.01, easeOutBack(s)));
+      medallionDi.rotation.y = Math.sin(timeSec * 1.6 + 1) * 0.22;
+    }
+    if (questionMarkMesh) {
+      const s = smoothWindow(timeSec, 72.8, 74.2, 76.2, 77.6);
+      questionMarkMesh.visible = s > 0.01;
+      questionMarkMesh.scale.setScalar(Math.max(0.01, easeOutBack(s)));
+      questionMarkMesh.position.y = 3.6 + Math.sin(timeSec * 3.0) * 0.12;
     }
 
-    // 6. Hero Storybook Board subtle lively float (leaves Rainbow Bridge badge visible below!)
-    if (boardGroup) {
-      boardGroup.position.y = 6.95 + Math.sin(timeSec * 1.5) * 0.06;
-    }
-
-    // 7. Character Speech Bubbles (show cleanly during dialogues, hide when board is solo)
-    if (leoBubble && miaBubble) {
-      leoBubble.material.opacity = Math.max(
-        smoothWindow(timeSec, 9.2, 10.2, 16.4, 17.2),
-        smoothWindow(timeSec, 44.5, 45.6, 53.0, 53.9),
-        smoothWindow(timeSec, 74.0, 75.2, 82.2, 83.0),
-        smoothWindow(timeSec, 104.5, 105.6, 113.0, 114.2)
-      );
-      miaBubble.material.opacity = Math.max(
-        smoothWindow(timeSec, 11.2, 12.2, 16.4, 17.2),
-        smoothWindow(timeSec, 46.2, 47.4, 53.0, 53.9),
-        smoothWindow(timeSec, 56.5, 57.6, 72.0, 73.0),
-        smoothWindow(timeSec, 95.0, 96.2, 103.5, 104.4)
-      );
-    }
-
-    // 8. Celebration Rainbow Confetti Burst (t >= 104.0s!)
-    const confW = smoothWindow(timeSec, 104.0, 104.8, 113.2, 114.5);
-    confettiPieces.forEach((c) => {
-      c.mat.opacity = confW * 0.92;
-      if (confW > 0.01) {
-        const dt = timeSec - 104.0;
-        const y = ((c.by - dt * c.fall) % 11 + 11) % 11 + 1.5;
-        c.mesh.position.set(c.bx + Math.sin(timeSec * 2.2 + c.spin) * 0.55, y, c.bz);
-        c.mesh.rotation.set(timeSec * c.spin, timeSec * c.spin * 0.7, 0);
+    // 3D Red Backpack spotlight & tag flip (mio -> suo)
+    if (backpackGroup) {
+      const active = chapterIndex === 3 ? 1.15 : 0.92;
+      backpackGroup.scale.setScalar(active);
+      backpackGroup.rotation.y = chapterIndex === 3 ? Math.sin(timeSec * 1.2) * 0.45 : -0.3;
+      backpackGroup.position.y = (chapterIndex === 3 ? 2.1 : 1.38) + Math.sin(timeSec * 2.1) * 0.08;
+      const isSuo = timeSec >= 64.5;
+      if (isSuo !== currentTagIsSuo && backpackTagMesh) {
+        backpackTagMesh.material.map = isSuo ? tmpTagTexSuo : tmpTagTexMio;
+        backpackTagMesh.material.needsUpdate = true;
+        currentTagIsSuo = isSuo;
       }
-    });
+      if (backpackTagMesh) {
+        backpackTagMesh.visible = chapterIndex === 3;
+      }
+    }
+
+    // Floating ice cream in Ch 3
+    if (iceCreamGroup) {
+      const s = smoothWindow(timeSec, 44.0, 45.6, 52.8, 54.0);
+      iceCreamGroup.visible = s > 0.01;
+      iceCreamGroup.scale.setScalar(Math.max(0.01, easeOutBack(s)));
+      iceCreamGroup.rotation.y = timeSec * 1.8;
+    }
+
+    // Jacket highlight in Ch 5
+    if (jacketGroup) {
+      jacketGroup.position.y = (chapterIndex === 4 && timeSec >= 84 ? 1.22 : 0.84) + (chapterIndex === 4 && timeSec >= 84 ? Math.sin(timeSec * 3.2) * 0.09 : 0);
+      jacketGroup.rotation.y = chapterIndex === 4 && timeSec >= 84 ? Math.sin(timeSec * 1.5) * 0.25 : 0;
+    }
+
+    // Celebratory Confetti burst (t >= 104)
+    if (confettiGroup) {
+      const showConf = timeSec >= 104.0;
+      confettiGroup.visible = showConf;
+      if (showConf) {
+        const dtC = timeSec - 104.0;
+        confettiItems.forEach((ci, idx) => {
+          const tLocal = Math.max(0, dtC - ci.delay);
+          const fallY = 8.6 - ((tLocal * ci.speed) % 8.4);
+          ci.mesh.position.set(ci.ox + Math.sin(tLocal * 2.4 + idx) * 0.4, Math.max(0.3, fallY), ci.oz);
+          ci.mesh.rotation.set(tLocal * ci.spin, tLocal * ci.spin * 0.7, tLocal * 1.2);
+        });
+      }
+    }
   }
 
   function dispose() {
     scene.remove(root);
-    disposables.forEach((d) => {
-      if (d && typeof d.dispose === 'function') d.dispose();
-    });
-    disposables.length = 0;
+    scene.background = prevBackground;
+    scene.fog = prevFog;
+    geos.forEach((g) => g.dispose());
+    mats.forEach((m) => m.dispose());
+    texs.forEach((t) => t.dispose());
+    geos.length = 0;
+    mats.length = 0;
+    texs.length = 0;
   }
 
   return { init, update, dispose };

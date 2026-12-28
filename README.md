@@ -60,7 +60,8 @@ AGY-EDUFLIX/
 │   ├── partita-doppia.js             # High-school 3D lesson: Double-Entry Bookkeeping (Economia Aziendale, 14–18 anni)
 │   └── discorso-diretto-indiretto.js # Primary-school 3D lesson: Direct & Indirect Speech (Italiano, 6–10 anni)
 ├── tools/
-│   ├── generate_voiceover.py # Neural MP3 voiceover generator (edge-tts)
+│   ├── generate_voiceover.py # Multi-engine voiceover generator (Gemini TTS / Kokoro ONNX / edge-tts + FFmpeg mastering)
+│   ├── voice_audition.py     # Side-by-side teacher voice comparison + HTML player
 │   ├── sync_timings.py       # Exact ffprobe audio-timeline sync (zero overflow)
 │   └── verify_thumbnails.py  # 16:9 PNG lesson poster verifier & generator
 └── tests/
@@ -97,6 +98,23 @@ Both scripts start a local HTTP server at `http://localhost:8765` and prompt whe
 ## Adding New 3D Lessons
 
 Read [`LESSON_SPEC.md`](./LESSON_SPEC.md) for the full contract (`manifest` + `createLesson(ctx)`), deterministic `update(timeSec, dt, state)` rules, available SFX types, and `catalog.json` registration format.
+
+### Expressive Teacher Voiceovers (`tools/generate_voiceover.py`)
+
+`tools/generate_voiceover.py` supports 3 engines with automatic FFmpeg broadcast vocal mastering (`80 Hz` high-pass, warmth/presence EQ, soft compression, `-16 LUFS` normalization):
+
+- **`gemini` (Google AI Studio Gemini TTS API — recommended for teacher tone):** style-directed Italian speech tailored by `ageGroup` (`primaria`, `medie`, `superiori`, `documentario`). Add `GEMINI_API_KEY=...` in `.env.local` or pass `--gemini-key`.
+- **`kokoro` (Local CPU Kokoro-82M ONNX, Apache 2.0):** 100% offline, free, runs locally on CPU (`im_nicola`, `if_sara`, `am_michael`).
+- **`edge` (`edge-tts` fallback):** existing neural voices with optional FFmpeg mastering.
+
+```bash
+# Compare voices side-by-side in an HTML page (tools/audition_output/index.html)
+python tools/voice_audition.py --lesson eruzione-pompei --cue 0
+
+# Regenerate a lesson with Gemini TTS (or --engine kokoro / --engine edge)
+python tools/generate_voiceover.py --lesson eruzione-pompei --engine gemini --persona documentario --force
+python tools/sync_timings.py --lesson eruzione-pompei
+```
 
 ---
 

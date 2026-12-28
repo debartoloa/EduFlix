@@ -30,6 +30,7 @@ export function computeLessonFingerprint(lesson) {
 
 export function diffCatalogLessons(remoteCatalog, currentCatalog = null, storedLessons = {}) {
   const remoteLessons = Array.isArray(remoteCatalog?.lessons) ? remoteCatalog.lessons : [];
+  const remoteIds = new Set(remoteLessons.map((l) => l?.id).filter(Boolean));
   const currentIds = new Set(
     Array.isArray(currentCatalog?.lessons) ? currentCatalog.lessons.map((l) => l.id) : []
   );
@@ -52,7 +53,11 @@ export function diffCatalogLessons(remoteCatalog, currentCatalog = null, storedL
     }
   }
 
-  return { newLessons, updatedLessons, pendingOfflineLessons };
+  // Detect lessons deleted remotely on GitHub (present locally in store or UI, absent in remote catalog.json)
+  const knownLocalIds = new Set([...Object.keys(storedLessons || {}), ...currentIds]);
+  const removedLessonIds = [...knownLocalIds].filter((id) => id && !remoteIds.has(id));
+
+  return { newLessons, updatedLessons, pendingOfflineLessons, removedLessonIds };
 }
 
 function classifyNetworkError(err) {
@@ -183,6 +188,9 @@ export class ContentSyncManager {
     }
 
     const diff = diffCatalogLessons(catalog, catalog, store.lessons);
+    if (diff.removedLessonIds.length > 0) {
+      this._pruneRemovedLessons(diff.removedLessonIds, catalog);
+    }
     this.newLessons = diff.newLessons;
     this.updatedLessons = diff.updatedLessons;
     this.pendingOfflineLessons = diff.pendingOfflineLessons;
@@ -323,9 +331,15 @@ export class ContentSyncManager {
       });
 
       const diff = diffCatalogLessons(data, this.currentCatalog, store.lessons);
-      this.newLessons = diff.newLessons;
-      this.updatedLessons = diff.updatedLessons;
-      this.pendingOfflineLessons = diff.pendingOfflineLessons;
+      if (diff.removedLessonIds.length > 0) {
+        await this._pruneRemovedLessons(diff.removedLessonIds, data);
+      }
+
+      const refreshedStore = getContentSyncState();
+      const postDiff = diffCatalogLessons(data, this.currentCatalog, refreshedStore.lessons);
+      this.newLessons = postDiff.newLessons;
+      this.updatedLessons = postDiff.updatedLessons;
+      this.pendingOfflineLessons = postDiff.pendingOfflineLessons;
 
       if (this.newLessons.length + this.updatedLessons.length > 0) {
         this.fsm.transitionTo(CONTENT_SYNC_STATES.UPDATES_AVAILABLE, {
@@ -368,6 +382,70 @@ export class ContentSyncManager {
     } catch (err) {
       console.warn('[ContentSync] Cache API non disponibile:', err);
       return null;
+    }
+  }
+
+  async _purgeLessonFromCache(cache, lessonId) {
+    if (!cache || !lessonId) return 0;
+    let deleted = 0;
+    try {
+      const keys = await cache.keys();
+      const modSuffix = `/lessons/${lessonId}.js`;
+      const audioSeg = `/lessons/audio/${lessonId}/`;
+      const thumbSuffix = `/assets/thumbnails/${lessonId}.png`;
+      for (const req of keys) {
+        const pathname = new URL(req.url).pathname;
+        if (
+          pathname.endsWith(modSuffix) ||
+          pathname.includes(audioSeg) ||
+          pathname.endsWith(thumbSuffix)
+        ) {
+          const ok = await cache.delete(req);
+          if (ok) deleted += 1;
+        }
+      }
+    } catch (err) {
+      console.warn('[ContentSync] Pulizia cache fallita per lezione:', lessonId, err);
+    }
+    return deleted;
+  }
+
+  async _pruneRemovedLessons(removedIds, remoteCatalog) {
+    if (!Array.isArray(removedIds) || !removedIds.length) return;
+    const removedSet = new Set(removedIds);
+    const cache = await this._openContentCache();
+    const store = getContentSyncState();
+
+    for (const id of removedIds) {
+      await this._purgeLessonFromCache(cache, id);
+      delete store.lessons[id];
+    }
+    saveContentSyncState(store);
+
+    if (this.currentCatalog && Array.isArray(this.currentCatalog.lessons)) {
+      this.currentCatalog = {
+        ...this.currentCatalog,
+        lessons: this.currentCatalog.lessons.filter((l) => !removedSet.has(l.id)),
+      };
+    }
+
+    if (cache && this.currentCatalog) {
+      try {
+        const catalogUrl = new URL('./catalog.json', document.baseURI);
+        const canonicalCatalogReq = new Request(`${catalogUrl.origin}${catalogUrl.pathname}`);
+        await cache.put(
+          canonicalCatalogReq,
+          new Response(JSON.stringify(this.currentCatalog, null, 2), {
+            headers: { 'Content-Type': 'application/json; charset=utf-8' },
+          })
+        );
+      } catch (err) {
+        console.warn('[ContentSync] Aggiornamento catalog.json in cache fallito:', err);
+      }
+    }
+
+    if (typeof this.onCatalogUpdated === 'function' && this.currentCatalog) {
+      this.onCatalogUpdated(this.currentCatalog, []);
     }
   }
 
@@ -458,12 +536,18 @@ export class ContentSyncManager {
     };
 
     try {
+      const updatedIdSet = new Set(this.updatedLessons.map((l) => l.id));
       for (let i = 0; i < targets.length; i += 1) {
         const lesson = targets[i];
         const rev = getLessonRevision(lesson, this.remoteCatalog);
         const label = `[${i + 1}/${targets.length}] ${lesson.title}`;
         let lessonBytes = 0;
         let lessonAssetCount = 0;
+
+        // Prune old cached files before downloading updated lesson (prevents stale audio/assets)
+        if (updatedIdSet.has(lesson.id)) {
+          await this._purgeLessonFromCache(cache, lesson.id);
+        }
 
         // 1. Lesson JS module
         updateProgress(`Download modulo: ${label}...`);

@@ -18,3 +18,9 @@ tests/output/
 
 # Temp base64 helper
 assets/icons/apple-touch-icon.b64.txt
+
+# Local TTS models & audition samples
+tools/.models/
+tools/audition_output/
+__pycache__/
+*.pyc
