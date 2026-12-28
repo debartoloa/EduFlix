@@ -1,9 +1,9 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { APP_VERSION, EXPORT_PRESETS } from './config.js?v=0.3.2';
-import { PLAYER_STATES, PLAYER_TRANSITIONS, StateMachine } from './fsm.js?v=0.3.2';
-import { AudioEngine } from './audio-engine.js?v=0.3.2';
-import { VideoExporter } from './exporter.js?v=0.3.2';
+import { APP_VERSION, EXPORT_PRESETS } from './config.js?v=0.4.0';
+import { PLAYER_STATES, PLAYER_TRANSITIONS, StateMachine } from './fsm.js?v=0.4.0';
+import { AudioEngine } from './audio-engine.js?v=0.4.0';
+import { VideoExporter } from './exporter.js?v=0.4.0';
 
 function easeInOutCubic(t) {
   return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
@@ -472,7 +472,7 @@ export class LessonPlayer {
     this.scene.background = new THREE.Color(0x050507);
     this.scene.fog = new THREE.FogExp2(0x050507, 0.022);
 
-    this.camera = new THREE.PerspectiveCamera(44, width / height, 0.1, 160);
+    this.camera = new THREE.PerspectiveCamera(44, width / height, 0.1, 420);
     this.camera.position.set(0, 4.2, 13.5);
 
     this.renderer = new THREE.WebGLRenderer({
@@ -485,14 +485,16 @@ export class LessonPlayer {
     this.renderer.setSize(width, height);
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    this.renderer.toneMappingExposure = 1.12;
+    this.renderer.toneMappingExposure = 1.1;
+    this.renderer.shadowMap.enabled = true;
+    this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     container.appendChild(this.renderer.domElement);
 
     this.controls = new OrbitControls(this.camera, this.renderer.domElement);
     this.controls.enableDamping = true;
     this.controls.dampingFactor = 0.06;
     this.controls.minDistance = 4.2;
-    this.controls.maxDistance = 30;
+    this.controls.maxDistance = 85;
     this.controls.addEventListener('start', () => {
       if (this.autoCamera && this.fsm.state !== PLAYER_STATES.EXPORTING) {
         this.autoCamera = false;

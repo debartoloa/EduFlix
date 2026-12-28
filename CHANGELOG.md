@@ -5,6 +5,17 @@ All notable changes to **EduFlix** will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.0] - 2026-12-28
+
+### Changed
+- **Major 3D visual overhaul of `lessons/eruzione-pompei.js` (Pompeii 79 AD):**
+  - Enabled real-time `PCFSoftShadowMap` shadows across the player renderer and extended camera far plane (`420`) & orbit zoom range.
+  - Added custom GLSL procedural Sky Dome (Rayleigh day sky, solar disk, directional volcanic ash storm front, crater reflection, and lightning cloud scatter) and shimmering Bay of Naples sea shader.
+  - Replaced basic cone with high-resolution `128×110` FBM heightmap terrain sculpting Mount Vesuvius, Monte Somma caldera ridge, eroded gullies, animated GLSL molten lava crater pool, flank lava fissures, magma conduit, and expanding seismic shockwaves.
+  - Upgraded Pompeii cityscape with polygonal basalt `basoli` road + chariot wheel ruts + stepping stones (`passi pedonali`), fluted Corinthian Temple of Jupiter with twin fire braziers, Triumphal Arch framing Vesuvius, two-story East Forum Colonnade shelter, Pompeian `Thermopolium` street tavern with sunken `dolia`, carved public fountain with animated water jet, Roman aqueduct arcade, wind-swept stone pines/cypresses, and animated bolting birds.
+  - Rebuilt crowd with **26 articulated multi-joint Roman citizens** (senators, matronae, merchants, crested guards with spears, children) performing multi-phase storytelling: Forum conversations & strolls → tremor alarm pointing at summit → frantic fleeing glancing back → crouching under the colonnade shielding their heads.
+  - Replaced blocky spheres with **266 soft volumetric billboard cloud sprites** (Plinian ash column, pine umbrella canopy, and rolling glowing pyroclastic surge), **6 forked multi-branch volcanic lightning bolts**, 32 glowing lava bombs, and 1,600 dual-layer ash & glowing ember particles.
+
 ## [0.3.2] - 2026-12-28
 
 ### Added

@@ -1,4 +1,4 @@
-const APP_VERSION = '0.3.2';
+const APP_VERSION = '0.4.0';
 const CACHE_NAME = `eduflix-v${APP_VERSION}`;
 
 const PRECACHE_URLS = [

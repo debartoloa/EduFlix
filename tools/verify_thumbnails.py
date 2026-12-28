@@ -166,9 +166,94 @@ def draw_atom_poster() -> Image.Image:
     return img
 
 
+def draw_accounting_poster() -> Image.Image:
+    img = Image.new("RGB", (W, H), (7, 10, 20))
+    draw = ImageDraw.Draw(img)
+
+    # Rich midnight-navy to dark-indigo radial backdrop
+    for y in range(H):
+        t = y / H
+        r = int(7 + t * 14)
+        g = int(11 + t * 18)
+        b = int(22 + t * 24)
+        draw.line([(0, y), (W, y)], fill=(r, g, b))
+
+    cx, cy = W // 2, int(H * 0.48)
+
+    # Warm gold & emerald ambient halos
+    glow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    gd = ImageDraw.Draw(glow)
+    gd.ellipse([cx - 220, cy - 155, cx + 220, cy + 145], fill=(245, 158, 11, 85))
+    gd.ellipse([cx - 190, cy - 20, cx - 30, cy + 120], fill=(56, 189, 248, 120))
+    gd.ellipse([cx + 30, cy - 20, cx + 190, cy + 120], fill=(245, 158, 11, 120))
+    gd.ellipse([cx - 65, cy - 115, cx + 65, cy + 15], fill=(16, 185, 129, 155))
+    glow = glow.filter(ImageFilter.GaussianBlur(30))
+    img = Image.alpha_composite(img.convert("RGBA"), glow).convert("RGB")
+    draw = ImageDraw.Draw(img)
+
+    # Concentric floor compass rings
+    draw.ellipse([cx - 260, H - 105, cx + 260, H + 55], outline=(90, 72, 36), width=2)
+    draw.ellipse([cx - 175, H - 82, cx + 175, H + 32], outline=(38, 86, 115), width=2)
+
+    # Left translucent T-account hologram hint
+    draw.rounded_rectangle([38, 84, 174, 246], radius=14, fill=(13, 22, 38), outline=(56, 189, 248), width=3)
+    draw.line([(54, 124), (158, 124)], fill=(241, 245, 249), width=4)
+    draw.line([(106, 124), (106, 228)], fill=(241, 245, 249), width=4)
+    draw.rounded_rectangle([60, 144, 96, 162], radius=4, fill=(56, 189, 248))
+    draw.rounded_rectangle([60, 174, 92, 192], radius=4, fill=(16, 185, 129))
+    draw.rounded_rectangle([116, 144, 152, 162], radius=4, fill=(245, 158, 11))
+    draw.rounded_rectangle([116, 174, 148, 192], radius=4, fill=(168, 85, 247))
+
+    # Right translucent Bilancio crystal columns hint
+    draw.rounded_rectangle([466, 84, 602, 246], radius=14, fill=(13, 22, 38), outline=(16, 185, 129), width=3)
+    draw.rounded_rectangle([488, 164, 518, 228], radius=4, fill=(244, 63, 94))
+    draw.rounded_rectangle([524, 118, 554, 228], radius=4, fill=(245, 158, 11))
+    draw.rounded_rectangle([560, 142, 590, 228], radius=4, fill=(16, 185, 129))
+    draw.line([(484, 110), (592, 110)], fill=(253, 224, 71), width=3)
+
+    # Central Monumental Golden Balance Scale
+    base_y = H - 52
+    top_y = 94
+    draw.ellipse([cx - 66, base_y - 16, cx + 66, base_y + 18], fill=(180, 120, 24), outline=(253, 230, 138), width=3)
+    draw.rectangle([cx - 10, top_y, cx + 10, base_y - 6], fill=(217, 155, 38))
+    draw.ellipse([cx - 16, top_y - 24, cx + 16, top_y + 8], fill=(253, 224, 71))
+
+    # Level golden beam (perfect equilibrium!)
+    lx, rx = cx - 122, cx + 122
+    by = top_y + 18
+    draw.line([(lx, by), (rx, by)], fill=(253, 224, 71), width=9)
+
+    # Suspended DARE (left Cyan) & AVERE (right Gold) pans
+    pan_y = by + 114
+    for px, rim_col, coin_col in ((lx, (56, 189, 248), (125, 211, 252)), (rx, (245, 158, 11), (253, 224, 71))):
+        draw.line([(px, by), (px - 42, pan_y)], fill=(235, 195, 95), width=2)
+        draw.line([(px, by), (px + 42, pan_y)], fill=(235, 195, 95), width=2)
+        draw.line([(px, by), (px, pan_y)], fill=(235, 195, 95), width=2)
+        # Stacked glowing coins
+        for c in range(4):
+            cy_c = pan_y - 8 - c * 11
+            draw.ellipse([px - 22, cy_c - 7, px + 22, cy_c + 7], fill=coin_col, outline=(255, 255, 255), width=1)
+        # Pan bowl
+        draw.ellipse([px - 48, pan_y - 12, px + 48, pan_y + 16], fill=(26, 36, 56), outline=rim_col, width=4)
+
+    # Fulcrum emerald equilibrium diamond
+    draw.polygon([(cx, by - 18), (cx + 16, by), (cx, by + 18), (cx - 16, by)], fill=(52, 211, 153), outline=(255, 255, 255))
+
+    # Golden dust motes
+    for i in range(40):
+        sx = (i * 179 + 37) % W
+        sy = (i * 113 + 29) % H
+        rad = 2 if i % 4 == 0 else 1
+        col = (253, 230, 138) if i % 2 == 0 else (125, 211, 252)
+        draw.ellipse([sx - rad, sy - rad, sx + rad, sy + rad], fill=col)
+
+    return img
+
+
 RENDERERS = {
     "volcano": draw_volcano_poster,
     "atom": draw_atom_poster,
+    "accounting": draw_accounting_poster,
 }
 
 

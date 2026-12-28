@@ -1,4 +1,4 @@
-import { APP_VERSION } from './config.js?v=0.3.2';
+import { APP_VERSION } from './config.js?v=0.4.0';
 
 function drawAtomGraphic(ctx, w, h, t, options = {}) {
   const cx = options.cx ?? w * 0.5;
@@ -170,9 +170,166 @@ function drawVolcanoGraphic(ctx, w, h, t, options = {}) {
   }
 }
 
+function drawAccountingGraphic(ctx, w, h, t, options = {}) {
+  const cx = options.cx ?? w * 0.52;
+  const cy = options.cy ?? h * 0.52;
+  const baseR = options.radius ?? Math.min(w, h) * 0.36;
+
+  // Deep obsidian-navy observatory gradient
+  const sky = ctx.createRadialGradient(cx, cy * 0.85, baseR * 0.12, cx, cy, Math.max(w, h) * 0.78);
+  sky.addColorStop(0, 'rgba(245, 158, 11, 0.24)');
+  sky.addColorStop(0.38, 'rgba(16, 185, 129, 0.14)');
+  sky.addColorStop(0.7, '#0B1020');
+  sky.addColorStop(1, '#06080F');
+  ctx.fillStyle = sky;
+  ctx.fillRect(0, 0, w, h);
+
+  // Subtle concentric architectural rings
+  ctx.save();
+  ctx.strokeStyle = 'rgba(245, 158, 11, 0.16)';
+  ctx.lineWidth = Math.max(1, baseR * 0.012);
+  [1.22, 1.58].forEach((mult, idx) => {
+    ctx.beginPath();
+    ctx.ellipse(cx, cy + baseR * 0.08, baseR * mult, baseR * mult * 0.42, idx === 0 ? -0.08 : 0.08, 0, Math.PI * 2);
+    ctx.stroke();
+  });
+  ctx.restore();
+
+  // Rising Bilancio bars silhouette in the right background
+  const bars = [
+    { ox: 0.76, bh: 0.42, col: 'rgba(244, 63, 94, 0.34)' },
+    { ox: 0.94, bh: 0.72, col: 'rgba(245, 158, 11, 0.38)' },
+    { ox: 1.12, bh: 0.58, col: 'rgba(16, 185, 129, 0.52)' },
+  ];
+  bars.forEach((b, i) => {
+    const pulse = 0.92 + 0.08 * Math.sin(t * 1.9 + i);
+    const bh = baseR * b.bh * pulse;
+    const bw = baseR * 0.14;
+    ctx.fillStyle = b.col;
+    ctx.fillRect(cx + b.ox * baseR, cy + baseR * 0.65 - bh, bw, bh);
+  });
+
+  // Translucent T-account hologram hint on the left background
+  ctx.save();
+  ctx.strokeStyle = 'rgba(56, 189, 248, 0.38)';
+  ctx.lineWidth = Math.max(1.8, baseR * 0.024);
+  const tx = cx - baseR * 1.05;
+  const ty = cy - baseR * 0.25;
+  ctx.beginPath();
+  ctx.moveTo(tx - baseR * 0.32, ty);
+  ctx.lineTo(tx + baseR * 0.32, ty);
+  ctx.moveTo(tx, ty);
+  ctx.lineTo(tx, ty + baseR * 0.62);
+  ctx.stroke();
+  ctx.restore();
+
+  // Central Golden Balance Scale Pillar
+  const baseY = cy + baseR * 0.72;
+  const topY = cy - baseR * 0.48;
+  const gradGold = ctx.createLinearGradient(cx - baseR * 0.6, topY, cx + baseR * 0.6, baseY);
+  gradGold.addColorStop(0, '#FDE68A');
+  gradGold.addColorStop(0.5, '#F59E0B');
+  gradGold.addColorStop(1, '#92400E');
+
+  // Pedestal
+  ctx.fillStyle = gradGold;
+  ctx.beginPath();
+  ctx.ellipse(cx, baseY, baseR * 0.42, baseR * 0.11, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillRect(cx - baseR * 0.055, topY, baseR * 0.11, baseY - topY);
+
+  // Gently breathing balance beam
+  const tilt = Math.sin(t * 1.35) * 0.075;
+  const armLen = baseR * 0.86;
+  const lx = cx - Math.cos(tilt) * armLen;
+  const ly = topY + baseR * 0.08 - Math.sin(tilt) * armLen;
+  const rx = cx + Math.cos(tilt) * armLen;
+  const ry = topY + baseR * 0.08 + Math.sin(tilt) * armLen;
+
+  ctx.strokeStyle = gradGold;
+  ctx.lineWidth = Math.max(3, baseR * 0.065);
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(lx, ly);
+  ctx.lineTo(rx, ry);
+  ctx.stroke();
+
+  // Suspended pans: DARE (Cyan left) & AVERE (Amber right)
+  const drop = baseR * 0.56;
+  const drawPan = (px, py, glowColor, coinColor) => {
+    const panY = py + drop;
+    ctx.strokeStyle = 'rgba(253, 230, 138, 0.72)';
+    ctx.lineWidth = Math.max(1.2, baseR * 0.015);
+    ctx.beginPath();
+    ctx.moveTo(px, py);
+    ctx.lineTo(px - baseR * 0.28, panY);
+    ctx.moveTo(px, py);
+    ctx.lineTo(px + baseR * 0.28, panY);
+    ctx.stroke();
+
+    // Pan glow
+    const pg = ctx.createRadialGradient(px, panY, 2, px, panY, baseR * 0.42);
+    pg.addColorStop(0, glowColor);
+    pg.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = pg;
+    ctx.beginPath();
+    ctx.arc(px, panY, baseR * 0.42, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Stacked coins
+    for (let c = 0; c < 3; c += 1) {
+      ctx.fillStyle = coinColor;
+      ctx.beginPath();
+      ctx.ellipse(px + (c - 1) * baseR * 0.07, panY - baseR * (0.04 + c * 0.055), baseR * 0.14, baseR * 0.045, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Dish
+    ctx.fillStyle = '#1E293B';
+    ctx.strokeStyle = coinColor;
+    ctx.lineWidth = Math.max(2, baseR * 0.025);
+    ctx.beginPath();
+    ctx.ellipse(px, panY + baseR * 0.02, baseR * 0.3, baseR * 0.085, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+  };
+
+  drawPan(lx, ly, 'rgba(56, 189, 248, 0.42)', '#38BDF8');
+  drawPan(rx, ry, 'rgba(245, 158, 11, 0.42)', '#FBBF24');
+
+  // Emerald equilibrium jewel at fulcrum
+  const pulse = 0.85 + 0.15 * Math.sin(t * 3.0);
+  const eg = ctx.createRadialGradient(cx, topY + baseR * 0.08, 1, cx, topY + baseR * 0.08, baseR * 0.34 * pulse);
+  eg.addColorStop(0, 'rgba(52, 211, 153, 0.95)');
+  eg.addColorStop(0.5, 'rgba(16, 185, 129, 0.35)');
+  eg.addColorStop(1, 'rgba(16, 185, 129, 0)');
+  ctx.fillStyle = eg;
+  ctx.beginPath();
+  ctx.arc(cx, topY + baseR * 0.08, baseR * 0.34 * pulse, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.fillStyle = '#6EE7B7';
+  ctx.beginPath();
+  ctx.arc(cx, topY + baseR * 0.08, Math.max(4, baseR * 0.075), 0, Math.PI * 2);
+  ctx.fill();
+
+  // Floating golden dust motes
+  for (let i = 0; i < 28; i += 1) {
+    const sx = (((i * 193 + t * (9 + (i % 4) * 5)) % w) + w) % w;
+    const sy = (((i * 127 - t * (12 + (i % 5) * 4)) % h) + h) % h;
+    const r = i % 3 === 0 ? 2.1 : 1.1;
+    ctx.fillStyle = i % 2 === 0 ? 'rgba(253, 230, 138, 0.72)' : 'rgba(56, 189, 248, 0.55)';
+    ctx.beginPath();
+    ctx.arc(sx, sy, r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
+
 function drawThemePreview(ctx, w, h, t, theme, options = {}) {
   if (theme === 'volcano') {
     drawVolcanoGraphic(ctx, w, h, t, options);
+  } else if (theme === 'accounting') {
+    drawAccountingGraphic(ctx, w, h, t, options);
   } else {
     drawAtomGraphic(ctx, w, h, t, options);
   }
