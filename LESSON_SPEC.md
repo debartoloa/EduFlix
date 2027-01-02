@@ -1,7 +1,7 @@
 # EduFlix — Specifica Standard delle Lezioni 3D (`LESSON_SPEC.md`)
 
 > **REGOLA OBBLIGATORIA (FLUSSO RAPIDO):**
-> Per creare una nuova lezione, leggi **SOLO** questo file (`LESSON_SPEC.md`), `lessons/_template.js` e `catalog.json`.
+> Per creare una nuova lezione, leggi **SOLO** questo file (`LESSON_SPEC.md`), `PEDAGOGY.md`, `lessons/_template.js` e `catalog.json`.
 > **Non esplorare né modificare** `app.js`, `style.css`, `index.html` o le altre lezioni esistenti, a meno che non sia esplicitamente richiesto per risolvere un bug.
 
 Ogni lezione EduFlix è un **modulo ES6 autonomo** salvato in `lessons/<slug>.js` (partendo da `lessons/_template.js`), progettato tramite un piano dedicato `lessons/<slug>_plan.md` e registrato nel catalogo centrale `catalog.json`. Questo documento definisce la pipeline operativa e il contratto tecnico obbligatorio da seguire ogni volta che si aggiunge una nuova lezione 3D.
@@ -13,24 +13,34 @@ Ogni lezione EduFlix è un **modulo ES6 autonomo** salvato in `lessons/<slug>.js
 Per ogni nuova lezione 3D segui rigorosamente queste **4 fasi in sequenza** (senza saltare direttamente al codice):
 
 ### Fase 1 — Piano e Storyboard (`lessons/<slug>_plan.md`)
-**Non scrivere ancora alcun codice 3D in questa fase.** Crea il file `lessons/<slug>_plan.md` includendo:
-1. **Verifica dei fatti:** fonti, dati numerici, date, terminologia corretta e adattamento alla fascia d'età.
-2. **Script completo:** divisione in capitoli con testo esatto per voce narrante e sottotitoli (IT + EN).
-3. **Storyboard per ogni inquadratura:**
-   - Ambiente, profondità, atmosfera (nebbia, particelle, sfondo/shader).
-   - Soggetti 3D, sezioni e meccanismi chiave.
+**Non scrivere ancora alcun codice 3D in questa fase.** Leggi `PEDAGOGY.md` e crea il file `lessons/<slug>_plan.md` includendo:
+1. **Profilo Pedagogico (`PEDAGOGY.md`):** dichiara esplicitamente in testa al piano il **Profilo di Età** (`6–10`, `11–13` o `14–19`), il **Profilo di Macro-Area** (Scienze, Matematica, Italiano/Lingue o Storia/Geografia/Civica), la durata target e i 1–2 momenti di **Active Recall** (domanda/sfida + pausa di ~3 secondi prima della risposta).
+2. **Verifica dei fatti:** fonti, dati numerici, date, terminologia corretta e adattamento alla fascia d'età.
+3. **Script completo:** divisione in micro-capitoli con testo esatto per voce narrante (tono conversazionale in seconda persona `"tu"`) e sottotitoli (IT + EN).
+4. **Storyboard per ogni inquadratura:**
+   - Ambiente, profondità, atmosfera (nebbia, particelle, sfondo/shader) nel rispetto del principio di **Coerenza** (zero elementi distraenti).
+   - Soggetti 3D, sezioni e meccanismi chiave (**Dual Coding**: etichette in scena max 1–3 parole).
+   - **Signaling sincronizzato:** quale elemento si illumina, pulsa o viene inquadrato nel momento esatto in cui la voce lo nomina.
    - Materiali procedurali, trasparenze e dettagli visivi.
    - Luci cinematografiche (luce chiave, rim light, luci d'accento colorate, ombre morbide).
    - Movimenti di camera (`cameraKeyframes` con inquadrature d'insieme e passaggi ravvicinati).
    - Effetti sonori (`sfxCues`) sincronizzati ai momenti visivi chiave.
 
-### Fase 2 — Auto-revisione editoriale
-Rileggi criticamente `lessons/<slug>_plan.md` prima di costruire e correggi eventuali punti deboli su:
-- **Correttezza didattica:** chiarezza espositiva, progressione logica, assenza di semplificazioni fuorvianti o errori fattuali.
-- **Ritmo:** durata equilibrata delle battute vocali, pause naturali tra concetti e capitoli, coerenza con la fascia d'età.
-- **Varietà visiva delle inquadrature:** evita campi fissi o ripetitivi; alterna totali, movimenti laterali, dettagli ravvicinati e transizioni fluide.
+### Fase 2 — Auto-revisione editoriale e pedagogica
+Rileggi criticamente `lessons/<slug>_plan.md` **prima di passare al codice 3D** e verifica ogni voce della checklist (correggendo subito eventuali punti deboli):
 
-Registra brevemente le correzioni apportate in fondo a `lessons/<slug>_plan.md` (sezione *Esito auto-revisione*).
+**Checklist Pedagogica (`PEDAGOGY.md` — obbligatoria):**
+- [ ] **Regole Universali:** Dual Coding rispettato (voce spiega, 3D mostra, etichette 3D max 1–3 parole); Signaling sincronizzato alla voce; Coerenza senza distrazioni; micro-capitoli entro la durata target (max 6 min); tono conversazionale in seconda persona (`"tu"`).
+- [ ] **Active Recall:** presenti almeno 1–2 domande/sfide con **pausa di ~3 secondi** (e attesa visiva nel 3D) prima della risposta.
+- [ ] **Profilo di Età rispettato:** durata, ritmo e strategia corrispondono esattamente alla fascia scelta (`6–10`, `11–13` o `14–19` in `PEDAGOGY.md`).
+- [ ] **Profilo di Macro-Area rispettato:** la messa in scena applica il metodo della materia (Scienze: macro→micro/sezioni/causa-effetto; Matematica: Concreto→Visivo→Simbolico color-coded; Italiano/Lingue: metafore meccaniche + contrasto regola vs eccezione; Storia/Geografia/Civica: mappe 3D/strati/causa→conseguenza, mai liste nude di date).
+
+**Checklist Editoriale e di Regia:**
+- [ ] **Correttezza didattica:** chiarezza espositiva, progressione logica, assenza di semplificazioni fuorvianti o errori fattuali.
+- [ ] **Ritmo:** durata equilibrata delle battute vocali e pause naturali tra concetti e capitoli.
+- [ ] **Varietà visiva delle inquadrature:** evita campi fissi o ripetitivi; alterna totali, movimenti laterali, dettagli ravvicinati e transizioni fluide.
+
+Registra brevemente la spunta della checklist e le eventuali correzioni apportate in fondo a `lessons/<slug>_plan.md` (sezione *Esito auto-revisione*). **Non passare alla Fase 3 finché la checklist non è interamente soddisfatta.**
 
 ### Fase 3 — Costruzione 3D (solo dopo il piano approvato/revisionato)
 1. Realizza `lessons/<slug>.js` rispettando fedelmente il piano e curando:
