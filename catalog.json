@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "platform": "EduFlix",
-  "updatedAt": "2026-12-28",
+  "updatedAt": "2027-01-02",
   "subjects": [
     {
       "id": "italiano",
@@ -57,6 +57,31 @@
     }
   ],
   "lessons": [
+    {
+      "id": "espressioni",
+      "title": "L'Officina delle Espressioni: Parentesi, Potenze e Frazioni",
+      "titleEn": "The Expression Workshop: Brackets, Powers & Fractions",
+      "subject": "matematica",
+      "subjectLabel": "Matematica",
+      "ageGroup": "11-13",
+      "ageLabel": "11–13 anni",
+      "durationSec": 241,
+      "durationLabel": "4:01",
+      "contentVersion": "1",
+      "updatedAt": "2027-01-02",
+      "featured": false,
+      "level": "Medie",
+      "previewTheme": "math",
+      "thumbnail": "./assets/thumbnails/espressioni.png",
+      "accentColor": "#E50914",
+      "module": "./lessons/espressioni.js",
+      "shortDescription": "Scopri in 3D l'ordine delle operazioni: parentesi a matrioska () [] {}, proprietà delle potenze, notazione scientifica, frazioni e m.c.m.!",
+      "shortDescriptionEn": "Master order of operations in 3D: nested Matrioska brackets () [] {}, power rules, scientific notation, fractions, and least common multiple!",
+      "description": "Entra nell'Officina Ottica delle Espressioni (11–13 anni): affronta sfide a tempo di Active Recall, smonta gli errori più comuni, apri i gusci trasparenti di parentesi tonde, quadre e graffe, impila le torri delle potenze fino alla notazione scientifica e seziona i dischi di cristallo per frazioni, decimali finiti e m.c.m.!",
+      "descriptionEn": "Step into the 3D Optical Expression Workshop (ages 11–13): take timed Active Recall challenges, bust common mistakes, open transparent nested round, square, and curly brackets, stack exponential towers up to scientific notation, and slice crystal fraction discs for decimals and least common multiples!",
+      "tags": ["matematica", "espressioni", "parentesi", "potenze", "notazione-scientifica", "frazioni", "decimali", "mcm", "medie"],
+      "chapterCount": 6
+    },
     {
       "id": "viaggio-nel-cosmo",
       "title": "Viaggio nel Cosmo: Via Lattea, Pianeti e Buchi Neri",

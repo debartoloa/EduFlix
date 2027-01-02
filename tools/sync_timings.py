@@ -93,7 +93,8 @@ def compute_exact_timing(lesson_slug: str, sentence_gap: float = 0.55, chapter_p
             "audioDurationSec": round(max_dur, 2),
         })
         prev_sub_end = end_sec
-        cursor = end_sec + sentence_gap
+        custom_pause = float(sub.get("pauseAfterSec", 0.0) or 0.0)
+        cursor = end_sec + max(sentence_gap, custom_pause)
 
     total_duration = round(cursor - sentence_gap + outro_tail, 1)
 

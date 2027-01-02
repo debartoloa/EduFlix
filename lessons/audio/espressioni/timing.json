@@ -1,0 +1,624 @@
+{
+  "lessonId": "espressioni",
+  "baseDurationSec": 196.0,
+  "durationSec": 241.1,
+  "timeAnchors": [
+    [
+      0.0,
+      0.0
+    ],
+    [
+      44.32,
+      36.0
+    ],
+    [
+      92.49,
+      78.0
+    ],
+    [
+      144.04,
+      118.0
+    ],
+    [
+      162.2,
+      134.0
+    ],
+    [
+      204.79,
+      166.0
+    ],
+    [
+      241.1,
+      196.0
+    ]
+  ],
+  "chapters": [
+    {
+      "id": "precedenze",
+      "startSec": 0.0,
+      "title": "Precedenze",
+      "titleEn": "Order of Operations"
+    },
+    {
+      "id": "parentesi",
+      "startSec": 44.32,
+      "title": "Parentesi () [] {}",
+      "titleEn": "Nested Brackets"
+    },
+    {
+      "id": "potenze",
+      "startSec": 92.49,
+      "title": "Potenze e Proprietà",
+      "titleEn": "Powers & Rules"
+    },
+    {
+      "id": "notazione-scientifica",
+      "startSec": 144.04,
+      "title": "Notazione Scientifica",
+      "titleEn": "Scientific Notation"
+    },
+    {
+      "id": "frazioni-decimali",
+      "startSec": 162.2,
+      "title": "Frazioni e Decimali",
+      "titleEn": "Fractions & Decimals"
+    },
+    {
+      "id": "sfida-finale",
+      "startSec": 204.79,
+      "title": "Sfida Finale",
+      "titleEn": "Final Challenge"
+    }
+  ],
+  "subtitles": [
+    {
+      "startSec": 0.4,
+      "endSec": 10.93,
+      "it": "Benvenuto nell'Officina delle Espressioni! Un'espressione aritmetica è come un meccanismo di precisione: l'ordine con cui azioni ogni pezzo cambia tutto.",
+      "en": "Welcome to the Expression Workshop! An arithmetic expression is like a precision mechanism: the order in which you trigger each piece changes everything.",
+      "audioDurationSec": 10.33
+    },
+    {
+      "startSec": 11.48,
+      "endSec": 19.91,
+      "pauseAfterSec": 3.4,
+      "it": "Facciamo subito una prova! Guarda sul banco: due più tre per quattro. Fermati tre secondi e calcola a mente il risultato...",
+      "en": "Let us test this right away! Look at the bench: two plus three times four. Pause for three seconds and compute the answer in your head...",
+      "audioDurationSec": 8.23
+    },
+    {
+      "startSec": 23.31,
+      "endSec": 35.12,
+      "it": "Hai pensato venti? Ecco cosa succede se sommi subito due più tre: il meccanismo va in blocco! Moltiplicazioni e divisioni hanno sempre la precedenza su somme e sottrazioni.",
+      "en": "Did you think twenty? Watch what happens if you add two plus three first: the mechanism jams! Multiplication and division always come before addition and subtraction.",
+      "audioDurationSec": 11.61
+    },
+    {
+      "startSec": 35.67,
+      "endSec": 43.57,
+      "it": "Quindi risolvi prima tre per quattro, che fa dodici, e solo dopo aggiungi due: il risultato esatto è quattordici!",
+      "en": "So you solve three times four first, giving twelve, and only then add two: the exact answer is fourteen!",
+      "audioDurationSec": 7.7
+    },
+    {
+      "startSec": 44.57,
+      "endSec": 55.42,
+      "it": "Ma cosa succede se vuoi cambiare l'ordine delle operazioni? Entrano in gioco le parentesi: tre gusci trasparenti annidati come una matrioska, uno dentro l'altro!",
+      "en": "But what if you want to change the order of operations? Enter brackets: three transparent shells nested like a Russian doll, one inside another!",
+      "audioDurationSec": 10.65
+    },
+    {
+      "startSec": 55.97,
+      "endSec": 68.2,
+      "it": "Guardiamo dentro con i raggi X questa espressione. Si parte sempre dal cuore più interno: le parentesi tonde ciano! Quattro più due fa sei, e il guscio si apre rilasciando il valore.",
+      "en": "Let us X-ray this expression. Always start from the innermost core: the cyan round brackets! Four plus two makes six, and the shell opens to release the value.",
+      "audioDurationSec": 12.03
+    },
+    {
+      "startSec": 68.75,
+      "endSec": 79.3,
+      "it": "Ora il sei entra nello strato successivo: le parentesi quadre ambra. Tre più sei fa nove! Anche la gabbia quadra si schiude e lascia passare il nuovo numero.",
+      "en": "Now six enters the next layer: the amber square brackets. Three plus six makes nine! The square cage opens too and passes the new number forward.",
+      "audioDurationSec": 10.35
+    },
+    {
+      "startSec": 79.85,
+      "endSec": 91.74,
+      "it": "Infine risolvi le parentesi graffe smeraldo: dieci meno nove fa uno! Liberato l'ultimo guscio, completi l'operazione rimasta fuori: due per uno, uguale a due. Ordinato, no?",
+      "en": "Finally solve the emerald curly braces: ten minus nine equals one! Once the last shell opens, finish what is outside: two times one equals two. Neat, right?",
+      "audioDurationSec": 11.69
+    },
+    {
+      "startSec": 92.74,
+      "endSec": 104.65,
+      "it": "Ora aggiungiamo le potenze, come due alla terza! Nelle espressioni le potenze hanno una priorità ancora più alta: si risolvono subito prima di moltiplicazioni e divisioni.",
+      "en": "Now let us add powers, like two cubed! In expressions, powers have even higher priority: you evaluate them right before multiplication and division.",
+      "audioDurationSec": 11.71
+    },
+    {
+      "startSec": 105.2,
+      "endSec": 118.5,
+      "it": "Il trucco da veri matematici è usare le loro proprietà per evitare conti enormi! Nel prodotto con la stessa base sommi gli esponenti: due alla terza per due alla seconda diventa due alla quinta!",
+      "en": "The real math trick is using their rules to avoid huge calculations! When multiplying with the same base, add the exponents: two cubed times two squared becomes two to the fifth!",
+      "audioDurationSec": 13.1
+    },
+    {
+      "startSec": 119.05,
+      "endSec": 130.32,
+      "it": "Nel quoziente con la stessa base invece gli esponenti si sottraggono: due alla quinta diviso due alla terza elimina tre piani e lascia due alla seconda, cioè quattro!",
+      "en": "In division with the same base, exponents subtract instead: two to the fifth divided by two cubed cancels three layers, leaving two squared, which is four!",
+      "audioDurationSec": 11.07
+    },
+    {
+      "startSec": 130.87,
+      "endSec": 143.29,
+      "it": "E con la potenza di potenza moltiplichi gli esponenti: due alla terza, tutto alla seconda, fa due alla sesta! Diviso per due alla quarta, si semplifica in un lampo a due alla seconda: quattro!",
+      "en": "And for a power of a power you multiply the exponents: two cubed, all squared, makes two to the sixth! Divided by two to the fourth, it simplifies in a flash to two squared: four!",
+      "audioDurationSec": 12.22
+    },
+    {
+      "startSec": 144.29,
+      "endSec": 161.45,
+      "it": "A cosa serve padroneggiare queste regole? Immagina la distanza tra la Terra e il Sole: centocinquanta milioni di chilometri! Con le potenze di dieci diventa uno virgola cinque per dieci all'ottava: è la notazione scientifica usata da fisici e astronomi!",
+      "en": "Why master these rules? Imagine the distance from Earth to the Sun: one hundred fifty million kilometers! With powers of ten it becomes one point five times ten to the eighth: that is the scientific notation used by physicists and astronomers!",
+      "audioDurationSec": 16.96
+    },
+    {
+      "startSec": 162.45,
+      "endSec": 176.43,
+      "it": "E quando in una parentesi trovi insieme numeri decimali finiti e frazioni, come zero virgola cinque più un quarto? Prima parla la stessa lingua: trasforma zero virgola cinque in cinque decimi, cioè un mezzo!",
+      "en": "What when a bracket mixes terminating decimals and fractions, like zero point five plus one fourth? First speak the same language: convert zero point five into five tenths, or one half!",
+      "audioDurationSec": 13.78
+    },
+    {
+      "startSec": 176.98,
+      "endSec": 188.76,
+      "it": "Attenzione all'errore più frequente! Cosa succede se sommi uno più uno sopra e due più quattro sotto? Ottieni due sesti, che è più piccolo di un mezzo: fisicamente impossibile!",
+      "en": "Watch out for the most common mistake! What happens if you add one plus one on top and two plus four below? You get two sixths, which is smaller than one half: physically impossible!",
+      "audioDurationSec": 11.58
+    },
+    {
+      "startSec": 189.31,
+      "endSec": 204.04,
+      "it": "Per sommare frazioni serve lo stesso denominatore con il minimo comune multiplo: qui è quattro! Un mezzo si divide in due quarti, più un quarto fa tre quarti. Moltiplicato per quattro terzi si semplifica a croce e dà uno!",
+      "en": "To add fractions you need a common denominator using the least common multiple: here it is four! One half splits into two fourths, plus one fourth makes three fourths. Times four thirds, it cross-cancels to one!",
+      "audioDurationSec": 14.53
+    },
+    {
+      "startSec": 205.04,
+      "endSec": 214.09,
+      "pauseAfterSec": 3.4,
+      "it": "Ultima sfida per te, unendo tutto! Quanto fa zero virgola cinque per due alla terza? Hai tre secondi per applicare l'ordine giusto...",
+      "en": "One last challenge for you, combining everything! What is zero point five times two cubed? You have three seconds to apply the right order...",
+      "audioDurationSec": 8.85
+    },
+    {
+      "startSec": 217.49,
+      "endSec": 229.47,
+      "it": "Tempo scaduto! Prima la potenza: due alla terza fa otto; poi zero virgola cinque è un mezzo, e la metà di otto è quattro! Se moltiplicavi prima ottenevi uno, sbagliando priorità.",
+      "en": "Time is up! Power first: two cubed is eight; then zero point five is one half, and half of eight is four! Multiplying first would give one, breaking priority.",
+      "audioDurationSec": 11.78
+    },
+    {
+      "startSec": 230.02,
+      "endSec": 239.88,
+      "it": "Ricorda sempre la scaletta: parentesi dall'interno all'esterno, potenze, per e diviso, più e meno. Ora metti in pausa ed esplora l'Officina in 3D!",
+      "en": "Always remember the ladder: brackets from inside out, powers, times and divide, plus and minus. Now pause and explore the 3D Workshop!",
+      "audioDurationSec": 9.66
+    }
+  ],
+  "sfxCues": [
+    {
+      "atSec": 0.37,
+      "type": "chime",
+      "gain": 0.42
+    },
+    {
+      "atSec": 22.28,
+      "type": "pulse",
+      "gain": 0.32
+    },
+    {
+      "atSec": 23.64,
+      "type": "pulse",
+      "gain": 0.35
+    },
+    {
+      "atSec": 24.99,
+      "type": "pulse",
+      "gain": 0.38
+    },
+    {
+      "atSec": 26.47,
+      "type": "nuclear_lock",
+      "gain": 0.46
+    },
+    {
+      "atSec": 37.55,
+      "type": "photon_emit",
+      "gain": 0.48
+    },
+    {
+      "atSec": 44.55,
+      "type": "transition",
+      "gain": 0.46
+    },
+    {
+      "atSec": 59.23,
+      "type": "photon_emit",
+      "gain": 0.44
+    },
+    {
+      "atSec": 71.27,
+      "type": "photon_emit",
+      "gain": 0.44
+    },
+    {
+      "atSec": 83.31,
+      "type": "nuclear_lock",
+      "gain": 0.45
+    },
+    {
+      "atSec": 88.48,
+      "type": "chime",
+      "gain": 0.42
+    },
+    {
+      "atSec": 92.75,
+      "type": "transition",
+      "gain": 0.46
+    },
+    {
+      "atSec": 110.53,
+      "type": "nuclear_lock",
+      "gain": 0.45
+    },
+    {
+      "atSec": 123.42,
+      "type": "whoosh",
+      "duration": 0.85,
+      "gain": 0.44
+    },
+    {
+      "atSec": 135.66,
+      "type": "photon_emit",
+      "gain": 0.46
+    },
+    {
+      "atSec": 144.27,
+      "type": "orbit_hum",
+      "gain": 0.42
+    },
+    {
+      "atSec": 153.12,
+      "type": "photon_emit",
+      "gain": 0.45
+    },
+    {
+      "atSec": 162.47,
+      "type": "transition",
+      "gain": 0.46
+    },
+    {
+      "atSec": 179.5,
+      "type": "nuclear_lock",
+      "gain": 0.48
+    },
+    {
+      "atSec": 193.48,
+      "type": "whoosh",
+      "duration": 0.8,
+      "gain": 0.44
+    },
+    {
+      "atSec": 200.53,
+      "type": "photon_emit",
+      "gain": 0.48
+    },
+    {
+      "atSec": 205.03,
+      "type": "transition",
+      "gain": 0.46
+    },
+    {
+      "atSec": 215.08,
+      "type": "pulse",
+      "gain": 0.32
+    },
+    {
+      "atSec": 216.41,
+      "type": "pulse",
+      "gain": 0.35
+    },
+    {
+      "atSec": 217.74,
+      "type": "pulse",
+      "gain": 0.38
+    },
+    {
+      "atSec": 219.31,
+      "type": "photon_emit",
+      "gain": 0.5
+    },
+    {
+      "atSec": 238.07,
+      "type": "chime",
+      "gain": 0.44
+    }
+  ],
+  "cameraKeyframes": [
+    {
+      "atSec": 0.0,
+      "position": [
+        0,
+        6.2,
+        14.5
+      ],
+      "target": [
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "atSec": 11.7,
+      "position": [
+        0.4,
+        3.6,
+        8.8
+      ],
+      "target": [
+        0,
+        1.2,
+        0
+      ]
+    },
+    {
+      "atSec": 26.59,
+      "position": [
+        -3.2,
+        3.2,
+        7.6
+      ],
+      "target": [
+        -1.5,
+        1.2,
+        0
+      ]
+    },
+    {
+      "atSec": 36.93,
+      "position": [
+        2.8,
+        3,
+        7.4
+      ],
+      "target": [
+        1.1,
+        1.2,
+        0
+      ]
+    },
+    {
+      "atSec": 44.89,
+      "position": [
+        0,
+        4.8,
+        12.2
+      ],
+      "target": [
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "atSec": 56.36,
+      "position": [
+        1.8,
+        2.6,
+        5.6
+      ],
+      "target": [
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "atSec": 67.26,
+      "position": [
+        -3.6,
+        3.2,
+        7
+      ],
+      "target": [
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "atSec": 78.73,
+      "position": [
+        4.2,
+        3.6,
+        8.8
+      ],
+      "target": [
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "atSec": 93.26,
+      "position": [
+        0,
+        4.4,
+        11.4
+      ],
+      "target": [
+        0,
+        2.1,
+        0
+      ]
+    },
+    {
+      "atSec": 106.67,
+      "position": [
+        -4.2,
+        3.5,
+        7.8
+      ],
+      "target": [
+        0,
+        2.2,
+        0
+      ]
+    },
+    {
+      "atSec": 119.55,
+      "position": [
+        4.2,
+        3.8,
+        7.8
+      ],
+      "target": [
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "atSec": 132.44,
+      "position": [
+        0,
+        3.4,
+        8.8
+      ],
+      "target": [
+        0,
+        2.2,
+        0
+      ]
+    },
+    {
+      "atSec": 144.72,
+      "position": [
+        -5.2,
+        4.2,
+        10.6
+      ],
+      "target": [
+        0,
+        2.4,
+        0
+      ]
+    },
+    {
+      "atSec": 154.25,
+      "position": [
+        3.2,
+        2.9,
+        8.4
+      ],
+      "target": [
+        0,
+        2.4,
+        0
+      ]
+    },
+    {
+      "atSec": 163.26,
+      "position": [
+        0,
+        5.4,
+        9.6
+      ],
+      "target": [
+        0,
+        1.1,
+        0
+      ]
+    },
+    {
+      "atSec": 176.84,
+      "position": [
+        -3.6,
+        4.6,
+        6.8
+      ],
+      "target": [
+        -1.4,
+        1.1,
+        0
+      ]
+    },
+    {
+      "atSec": 190.82,
+      "position": [
+        2.6,
+        4.8,
+        7.2
+      ],
+      "target": [
+        0.3,
+        1.1,
+        0
+      ]
+    },
+    {
+      "atSec": 205.76,
+      "position": [
+        0,
+        3.8,
+        9.8
+      ],
+      "target": [
+        0,
+        1.6,
+        0
+      ]
+    },
+    {
+      "atSec": 219.31,
+      "position": [
+        3,
+        3.2,
+        7.4
+      ],
+      "target": [
+        0,
+        1.6,
+        0
+      ]
+    },
+    {
+      "atSec": 232.02,
+      "position": [
+        -5.8,
+        5.4,
+        13.4
+      ],
+      "target": [
+        0,
+        1.8,
+        0
+      ]
+    },
+    {
+      "atSec": 241.1,
+      "position": [
+        0,
+        5.2,
+        13.6
+      ],
+      "target": [
+        0,
+        1.8,
+        0
+      ]
+    }
+  ]
+}
